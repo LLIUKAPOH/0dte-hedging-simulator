@@ -1,0 +1,31 @@
+"""Replay a version with per-minute audit output. Generated with OpenAI Codex, 2026-11-22."""
+import argparse
+import csv
+import json
+from pathlib import Path
+import numpy as np
+from market import simulate
+
+ROOT = Path(__file__).resolve().parent
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("version",type=int,choices=[int(x.stem[1:]) for x in (ROOT/"versions").glob("v*.json")])
+    parser.add_argument("--seed",type=int,default=42)
+    parser.add_argument("--output",type=Path)
+    args=parser.parse_args()
+    profile=json.loads((ROOT/"versions"/f"v{args.version}.json").read_text())
+    fit=json.loads((ROOT/"data/calibration.json").read_text())
+    out=simulate(args.seed,minute_sigma=fit["minute_sigma"],seasonality=fit["train"]["half_hour_rms"],**profile)
+    if args.output:
+        cols=["returns","prices","volume","hedge_flow","log_moneyness"]
+        with args.output.open("w",newline="") as file:
+            writer=csv.writer(file)
+            writer.writerow(["day","minute",*cols])
+            for d in range(3):
+                for m in range(390):
+                    writer.writerow([d+1,m,*[out[k][d,m] for k in cols]])
+    print(json.dumps(dict(profile=profile,mean_daily_rv_pct=float(100*np.sqrt((out["returns"]**2).sum(axis=1)).mean()),
+                          daily_dealer_pnl=out["dealer_pnl"].tolist(),max_cash_error=float(out["cash_error"])),indent=2))
+if __name__=="__main__":
+    main()
