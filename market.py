@@ -1,7 +1,7 @@
 """Intraday call-auction research simulator. No network or global random state.
 
-Original implementation generated with OpenAI Codex for this project. Mathematical
-sources: Black & Scholes (1973), doi:10.1086/260062; feedback mechanism compared
+
+Mathematical sources: Black & Scholes (1973), doi:10.1086/260062; feedback mechanism compared
 with Buis et al. (2024), doi:10.1016/j.jedc.2024.104880. The linear schedules and
 population parameters below are modelling choices, not estimates from those papers.
 """
