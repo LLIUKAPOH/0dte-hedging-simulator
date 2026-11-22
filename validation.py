@@ -1,4 +1,4 @@
-"""SPY/model comparison on the same intraday sampling grid. Code: OpenAI Codex, 2026-11-22."""
+"""SPY/model comparison on the same intraday sampling grid."""
 import numpy as np
 from scipy.stats import kurtosis
 
