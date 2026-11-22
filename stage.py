@@ -1,4 +1,4 @@
-"""Replay a version with per-minute audit output. Generated with OpenAI Codex, 2026-11-22."""
+"""Replay a version with per-minute audit output."""
 import argparse
 import csv
 import json
