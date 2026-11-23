@@ -1,0 +1,21 @@
+{
+  "instrument": "SPY",
+  "instrument_type": "exchange-traded fund tracking the S&P 500",
+  "interval": "1 minute; start of bar in America/New_York",
+  "period": ["2023-01-01", "2023-03-31"],
+  "selection_rule": "First full calendar quarter immediately after the 2022 archive; chosen by data availability before inspecting holdout returns.",
+  "distributor": "Ascensao/Intraday-momentum-strategy (public research repository)",
+  "provider": "Polygon.io (now Massive), historical aggregates, adjusted=false",
+  "commit": "5a9e956994d1ca9ef16e5e0ae6af4ce4e04e87eb",
+  "member": "spy_intra_data.csv",
+  "source_script": "https://github.com/Ascensao/Intraday-momentum-strategy/blob/5a9e956994d1ca9ef16e5e0ae6af4ce4e04e87eb/download_market_data.py",
+  "download_url": "https://media.githubusercontent.com/media/Ascensao/Intraday-momentum-strategy/5a9e956994d1ca9ef16e5e0ae6af4ce4e04e87eb/spy_intra_data.csv",
+  "bytes": 35376879,
+  "sha256": "d4671c48d18bdaab21f4b44e02992d2fc91070b01a357189f67b2305a75f9ee6",
+  "sessions": 62,
+  "rows_in_period": 24180,
+  "excluded_partial_or_missing_sessions": [],
+  "session_time": "09:30 through 15:59 inclusive; 390 bars",
+  "returns": "minute 0 log(close/open), minutes 1 through 389 log(current close/previous close); reset each session; overnight returns excluded",
+  "redistribution": "No explicit data redistribution licence established. Raw and minute-derived data stay in gitignored local cache; distribute only aggregate research statistics and provenance."
+}

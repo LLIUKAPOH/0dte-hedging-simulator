@@ -1,0 +1,66 @@
+{
+  "tests": {
+    "H1_day": {
+      "method": "one-sided one-sample t on paired seed contrasts",
+      "n": 64,
+      "effect": 0.05428873569316474,
+      "unit": "volatility percentage points",
+      "se": 0.0036556006424007105,
+      "ci95": [
+        0.04698360072219053,
+        0.06159387066413895
+      ],
+      "statistic": 14.850838755053994,
+      "p": 1.491790142712859e-22,
+      "skewness": 0.5334240144120223,
+      "outside_tukey_fences": 0,
+      "bootstrap_ci95": [
+        0.047410507896969746,
+        0.06138770728729971
+      ],
+      "p_holm": 4.475370428138577e-22,
+      "reject": true
+    },
+    "H2_last_hour": {
+      "method": "one-sided one-sample t on paired seed contrasts",
+      "n": 64,
+      "effect": 0.029683988241278735,
+      "unit": "volatility percentage points",
+      "se": 0.006115477706676558,
+      "ci95": [
+        0.017463181203145203,
+        0.041904795279412266
+      ],
+      "statistic": 4.853911610023745,
+      "p": 4.162778433964542e-06,
+      "skewness": 1.0426388053621862,
+      "outside_tukey_fences": 2,
+      "bootstrap_ci95": [
+        0.018366436641060305,
+        0.0417543789635471
+      ],
+      "p_holm": 8.325556867929084e-06,
+      "reject": true
+    },
+    "H3_positive_gamma": {
+      "method": "exact one-sided sign test",
+      "n": 64,
+      "ties": 0,
+      "effect": 0.171875,
+      "unit": "fraction negative",
+      "ci95": [
+        0.08904899632910288,
+        0.2867536578734714
+      ],
+      "statistic": 11,
+      "p": 0.9999999900175088,
+      "median_delta_pp": 0.00845558032428434,
+      "p_holm": 0.9999999900175088,
+      "reject": false
+    }
+  },
+  "replications_per_configuration": 64,
+  "configurations": 20,
+  "max_cash_error": 5.960464477539063e-08,
+  "max_share_error": 3.456079866737127e-11
+}

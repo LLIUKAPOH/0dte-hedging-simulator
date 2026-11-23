@@ -1,0 +1,73 @@
+{
+  "fit_sha256": "b098b0e80b9da17177d14451fbfdc436586ec7de61c1b5bc77b59012755283c3",
+  "volatility_model": {
+    "daily_phi": 0.5886913148486329,
+    "daily_log_sd": 0.2952170055681873,
+    "news_df": null,
+    "news_scale": 1.0939453124999998
+  },
+  "tests": {
+    "H1_day": {
+      "method": "one-sided one-sample t on paired seed contrasts",
+      "n": 64,
+      "effect": 0.06647579422663187,
+      "unit": "volatility percentage points",
+      "se": 0.005188114759249798,
+      "ci95": [
+        0.05610817416397276,
+        0.07684341428929098
+      ],
+      "statistic": 12.813092483760764,
+      "p": 1.6648101063137225e-19,
+      "skewness": 1.0821949796854184,
+      "outside_tukey_fences": 4,
+      "bootstrap_ci95": [
+        0.056714379536742826,
+        0.07667950161256652
+      ],
+      "p_holm": 4.994430318941167e-19,
+      "reject": true
+    },
+    "H2_last_hour": {
+      "method": "one-sided one-sample t on paired seed contrasts",
+      "n": 64,
+      "effect": 0.03621519032251656,
+      "unit": "volatility percentage points",
+      "se": 0.007146104752044815,
+      "ci95": [
+        0.021934839475405282,
+        0.050495541169627844
+      ],
+      "statistic": 5.067822482192667,
+      "p": 1.8870703794411444e-06,
+      "skewness": 0.9539136233925862,
+      "outside_tukey_fences": 2,
+      "bootstrap_ci95": [
+        0.022746778715729905,
+        0.05040995214868518
+      ],
+      "p_holm": 3.774140758882289e-06,
+      "reject": true
+    },
+    "H3_positive_gamma": {
+      "method": "exact one-sided sign test",
+      "n": 64,
+      "ties": 0,
+      "effect": 0.171875,
+      "unit": "fraction negative",
+      "ci95": [
+        0.08904899632910288,
+        0.2867536578734714
+      ],
+      "statistic": 11,
+      "p": 0.9999999900175088,
+      "median_delta_pp": 0.009559996231240542,
+      "p_holm": 0.9999999900175088,
+      "reject": false
+    }
+  },
+  "replications_per_configuration": 64,
+  "configurations": 20,
+  "max_cash_error": 5.960464477539063e-08,
+  "max_share_error": 4.274625098332763e-11
+}
