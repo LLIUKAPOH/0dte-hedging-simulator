@@ -1,0 +1,6 @@
+contrast,before,after,n,gained,lost,concordant,difference_pp,conservative_ci95_low_pp,conservative_ci95_high_pp,p_exact,holm_family_size,p_holm
+reaction_at_old_amplitude,v4,reaction_only,64,0,10,54,-15.625,-28.513782729048053,-0.3308467679593627,0.001953125,5,0.0078125
+amplitude_at_old_reaction,v4,amplitude_only,64,0,4,60,-6.25,-16.644683097096475,5.219168108095112,0.125,5,0.25
+reaction_at_new_amplitude,amplitude_only,v5,64,0,8,56,-12.5,-24.74354048991037,1.732889383998911,0.0078125,5,0.0234375
+amplitude_at_new_reaction,reaction_only,v5,64,0,2,62,-3.125,-12.09887515415174,6.35495342725338,0.5,5,0.5
+both_minus_v4,v4,v5,64,0,12,52,-18.75,-32.15746051876738,-2.5340048006154134,0.00048828125,5,0.00244140625

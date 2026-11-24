@@ -1,0 +1,17 @@
+{
+  "news_pass": 0.6478711551362408,
+  "amplitude": 0.9874801004248036,
+  "training_errors": [
+    4.091199785200006e-09,
+    -6.917512121068571e-10
+  ],
+  "training_target": {
+    "start": "2022-07-01",
+    "end": "2022-09-30",
+    "days": 64,
+    "rms": 0.000525290240442625,
+    "acf1": 0.005814208602940186
+  },
+  "calibration_seed_count": 48,
+  "volatility_params_hash": "b098b0e80b9da17177d14451fbfdc436586ec7de61c1b5bc77b59012755283c3"
+}

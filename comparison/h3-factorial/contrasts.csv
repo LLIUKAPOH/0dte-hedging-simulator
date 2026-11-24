@@ -1,0 +1,13 @@
+contrast,metric,estimate,ci_low,ci_high,interval_method
+reaction_at_old_amplitude,mean_delta_rv_pp,0.008474258068023988,0.005136812068212771,0.013004913819402815,descriptive_seed_bootstrap
+reaction_at_old_amplitude,stabilization_share_pp,-15.625,-25.0,-7.8125,descriptive_seed_bootstrap
+amplitude_at_old_reaction,mean_delta_rv_pp,0.007313292342853588,0.005396291512118775,0.009388759882738247,descriptive_seed_bootstrap
+amplitude_at_old_reaction,stabilization_share_pp,-6.25,-12.5,-1.5625,descriptive_seed_bootstrap
+reaction_at_new_amplitude,mean_delta_rv_pp,0.007525364462984595,0.0046200161626468285,0.010958247587708561,descriptive_seed_bootstrap
+reaction_at_new_amplitude,stabilization_share_pp,-12.5,-20.3125,-4.6875,descriptive_seed_bootstrap
+amplitude_at_new_reaction,mean_delta_rv_pp,0.006364398737814195,0.0038049571244085116,0.008888881030067452,descriptive_seed_bootstrap
+amplitude_at_new_reaction,stabilization_share_pp,-3.125,-7.8125,0.0,descriptive_seed_bootstrap
+both_minus_v4,mean_delta_rv_pp,0.014838656805838183,0.0126045938523531,0.017568726058404073,descriptive_seed_bootstrap
+both_minus_v4,stabilization_share_pp,-18.75,-28.125,-9.375,descriptive_seed_bootstrap
+interaction,mean_delta_rv_pp,-0.0009488936050393929,-0.003104332243463885,0.0010252338217841544,descriptive_seed_bootstrap
+interaction,stabilization_share_pp,3.125,-4.6875,10.9375,descriptive_seed_bootstrap
