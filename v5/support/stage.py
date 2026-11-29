@@ -4,10 +4,13 @@ import csv
 import json
 from pathlib import Path
 import numpy as np
+import sys
+
+# Allow direct execution from the support directory.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from market import simulate
 from settings import fitted
 
-ROOT = Path(__file__).resolve().parent
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

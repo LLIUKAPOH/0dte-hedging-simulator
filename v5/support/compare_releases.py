@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SEEDS = tuple(range(20261122, 20261186))
 DEPTHS = (.5, .75, 1., 1.5, 2.)
 HYPOTHESES = ("H1_day", "H2_last_hour", "H3_positive_gamma")

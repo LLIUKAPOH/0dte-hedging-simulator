@@ -4,6 +4,15 @@ import csv
 from io import BytesIO
 import json
 from pathlib import Path
+# In a complete checkout the shared viewer includes both dealer positions.
+# Older standalone packages still build the original positive-gamma display.
+if __name__ == "__main__":
+    expanded = Path(__file__).resolve().parents[1] / "h3-signed-rv-depth" / "build_view.py"
+    if expanded.is_file():
+        import runpy
+        runpy.run_path(str(expanded), run_name="__main__")
+        raise SystemExit(0)
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

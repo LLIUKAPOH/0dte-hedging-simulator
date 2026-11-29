@@ -1,10 +1,15 @@
-"""Intraday call-auction research simulator. No network or global random state.
+"""Original implementation generated with OpenAI Codex for this project.
 
-Original implementation generated with OpenAI Codex for this project. Mathematical
-sources: Black & Scholes (1973), doi:10.1086/260062; feedback mechanism compared
-with Buis et al. (2024), doi:10.1016/j.jedc.2024.104880. The linear schedules and
-population parameters below are modelling choices, not estimates from those papers.
+Intraday call-auction research simulator
+
+Mathematical sources:
+1) Black & Scholes (1973), doi:10.1086/260062; 
+2) feedback mechanism compared with Buis et al. (2024), doi:10.1016/j.jedc.2024.104880.
+
+The linear schedules and population parameters below are modelling choices, not estimates from those papers.
 """
+
+
 from __future__ import annotations
 
 from math import erfc, sqrt
@@ -13,19 +18,19 @@ from scipy.special import ndtr, stdtrit
 
 MINUTES = 390
 DAYS = 4
-AGENTS = {"fundamentalists": 40, "trend_followers": 20, "clients": 20, "dealers": 20}
+AGENTS = {"fundamentalists": 40, "trend_followers": 20, "clients": 20, "dealers": 20} #number of agents
 # Artificial shares (fractional trading); call multiplier folded into underlying units.
 OPTION_UNITS = 650.
 BASE_FLOW = 100.  # demand that shifts the clearing log-price one input minute sigma
+# Base Flow = D = (Q * sigma_m) / (100 * (log(S[t]) - log(S[t-1]))) where Q is number of stocks
 TRADING_YEAR = 252 * MINUTES
-_NORMAL_CDF = np.vectorize(lambda x: 0.5 * erfc(-x / sqrt(2.)), otypes=[float])
+_NORMAL_CDF = np.vectorize(lambda x: 0.5 * erfc(-x / sqrt(2.)), otypes=[float]) 
 
 
 def bs(spot, strike, tau, sigma, kind="call", rate=0.):
     """European cash-settled price, delta, gamma. tau in years, sigma annualized.
 
-    At expiry delta uses the midpoint convention at the kink; gamma is undefined
-    at the kink (nan) and zero elsewhere. Never rebalance at expiry.
+    At kink delta = 0.5, gamma is undefined and zero elsewhere. Never rebalance at expiry.
     """
     if kind not in ("call", "put"):
         raise ValueError("kind must be call or put")
@@ -45,7 +50,8 @@ def bs(spot, strike, tau, sigma, kind="call", rate=0.):
 
 
 def _clearing_orders(intercept, slopes, market_orders):
-    """At move x, provider i offers to buy intercept_i - slope_i*x shares.
+    """
+    At move x, provider i offers to buy intercept_i - slope_i*x shares.
     Solve sum of all desired orders = 0; every participant trades at the same mark.
     """
     x = (intercept.sum(axis=1) + market_orders.sum(axis=1))/slopes.sum()
@@ -53,7 +59,13 @@ def _clearing_orders(intercept, slopes, market_orders):
 
 
 def _volatility_inputs(volatility_model):
-    """AR(1) log-scale parameters, Student degrees of freedom, news amplitude."""
+    """Human for Humans: Returns: 
+    phi – yesterday’s influence, 
+    sd – day-to-day variation, 
+    df – extreme-news frequency, 
+    amplitude – news strength
+    
+    AR(1) log-scale parameters, Student degrees of freedom, news amplitude."""
     defaults = {"daily_phi": 0., "daily_log_sd": 0., "news_df": None, "news_scale": 1.}
     if volatility_model is not None:
         if set(volatility_model) - defaults.keys():
@@ -66,11 +78,13 @@ def _volatility_inputs(volatility_model):
         raise ValueError("news_scale must be positive and finite")
     if df is not None and (not np.isfinite(df) or df <= 2):
         raise ValueError("news_df must be None or finite and greater than 2 for unit variance")
-    return phi, sd, df, amplitude
+    return phi, sd, df, amplitude # yesterday’s influence, day-to-day variation, extreme-news frequency, news strength
 
 
 def _daily_scales(seeds, phi, sd):
-    """Return stationary daily lognormal multipliers, normalized to E[M^2]=1."""
+    """Human for Humans: Return multiplier of the market activeness
+
+    Return stationary daily lognormal multipliers, normalized to E[M^2]=1."""
     if sd == 0:
         return np.ones((len(seeds), DAYS))
     # A named child stream avoids shifting the public-news and client tapes of v3.
@@ -85,7 +99,9 @@ def _daily_scales(seeds, phi, sd):
 
 
 def _news_quantiles(z, df):
-    """Unit variance Student shocks with same ranks as the v3 normal tape."""
+    """Human for Humans: turns Z ditribution into t-Student
+    
+    Unit variance Student shocks with same ranks as the v3 normal tape."""
     if df is None:
         return z
     # Use the smaller tail probability to avoid losing precision in 1-CDF.
