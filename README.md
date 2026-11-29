@@ -5,11 +5,11 @@
 | Что искать | Где лежит |
 |---|---|
 | Правила модели, параметры, исходные гипотезы | [Протокол v5](v5/docs/PROTOCOL.md) и [исходные результаты](v5/results/) |
-| Дополнительные проверки в отчёте (стр. 16 и 18) | [Сравнение двух выборок по всем фазам](comparison/h3-phase-cohort-check/README.md) и [границы часовых окон H2](comparison/h2-hour-boundaries/README.md) |
+| Дополнительные проверки в отчёте (стр. 16 и 18) | [Сравнение двух выборок по всем фазам](comparison/hedge-frequency-and-rv/h3-phase-cohort-check/README.md) и [границы часовых окон H2](comparison/hypothesis-checks/h2-hour-boundaries/README.md) |
 | Отчёт и рисунки | [Редактируемый отчёт](report/Отчёт.html), [рисунки](report/figures/), [PDF для чтения](output/pdf/Отчёт%20—%20хеджирование%20опционов%200DTE.pdf) |
-| Исследование реакции рынка на новости | [Проверка на SPY](acf-study/README.md) |
+| Исследование реакции рынка на новости | [Проверка на SPY](comparison/SPY-market-data/news-response-calibration/README.md) |
 
-Локальные архивы передачи и служебные копии хранятся в `dist/`. Для текущего отчёта используйте PDF из `output/pdf/`.
+Для текущего отчёта используйте PDF из `output/pdf/`.
 
 ## Самостоятельные выпуски
 
@@ -21,4 +21,4 @@
 
 Каждая версия содержит свой код, агрегаты, параметры, зависимости и результаты. Её папку можно скопировать отдельно. В полном дереве проекта команды из README выпуска выполняются внутри соответствующей папки, например после `cd v3`. Внешние сырые минутные ряды загружаются только для повторной подготовки данных. Сборка межверсионной таблицы выполняется отдельно и не входит в запуск ни одного движка.
 
-Итоговый [отчёт в PDF](output/pdf/Отчёт%20—%20хеджирование%20опционов%200DTE.pdf) включает [сравнение частоты хеджа и шага измерения RV](comparison/h3-rv-sampling/README.md), [проверку роли срока в H2](comparison/h2-expiry-clock/README.md) и [парные сравнения скорости и амплитуды новостей](comparison/h3-factorial/README.md). В обновлённой редакции основные результаты собраны в [панели RV и парных цен](comparison/h3-price-paths/README.md) и [проверке H1–H3 на 256 сценариях](comparison/h3-rv-report-check/README.md).
+Итоговый [отчёт в PDF](output/pdf/Отчёт%20—%20хеджирование%20опционов%200DTE.pdf) включает [сравнение частоты хеджа и шага измерения RV](comparison/hedge-frequency-and-rv/h3-rv-sampling/README.md), [проверку роли срока в H2](comparison/hypothesis-checks/h2-expiry-clock/README.md) и [парные сравнения скорости и амплитуды новостей](comparison/depth-and-news/h3-factorial/README.md). В обновлённой редакции основные результаты собраны в [панели RV и парных цен](comparison/dealer-hedging/h3-price-paths/README.md) и [проверке H1–H3 на 256 сценариях](comparison/hypothesis-checks/h3-rv-report-check/README.md).

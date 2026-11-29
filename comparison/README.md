@@ -1,16 +1,25 @@
 # Сравнение моделей и дополнительные эксперименты
 
+## Разделы
+
+- [Глубина рынка и сила новостей](depth-and-news/)
+- [Частота хеджа и измерение волатильности](hedge-frequency-and-rv/)
+- [Проверки гипотез H1–H3 и часовых окон](hypothesis-checks/)
+- [Ценовые траектории и позиции дилеров](dealer-hedging/)
+- [Данные SPY и калибровка рынка](SPY-market-data/)
+
 ## Указатель по исследовательскому вопросу
 
 | Вопрос | Планы, расчёты и результаты |
 |---|---|
-| Повторяются ли победы трёхминутного хеджа после усреднения фаз? | [Две выборки по 256 сценариев, 40 глубин, оба знака](h3-phase-cohort-check/README.md). Исходные таблицы — [прежняя выборка от открытия](h3-signed-rv-depth/README.md) и [новая выборка с двумя способами отсчёта](h3-schedule-grid-replication/README.md). |
-| Насколько вывод H2 зависит от измерения в последний час? | [Границы двух часовых окон](h2-hour-boundaries/README.md), [проверка исходных H1–H3 и их чувствительности к шагу RV](h3-rv-report-check/README.md). [Отдельный опыт со временем до экспирации](h2-expiry-clock/README.md) меняет расчёт дельты дилера. |
-| Как далеко хедж уводит цену? | [Расстояние между парными ценами и остановка хеджа из текущего состояния](h3-price-paths/README.md). |
-| Что меняют часы наблюдения и синхронность сделок? | [Частота хеджа](h3-frequency/README.md), [шаг RV](h3-rv-sampling/README.md), [часовые сдвиги и разнесённые сделки](h3-clock-checks/README.md), [репликация трёхминутного хеджа при глубине 1×](h3-three-minute-replication/README.md). |
-| Откуда взялись ориентиры глубины? | [Исходные пороги](h3-depth/README.md), [пороги на других сценариях](h3-depth-replication/README.md), [разные частоты хеджа при минутной RV](h3-frequency-depth/README.md), [глубина и шаг измерения RV](h3-rv-depth/README.md). |
-| Как работают новости и реакция цены? | [Скорость и амплитуда новости](h3-factorial/README.md), [это сравнение при разных глубинах](h3-depth-factorial/README.md), [реакция на единичный импульс](h3-impulse/README.md). |
-| Что видно в рыночных данных? | [Пилот по секундным и минутным ценам SPY](spy-second-pilot/README.md). |
+| Повторяются ли победы трёхминутного хеджа после усреднения фаз? | [Две выборки по 256 сценариев, 40 глубин, оба знака](hedge-frequency-and-rv/h3-phase-cohort-check/README.md). Исходные таблицы — [прежняя выборка от открытия](hedge-frequency-and-rv/h3-signed-rv-depth/README.md) и [новая выборка с двумя способами отсчёта](hedge-frequency-and-rv/h3-schedule-grid-replication/README.md). |
+| Насколько вывод H2 зависит от измерения в последний час? | [Границы двух часовых окон](hypothesis-checks/h2-hour-boundaries/README.md), [проверка исходных H1–H3 и их чувствительности к шагу RV](hypothesis-checks/h3-rv-report-check/README.md). [Отдельный опыт со временем до экспирации](hypothesis-checks/h2-expiry-clock/README.md) меняет расчёт дельты дилера. |
+| Что происходит, когда у дилеров разные знаки гаммы? | [Случайный состав позиций, взаимная компенсация и разнесённый хедж](dealer-hedging/mixed-dealer-gamma/README.md). |
+| Как далеко хедж уводит цену? | [Расстояние между парными ценами и остановка хеджа из текущего состояния](dealer-hedging/h3-price-paths/README.md). |
+| Что меняют часы наблюдения и синхронность сделок? | [Частота хеджа](hedge-frequency-and-rv/h3-frequency/README.md), [шаг RV](hedge-frequency-and-rv/h3-rv-sampling/README.md), [часовые сдвиги и разнесённые сделки](hedge-frequency-and-rv/h3-clock-checks/README.md), [репликация трёхминутного хеджа при глубине 1×](hedge-frequency-and-rv/h3-three-minute-replication/README.md). |
+| Откуда взялись ориентиры глубины? | [Исходные пороги](depth-and-news/h3-depth/README.md), [пороги на других сценариях](depth-and-news/h3-depth-replication/README.md), [разные частоты хеджа при минутной RV](hedge-frequency-and-rv/h3-frequency-depth/README.md), [глубина и шаг измерения RV](hedge-frequency-and-rv/h3-rv-depth/README.md). |
+| Как работают новости и реакция цены? | [Калибровка реакции цены на новости для v5 по данным SPY](SPY-market-data/news-response-calibration/README.md), [Скорость и амплитуда новости](depth-and-news/h3-factorial/README.md), [это сравнение при разных глубинах](depth-and-news/h3-depth-factorial/README.md), [реакция на единичный импульс](depth-and-news/h3-impulse/README.md). |
+| Что видно в рыночных данных? | [Пилот по секундным и минутным ценам SPY](SPY-market-data/spy-second-pilot/README.md). |
 
 В двух проверках по фазам и границам часов файл `PLAN.md` в каталоге опыта фиксирует методику, а `README.md` содержит выводы, ссылки на парные данные и команды воспроизведения. Для сравнения версий используются общий [скрипт](compare.py) и [таблица контрастов](contrasts.csv).
 
@@ -56,4 +65,4 @@ python comparison/compare.py v3/results v4-daily/results v4/results comparison/c
 
 ## Дополнительные эксперименты на v5
 
-[Таблицы и графики по двум знакам гаммы](h3-rv-depth/Глубина%20и%20хедж.html) показывают 40 глубин рынка и сочетания интервалов 1, 3, 5, 15 минут. [Код и парные данные](h3-signed-rv-depth/README.md) воспроизводят расширенную таблицу. Отдельно сохранены [проверки часов измерения и исполнения, включая независимую репликацию](h3-clock-checks/README.md).
+[Таблицы и графики по двум знакам гаммы](hedge-frequency-and-rv/h3-rv-depth/Глубина%20и%20хедж.html) показывают 40 глубин рынка и сочетания интервалов 1, 3, 5, 15 минут. [Код и парные данные](hedge-frequency-and-rv/h3-signed-rv-depth/README.md) воспроизводят расширенную таблицу. Отдельно сохранены [проверки часов измерения и исполнения, включая независимую репликацию](hedge-frequency-and-rv/h3-clock-checks/README.md).
