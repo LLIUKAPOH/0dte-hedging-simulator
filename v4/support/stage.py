@@ -3,20 +3,27 @@ import argparse
 import csv
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import numpy as np
 from market import simulate
+from settings import fitted
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("version",type=int,choices=[int(x.stem[1:]) for x in (ROOT/"versions").glob("v*.json")])
+    parser.add_argument("--depth",type=float,default=1.)
+    parser.add_argument("--gamma",type=int,choices=(-1,0,1),default=-1)
+    parser.add_argument("--freeze-hedge",action="store_true")
     parser.add_argument("--seed",type=int,default=42)
     parser.add_argument("--output",type=Path)
     args=parser.parse_args()
-    profile=json.loads((ROOT/"versions"/f"v{args.version}.json").read_text())
-    fit=json.loads((ROOT/"data/calibration.json").read_text())
-    out=simulate(args.seed,minute_sigma=fit["minute_sigma"],seasonality=fit["train"]["half_hour_rms"],**profile)
+    fit,model,_=fitted()
+    profile=dict(version=3,depth=args.depth,gamma_sign=args.gamma,rebalance=not args.freeze_hedge,volatility_model=model)
+    out=simulate(args.seed,minute_sigma=fit["minute_sigma"],seasonality=fit["seasonality"],**profile)
     if args.output:
         cols=["returns","prices","volume","hedge_flow","log_moneyness"]
         with args.output.open("w",newline="") as file:

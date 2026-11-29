@@ -1,11 +1,16 @@
 """Held-out SPY and option-free simulation, after freezing. Original code: OpenAI Codex."""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import argparse
 import json
 import numpy as np
 from experiment import SEEDS, write_rows
 from market import simulate_batch
 from settings import ROOT, fitted
-from validation import facts
+from support.validation import facts
 
 def diagnostics(r, sigma):
     x=np.asarray(r).reshape(-1,390)
@@ -24,7 +29,7 @@ def main():
     sigma=cal["minute_sigma"]
     benchmark=ROOT/"data/new_period_facts.json"
     if args.refresh_spy or not benchmark.exists():
-        from new_period import load_holdout
+        from support.new_period import load_holdout
         grid,dates=load_holdout()
         snapshot=dict(start=str(dates[0]),end=str(dates[-1]),facts=diagnostics(grid,sigma))
         benchmark.write_text(json.dumps(snapshot,indent=2,allow_nan=False)+"\n")

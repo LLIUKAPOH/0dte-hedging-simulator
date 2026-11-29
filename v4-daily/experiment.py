@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from inference import holm, mean_interval, paired_mean_test, realized_vols, sign_test
 from market import simulate_batch
-from validation import facts
+from support.validation import facts
 from settings import fitted
 
 ROOT=Path(__file__).resolve().parent

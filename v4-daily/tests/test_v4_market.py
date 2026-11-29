@@ -5,10 +5,7 @@ import unittest
 
 import numpy as np
 
-if __package__:
-    from .market import _daily_scales, _news_quantiles, simulate, simulate_batch
-else:
-    from market import _daily_scales, _news_quantiles, simulate, simulate_batch
+from market import _daily_scales, _news_quantiles, simulate, simulate_batch
 
 
 class StochasticDrivers(unittest.TestCase):

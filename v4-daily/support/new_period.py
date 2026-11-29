@@ -14,7 +14,7 @@ from urllib.request import urlopen
 
 import numpy as np
 
-DATA = Path(__file__).resolve().parent / "data"
+DATA = Path(__file__).resolve().parents[1] / "data"
 MANIFEST = json.loads((DATA / "new_period_manifest.json").read_text())
 CACHE = DATA / ".cache" / "polygon_spy_intraday.csv"
 

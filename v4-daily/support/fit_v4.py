@@ -8,13 +8,17 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 
 import numpy as np
 
 from market import MINUTES, simulate_batch
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CUTOFF = "2022-10-01"
 FAMILIES = (None, 5.0, 8.0, 12.0)
 Z_LEVELS = (2, 3, 4)
@@ -168,7 +172,7 @@ def fit(dates, days):
                   train_returns_sha256=hashlib.sha256(days.astype("<f8").tobytes()).hexdigest(),
                   minute_sigma=full["minute_sigma"], seasonality=full["seasonality"],
                   gaussian_volatility_model=gauss, volatility_model=model)
-    diagnostics = dict(fit_protocol_sha256=hashlib.sha256((ROOT/"FIT_PROTOCOL.md").read_bytes()).hexdigest(),
+    diagnostics = dict(fit_protocol_sha256=hashlib.sha256((ROOT/"docs/FIT_PROTOCOL.md").read_bytes()).hexdigest(),
                        chronological_folds=folds, decision=decision, full_training=full,
                        full_scale_seed_range=[base,base+23], full_amplitude_trace=trace,
                        full_confirmation=dict(seed_range=[base+900,base+947],

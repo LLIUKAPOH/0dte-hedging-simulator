@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-from calibration import MEMBER, describe_sessions, sessions_from_archive
+from support.calibration import MEMBER, describe_sessions, sessions_from_archive
 
 
 class SessionFilterTest(unittest.TestCase):
@@ -22,7 +22,7 @@ class SessionFilterTest(unittest.TestCase):
                 hour, minute = divmod(570 + i, 60)
                 rows.append(f"{date} {hour:02}:{minute:02}:00,{price},{price},reg")
         raw = ("\n".join(rows) + "\n").encode()
-        with tempfile.TemporaryDirectory() as tmp, patch("calibration.MEMBER_SHA256", hashlib.sha256(raw).hexdigest()):
+        with tempfile.TemporaryDirectory() as tmp, patch("support.calibration.MEMBER_SHA256", hashlib.sha256(raw).hexdigest()):
             path = Path(tmp) / "sample.zip"
             with ZipFile(path, "w") as z:
                 z.writestr(MEMBER, raw)

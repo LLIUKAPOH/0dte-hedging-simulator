@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from fit_v4 import ROOT, estimate_state, load_training, select_family, tail_profile
+from support.fit_v4 import ROOT, estimate_state, load_training, select_family, tail_profile
 
 
 class V4Fit(unittest.TestCase):

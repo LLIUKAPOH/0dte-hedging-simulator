@@ -10,13 +10,17 @@ import io
 import json
 import math
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from statistics import correlation, fmean, median, stdev
 from urllib.parse import urljoin, urlsplit
 from urllib.request import urlopen
 from html.parser import HTMLParser
 from zipfile import ZipFile
 
-DATA = Path(__file__).resolve().parent / "data"
+DATA = Path(__file__).resolve().parents[1] / "data"
 SAMPLE_PAGE = "https://historicaldata.net/stocks.html"
 MEMBER = "minute_by_symbol/SPY_minute.csv"
 MEMBER_SHA256 = "e1b52a0ccc99b3e5b3a526db68c75615984fefc86cae328c9b1a19cbf67857ef"
@@ -146,7 +150,7 @@ def main():
             w.writerows((day, i, repr(v), "train" if day < SPLIT else "holdout")
                         for i,v in enumerate(values))
     if args.holdout_facts:
-        from validation import facts
+        from support.validation import facts
         observed = facts(list(holdout.values()), fit["minute_sigma"])
         (DATA / "holdout_facts.json").write_text(json.dumps(observed, indent=2, allow_nan=False) + "\n")
     print(f"{len(train)} train and {len(holdout)} holdout SPY days. Minute sigma {fit['minute_sigma']:.8f}.")
