@@ -1,0 +1,70 @@
+[
+  {
+    "depth": 0.5,
+    "sign": -1,
+    "hedge": 0,
+    "max_return_error": 8.229026726529198e-16,
+    "max_flow_error": 0.0
+  },
+  {
+    "depth": 0.5,
+    "sign": -1,
+    "hedge": 3,
+    "max_return_error": 5.121120541518032e-15,
+    "max_flow_error": 4.904947559225548e-10
+  },
+  {
+    "depth": 2.0,
+    "sign": -1,
+    "hedge": 0,
+    "max_return_error": 7.77427167780731e-16,
+    "max_flow_error": 0.0
+  },
+  {
+    "depth": 2.0,
+    "sign": -1,
+    "hedge": 3,
+    "max_return_error": 2.0493589464321005e-15,
+    "max_flow_error": 7.425455805787351e-10
+  },
+  {
+    "depth": 1.0,
+    "sign": 1,
+    "hedge": 0,
+    "max_return_error": 8.040443311152501e-16,
+    "max_flow_error": 0.0
+  },
+  {
+    "depth": 1.0,
+    "sign": 1,
+    "hedge": 3,
+    "max_return_error": 2.36204285297692e-15,
+    "max_flow_error": 4.89563944938709e-10
+  },
+  {
+    "depth": 1.0,
+    "sign": -1,
+    "hedge": 0,
+    "max_return_error": 8.040443311152501e-16,
+    "max_flow_error": 0.0
+  },
+  {
+    "depth": 1.0,
+    "sign": -1,
+    "hedge": 3,
+    "max_return_error": 2.913793338554793e-15,
+    "max_flow_error": 5.088622856419533e-10
+  },
+  {
+    "sign": -1,
+    "threshold": 11.7890625,
+    "trade_relative_difference": -0.021322310667294175,
+    "within_tolerance": true
+  },
+  {
+    "sign": 1,
+    "threshold": 11.6640625,
+    "trade_relative_difference": -0.004143731199738099,
+    "within_tolerance": true
+  }
+]

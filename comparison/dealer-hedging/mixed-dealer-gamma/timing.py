@@ -1,3 +1,4 @@
+# Implementation prepared with OpenAI Codex (https://openai.com/codex/).
 """Descriptive clock and daily composition check at calibrated depth and news."""
 import csv
 import gzip

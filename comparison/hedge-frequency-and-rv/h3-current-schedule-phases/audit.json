@@ -1,0 +1,6 @@
+{
+  "rows": 55296,
+  "seeds": 256,
+  "max_long_reference_error": 5.849162300342048e-15,
+  "short_reference_seeds": 256
+}

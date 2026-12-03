@@ -1,0 +1,13 @@
+cohort,hedge,rv,status,first,last,grid_points
+combined,1,1,below,0.5,2.5,9
+combined,1,1,unresolved,3.0,4.25,11
+combined,1,1,above,4.375,12.0,20
+combined,3,5,above,0.5,12.0,40
+45M,1,1,below,0.5,2.5,9
+45M,1,1,unresolved,3.0,5.5,21
+45M,1,1,above,5.625,12.0,10
+45M,3,5,above,0.5,12.0,40
+48M,1,1,below,0.5,2.5,9
+48M,1,1,unresolved,3.0,4.125,10
+48M,1,1,above,4.25,12.0,21
+48M,3,5,above,0.5,12.0,40

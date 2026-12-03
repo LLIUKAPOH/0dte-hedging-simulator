@@ -1,3 +1,4 @@
+# Implementation prepared with OpenAI Codex (https://openai.com/codex/).
 """Check the threshold and censoring conventions used in the impulse study."""
 import unittest
 

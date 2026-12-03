@@ -1,3 +1,4 @@
+# Implementation prepared with OpenAI Codex (https://openai.com/codex/).
 """Checks for signs, selection and vectorized paired resampling."""
 import unittest
 from importlib.util import module_from_spec, spec_from_file_location

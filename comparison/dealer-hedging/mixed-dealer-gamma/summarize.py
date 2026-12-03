@@ -1,3 +1,4 @@
+# Implementation prepared with OpenAI Codex (https://openai.com/codex/).
 """Per-seed contrasts and summary tables. All RV differences are percentage points."""
 import numpy as np
 import pandas as pd

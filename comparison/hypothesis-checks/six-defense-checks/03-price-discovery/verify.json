@@ -1,0 +1,14 @@
+{
+  "canonical_price_vs_cumulated_fundamental_mae_error_bp": {
+    "1": 2.8823610165318314e-12,
+    "3": 1.4439560658274786e-12
+  },
+  "checked_seeds": [
+    97361000,
+    97361001,
+    97361002,
+    97361003
+  ],
+  "primary_reconstructed": true,
+  "complete_full_panels": true
+}

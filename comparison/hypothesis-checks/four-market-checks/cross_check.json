@@ -1,0 +1,6 @@
+{
+  "seed_count": 256,
+  "rv_values_per_baseline": 18432,
+  "max_error_strikes_execution_pp": 7.484346475905568e-12,
+  "max_error_strikes_depth_pp": 8.770761894538737e-15
+}

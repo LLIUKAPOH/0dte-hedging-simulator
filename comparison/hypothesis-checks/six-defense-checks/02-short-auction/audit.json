@@ -1,0 +1,9 @@
+{
+  "measured_cells": 2695680,
+  "independent_scalar_checks": 205,
+  "max_selected_residual": 5.312590645178972e-18,
+  "max_cash_error": 5.960464477539063e-08,
+  "max_shares_error": 4.18367562815547e-11,
+  "reference_matches": 9,
+  "market_hash": "82fd84694ef0eb5bdd23f77c0986c2488f86d3d334ab9a5f5aa909f8ad6fddaf"
+}

@@ -1,0 +1,33 @@
+{
+  "fixed": {
+    "move": 7.676354669104712e-16,
+    "hedge_shares": 0.0,
+    "post_log_gap": 4.723597814976221e-16
+  },
+  "gamma-1_h1": {
+    "move": 8.443332838448114e-15,
+    "hedge_shares": 1.128611870626628e-09,
+    "post_log_gap": 4.8018230017210506e-15
+  },
+  "legacy_positive_pulse_gamma-1_h1": 4.577242697789295e-16,
+  "gamma-1_h3": {
+    "move": 2.886146183156413e-15,
+    "hedge_shares": 5.50699041923508e-10,
+    "post_log_gap": 2.7118064738207437e-15
+  },
+  "legacy_positive_pulse_gamma-1_h3": 4.673114651319865e-16,
+  "gamma1_h1": {
+    "move": 5.7289242794134054e-15,
+    "hedge_shares": 7.810285751475021e-10,
+    "post_log_gap": 3.703634621210483e-15
+  },
+  "legacy_positive_pulse_gamma1_h1": 4.163336342344337e-16,
+  "gamma1_h3": {
+    "move": 2.5770401437807955e-15,
+    "hedge_shares": 5.005063030694146e-10,
+    "post_log_gap": 2.4277455046295415e-15
+  },
+  "legacy_positive_pulse_gamma1_h3": 4.377805084589126e-16,
+  "absolute_log_gap_reconstructed": true,
+  "first_move_pulse_slope_verified": true
+}

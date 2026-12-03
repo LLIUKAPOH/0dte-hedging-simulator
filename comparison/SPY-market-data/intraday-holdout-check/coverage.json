@@ -1,0 +1,55 @@
+{
+  "source": "https://media.githubusercontent.com/media/Ascensao/Intraday-momentum-strategy/5a9e956994d1ca9ef16e5e0ae6af4ce4e04e87eb/spy_intra_data.csv",
+  "sha256": "d4671c48d18bdaab21f4b44e02992d2fc91070b01a357189f67b2305a75f9ee6",
+  "calendar": "https://ir.theice.com/press/news-details/2022/NYSE-Group-Announces-2023-2024-and-2025-Holiday-and-Early-Closings-Calendar/default.aspx",
+  "q2_exact_match": true,
+  "first_return": "log(close/open)",
+  "next_returns": "log(close/previous close), within session",
+  "quarters": {
+    "2023Q2": {
+      "expected_sessions": 62,
+      "included_sessions": 61,
+      "first": "2023-04-03",
+      "last": "2023-06-30",
+      "excluded": [
+        {
+          "date": "2023-06-05",
+          "reason": "incomplete_session",
+          "source_rows": 386,
+          "missing_clocks": [
+            "09:52:00",
+            "09:53:00",
+            "09:54:00",
+            "09:55:00"
+          ]
+        }
+      ]
+    },
+    "2023Q3": {
+      "expected_sessions": 63,
+      "included_sessions": 62,
+      "first": "2023-07-05",
+      "last": "2023-09-29",
+      "excluded": [
+        {
+          "date": "2023-07-03",
+          "reason": "scheduled_13_ET_close",
+          "source_rows": 308
+        }
+      ]
+    },
+    "2023Q4": {
+      "expected_sessions": 63,
+      "included_sessions": 62,
+      "first": "2023-10-02",
+      "last": "2023-12-29",
+      "excluded": [
+        {
+          "date": "2023-11-24",
+          "reason": "scheduled_13_ET_close",
+          "source_rows": 329
+        }
+      ]
+    }
+  }
+}

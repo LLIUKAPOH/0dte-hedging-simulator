@@ -1,0 +1,31 @@
+{
+  "settings": 67,
+  "pair_rows": 591872,
+  "seeds": [
+    48000000,
+    48000255
+  ],
+  "clocks": [
+    "open",
+    "phase_mean"
+  ],
+  "positive_gamma": true,
+  "archive_verification": {
+    "depth_grid_fixed": {
+      "n": 327680,
+      "max_abs_error_rv_pp": 3.4705571749782393e-13
+    },
+    "depth_grid_lag": {
+      "n": 327680,
+      "max_abs_error_rv_pp": 5.883493692238062e-11
+    },
+    "population_fixed": {
+      "n": 64512,
+      "max_abs_error_rv_pp": 2.531308496145357e-13
+    },
+    "population_lag": {
+      "n": 64512,
+      "max_abs_error_rv_pp": 8.830003395132735e-11
+    }
+  }
+}

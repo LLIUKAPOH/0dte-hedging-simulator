@@ -1,0 +1,33 @@
+{
+  "accept": true,
+  "decay_minutes": 30,
+  "params": {
+    "minute_sigma": 0.00029869376567441633,
+    "client_factor": 1.2262561013628308,
+    "daily_log_sd": 0.2544894352593149,
+    "intraday_sd": 0.3262399267136296
+  },
+  "source_quarter": "2023Q2",
+  "confirming_quarter": "2024Q1",
+  "gains": {
+    "mean_day_rv_pct": 0.0018857394603289945,
+    "acf1": -0.000747365111091431,
+    "abs_acf1_daily_scaled": -0.003985509512140273,
+    "abs_acf5_daily_scaled": -0.007494838519814959,
+    "abs_acf15_daily_scaled": 0.00410327733272698,
+    "abs_acf30_daily_scaled": 0.017735111961448433
+  },
+  "minimum_gains": {
+    "mean_day_rv_pct": -0.03,
+    "acf1": -0.02,
+    "abs_acf1_daily_scaled": -0.02,
+    "abs_acf5_daily_scaled": -0.02,
+    "abs_acf15_daily_scaled": 0.0,
+    "abs_acf30_daily_scaled": 0.01
+  },
+  "train_flow_multipliers": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

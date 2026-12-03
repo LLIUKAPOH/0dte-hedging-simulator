@@ -1,3 +1,4 @@
+# Implementation prepared with OpenAI Codex (https://openai.com/codex/).
 """Paired mixed-sign experiment; run from the project's Python environment."""
 import csv
 import gzip

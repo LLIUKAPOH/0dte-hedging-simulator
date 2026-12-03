@@ -1,0 +1,39 @@
+{
+  "D0.5_hedge1": {
+    "move": 1.4076847326682795e-14,
+    "hedge_shares": 1.7961099274543812e-09,
+    "post_log_gap": 2.043330782353081e-14
+  },
+  "D0.5_hedge0": {
+    "move": 8.542971018099532e-16,
+    "hedge_shares": 0.0,
+    "post_log_gap": 4.973235365191009e-16
+  },
+  "D1.0_hedge1": {
+    "move": 8.443332838448114e-15,
+    "hedge_shares": 1.128611870626628e-09,
+    "post_log_gap": 4.8018230017210506e-15
+  },
+  "D1.0_hedge0": {
+    "move": 7.676354669104712e-16,
+    "hedge_shares": 0.0,
+    "post_log_gap": 4.723597814976221e-16
+  },
+  "D2.0_hedge1": {
+    "move": 5.56553501201984e-15,
+    "hedge_shares": 1.8884804831031943e-09,
+    "post_log_gap": 5.217180854000247e-15
+  },
+  "D2.0_hedge0": {
+    "move": 8.420911452817819e-16,
+    "hedge_shares": 0.0,
+    "post_log_gap": 4.497135086198312e-16
+  },
+  "all_depths_replay_exact": true,
+  "depth1_full_path_identity": true,
+  "donor_tape_shape": [
+    256,
+    4,
+    390
+  ]
+}

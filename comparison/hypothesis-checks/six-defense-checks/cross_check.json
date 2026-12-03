@@ -1,0 +1,7 @@
+{
+  "baseline_values_compared": 12288,
+  "maximum_absolute_difference_pp": 4.534039810266677e-12,
+  "primary_seed_contrasts_reconstructed": 1536,
+  "holm_intersection_hypotheses_verified": 63,
+  "checksums_verified": true
+}

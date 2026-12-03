@@ -1,0 +1,7 @@
+62f8418f09a26e185969dbd21c53a6098ee940db91605a9e690ca13ce9e64589  PLAN.md
+82fd84694ef0eb5bdd23f77c0986c2488f86d3d334ab9a5f5aa909f8ad6fddaf  ../../../v5/market.py
+8948ad871c4716a42bcb212ff6b8f9dc575c27fcfcd56d2eccd0dfb71d38ba9e  ../../../v5/settings.py
+a84c87f7242b0057b9d7046a445c71aecbb056d344c7dffd94a3cf4b357ab18d  ../../../v5/data/news_response.json
+b098b0e80b9da17177d14451fbfdc436586ec7de61c1b5bc77b59012755283c3  ../../../v5/data/v4_fit.json
+fdcf589a0af2afd196c3b1ace0e46eef5a8183400f9fea9b572e49b793969cd7  ../../../v5/data/calibration.json
+0f137ed7f812698408b30c283831c2717a240ee21bc031adf90613f5e059a20e  ../../hedge-frequency-and-rv/h3-rv-depth/Глубина и хедж.html

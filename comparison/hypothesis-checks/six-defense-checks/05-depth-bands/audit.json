@@ -1,0 +1,12 @@
+{
+  "inputs_sha256": {
+    "pairs_45m.csv.gz": "df33a0770c97fd271761e20222c1b0ba0bef593d70f62b8b25103a96f3501660",
+    "pairs.csv": "fe817d7b6e5d2398885f7663cb55712ff45f821a628319d5f7cc49850da098c9"
+  },
+  "unique_seeds": 512,
+  "depths": 40,
+  "curves": 2,
+  "bootstrap_reps": 20000,
+  "coverage_family": 80,
+  "exact_endpoints_verified_with": "scipy.stats.binomtest"
+}

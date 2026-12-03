@@ -1,0 +1,41 @@
+{
+  "params": {
+    "minute_sigma": 0.000312444052368025,
+    "client_factor": 1.2264112908937104,
+    "daily_log_sd": 0.41070788919483936
+  },
+  "targets": {
+    "mean_day_rv_pct": 0.5878085324192207,
+    "acf1": -0.00970153206926867,
+    "abs_acf1": 0.18672351389784025,
+    "day_rv_log_sd": 0.19985074266992972,
+    "abs_acf1_daily_scaled": 0.12926961935736925
+  },
+  "train_result": {
+    "mean_day_rv_pct": 0.5878085324192194,
+    "acf1": -0.009701532069263528,
+    "abs_acf1": 0.18672351389789296,
+    "day_rv_log_sd": 0.4143597755539475,
+    "abs_acf1_daily_scaled": 0.03393223940390452
+  },
+  "active_bounds_flow_and_log_sd": [
+    0,
+    0
+  ],
+  "scale_at_bound": false,
+  "training_quarter": "2023Q2",
+  "days": 61,
+  "dates": [
+    "2023-04-03",
+    "2023-06-30"
+  ],
+  "seeds": [
+    93410000,
+    93410255
+  ],
+  "base": {
+    "minute_sigma": 0.0005252993015910884,
+    "client_factor": 1.0,
+    "daily_log_sd": 0.2952170055681873
+  }
+}

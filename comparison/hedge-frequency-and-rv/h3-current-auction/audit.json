@@ -1,0 +1,13 @@
+{
+  "current_auctions": 399360,
+  "max_move_error": 2.051852611428817e-17,
+  "max_hedge_error_shares": 6.000000496442226e-11,
+  "max_cash_error": 5.960464477539063e-08,
+  "max_shares_error": 2.4101609596982598e-11,
+  "matched_exactly": [
+    "daily_scale",
+    "new_info",
+    "client"
+  ],
+  "v5_market_sha256": "82fd84694ef0eb5bdd23f77c0986c2488f86d3d334ab9a5f5aa909f8ad6fddaf"
+}

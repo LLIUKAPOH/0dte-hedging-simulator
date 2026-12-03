@@ -1,0 +1,6 @@
+sign,depth,active,current,max_log_return_error
+-1,0.5,True,False,9.427463150413207e-15
+-1,2.0,True,False,1.5088028482851401e-15
+1,1.0,True,False,1.968542516495031e-13
+1,1.0,False,False,1.0418640776499455e-15
+1,1.0,True,True,4.952852364348281e-15

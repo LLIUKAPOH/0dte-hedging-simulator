@@ -1,3 +1,4 @@
+# Implementation prepared with OpenAI Codex (https://openai.com/codex/).
 """Hand-built unit minute impulses and opposing moves test every clock boundary."""
 import unittest
 import numpy as np

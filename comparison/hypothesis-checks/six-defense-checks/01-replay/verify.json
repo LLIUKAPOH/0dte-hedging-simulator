@@ -1,0 +1,15 @@
+{
+  "max_abs_replay_rv_error_pp_by_depth": {
+    "0.5": 1.9984014443252818e-14,
+    "1.0": 2.8199664825478976e-14,
+    "2.0": 2.1316282072803006e-14
+  },
+  "checked_seeds": [
+    97361000,
+    97361001,
+    97361002,
+    97361003
+  ],
+  "primary_reconstructed": true,
+  "v5_ledger_balances_passed": true
+}

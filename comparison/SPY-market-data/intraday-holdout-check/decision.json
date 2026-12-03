@@ -1,0 +1,20 @@
+{
+  "adjustment_triggered": false,
+  "apply_adjustment": false,
+  "checks": {},
+  "used_params": {
+    "minute_sigma": 0.00029869376567441633,
+    "client_factor": 1.2262561013628308,
+    "daily_log_sd": 0.2544894352593149,
+    "intraday_sd": 0.3262399267136296
+  },
+  "used_flow_multipliers": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "evaluation_seeds": [
+    93600000,
+    93600511
+  ]
+}
