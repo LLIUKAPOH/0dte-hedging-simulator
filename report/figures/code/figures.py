@@ -11,7 +11,7 @@ import numpy as np
 REPORT = Path(__file__).resolve().parents[2]
 ROOT = REPORT.parent
 DEPTH_RESULTS = ROOT / "comparison/depth-and-news/h3-depth-replication"
-TEAL, COPPER = "#12645f", "#ad4926"
+COBALT, COPPER = "#2349a8", "#ae5225"
 
 
 def read_rows(path):
@@ -39,7 +39,7 @@ def sensitivity():
     rows = read_rows(ROOT / "v5/results/sensitivity.csv")
     fig, ax = plt.subplots(figsize=(7.1, 2.55), layout="constrained")
     for window, color, marker, label in [
-        ("day", TEAL, "o", "Весь день"),
+        ("day", COBALT, "o", "Весь день"),
         ("hour_change", COPPER, "s", "Последний час минус предыдущий"),
     ]:
         points = sorted((r for r in rows if r["gamma"] == "-1" and r["window"] == window),
@@ -58,7 +58,7 @@ def sensitivity():
 def replication():
     rows = read_rows(DEPTH_RESULTS / "summary.csv")
     fig, ax = plt.subplots(figsize=(7.1, 2.65), layout="constrained")
-    for version, color, offset in [("v4", TEAL, (-13, 22)), ("v5", COPPER, (11, -21))]:
+    for version, color, offset in [("v4", COBALT, (-13, 22)), ("v5", COPPER, (11, -21))]:
         points = sorted((r for r in rows if r["version"] == version), key=lambda r: float(r["depth"]))
         x, y, low, high = np.array([[float(r[k]) for k in
                                     ("depth", "fraction", "ci_low", "ci_high")] for r in points]).T

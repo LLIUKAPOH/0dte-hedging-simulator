@@ -28,16 +28,16 @@ def plot():
         for i, (_, data, lo, hi) in enumerate(rows):
             r = data.loc[h]
             middle = r["mean_pp"]
-            color = "#8e482c" if middle < 0 else "#076d65"
+            color = "#ae5225" if middle < 0 else "#2349a8"
             ax.errorbar(middle, i, xerr=[[middle-r[lo]],[r[hi]-middle]], fmt="o",
                         color=color, capsize=3, ms=4.3, linewidth=1.4)
         ax.set_xlim(-.031,.133)
         ax.set_xticks([-.025,0,.025,.05,.075,.1,.125])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v,_: f"{v:.3f}".rstrip("0").rstrip(".").replace(".",",") if v else "0"))
-        ax.axvline(0, color="#67807c", lw=.85)
-        ax.grid(axis="x", color="#d8e3df", lw=.55)
+        ax.axvline(0, color="#637895", lw=.85)
+        ax.grid(axis="x", color="#d6dfed", lw=.55)
         ax.set_axisbelow(True)
-        ax.set_title(title, fontsize=11, loc="left", color="#173c3b")
+        ax.set_title(title, fontsize=11, loc="left", color="#11264b")
         ax.tick_params(axis="x", labelsize=7)
         ax.tick_params(axis="y",length=0)
         ax.spines[["top","left","right"]].set_visible(False)

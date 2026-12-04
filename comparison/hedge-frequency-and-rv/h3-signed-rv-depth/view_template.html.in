@@ -11,7 +11,7 @@ nav a,select{font:inherit;color:inherit;border:1px solid #aabdb8;border-radius:6
 nav a[aria-current=page]{color:#fff;background:#155c58;border-color:#155c58}a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b07100;outline-offset:2px}
 .block{background:white;border:1px solid #cddbd5;border-radius:10px;padding:20px;margin:12px 0}.controls{gap:12px}input{accent-color:#07766c;flex:1;min-width:112px}
 .settings{display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px}.settings label{display:grid;gap:4px;font-weight:600}.settings select{font-weight:400;max-width:100%}.scroll{overflow-x:auto}table{width:100%;min-width:660px;border-collapse:collapse;margin:14px 0}th,td{text-align:left;padding:9px;border-bottom:1px solid #cedbd5}th{background:#eaf2ef}
-td strong,td small{display:block}td small{white-space:normal}#direct td{vertical-align:top}#direct td strong{font-size:1rem}#direct tfoot td{font-size:.88rem;font-weight:600}#direct tfoot th{background:#f4f7f5}.note a{color:inherit}td strong{font-size:1.18rem}td small{font-size:.79rem}td.lower{background:#e2f4ea}td.higher{background:#fbe9de}.note{color:#465e60;font-size:.9rem}
+td strong,td small{display:block}td small{white-space:normal}.note a{color:inherit}td strong{font-size:1.18rem}td small{font-size:.79rem}td.lower{background:#e2f4ea}td.higher{background:#fbe9de}.note{color:#465e60;font-size:.9rem}
 .legend{gap:14px;margin:10px 0}.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:18px;height:4px}
 .plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}figure{margin:0}figcaption{font-weight:700}canvas{display:block;width:100%;height:225px}
 [hidden]{display:none!important}@media(max-width:680px){main{padding:18px 12px}.block{padding:12px}.plots{grid-template-columns:1fr}nav a{font-size:.88rem}}
@@ -31,12 +31,6 @@ td strong,td small{display:block}td small{white-space:normal}#direct td{vertical
 <div class="controls"><label for="pick"><b>Глубина рынка</b></label><select id="pick"></select>
 <input id="slider" aria-label="Глубина рынка по сетке" type="range" min="0" step="1"></div>
 </section>
-<section class="block" id="direct" hidden>
-<h2>Хедж раз в 3 минуты против других расписаний</h2>
-<p>В каждой паре дилеры меняют позиции с разной периодичностью при одинаковых внешних шоках. Счётчики «ниже» и «выше» относятся к RV трёхминутного хеджа относительно расписания в строке. Δ — средняя парная разность RV в п.п.</p>
-<div class="scroll"><table><thead id="directHead"></thead><tbody id="directCells"></tbody><tfoot id="directFoot"></tfoot></table></div>
-<p class="note">Для оценки размера эффекта приведены числа пар, в которых снижение или повышение превысило 0,01 п.п. Цвет и вывод о большинстве определяет двусторонний тест знаков с поправкой Холма по 1 920 прямым сравнениям.</p>
-</section>
 <section class="block" id="matrix"><h2>Динамический хедж против фиксированного</h2><div class="scroll"><table><thead id="head"></thead><tbody id="cells"></tbody></table></div>
 <p class="note">Крупным шрифтом показано число пар со снижением дневной RV. Δ — средняя разность «динамический хедж минус фиксированный» в процентных пунктах. ДИ — индивидуальный 95%-ный интервал для среднего. Значимость большинства определяет тест знаков.</p>
 </section>
@@ -49,7 +43,6 @@ const data=/*TABLE_DATA*/;
 const el=id=>document.getElementById(id);
 const depthText=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:3})+'×';
 const fmt=x=>x.toLocaleString('ru-RU',{maximumSignificantDigits:4});
-const signed=x=>x>0?'+'+fmt(x):fmt(x);
 const pText=x=>x>0&&x<0.0001?x.toExponential(2).replace('.',','):fmt(x);
 const colors={1:'#087568',3:'#a14b0a',5:'#6255a4',15:'#29629a'};
 const names={lower:'Большинство снижений',higher:'Большинство повышений',inconclusive:'Без значимого большинства'};
@@ -86,26 +79,6 @@ function plot(canvas,step,steps,rows){
     }
   }
 }
-function drawDirect(sign,clock,steps){
-  const selected=data.direct.filter(r=>r.gamma===sign && r.clock===clock && r.depth===depths[index]);
-  const cell=(h,k)=>selected.find(r=>r.reference===h && r.rv_minutes===k);
-  el('directHead').innerHTML='<tr><th scope="col">Сравнение</th>'+steps.map(k=>'<th scope="col">RV по '+k+' мин</th>').join('')+'</tr>';
-  el('directCells').innerHTML=[1,5,15].map(h=>'<tr><th scope="row">3 против '+h+' мин</th>'+steps.map(k=>{
-    const r=cell(h,k);
-    return '<td class="'+r.direction+'"><strong>Ниже '+r.wins+' · выше '+r.losses+'</strong>'+
-      (r.ties?'<small>Поровну '+r.ties+'</small>':'')+
-      '<small>Δ '+signed(r.mean_pp)+' п.п.'+(Math.abs(r.mean_pp)<0.01?' · |Δ| < 0,01':'')+'</small>'+
-      '<small>Более 0,01 п.п. ↓ '+r.lower_001+' · ↑ '+r.higher_001+'</small>'+
-      '<small>'+names[r.direction]+'</small><small>p Холма '+pText(r.p_holm)+'</small></td>';
-  }).join('')+'</tr>').join('');
-  el('directFoot').innerHTML='<tr><th scope="row">Итог для хеджа 3 мин</th>'+steps.map(k=>{
-    const refs=[1,5,15];
-    const better=refs.filter(h=>cell(h,k).direction==='higher');
-    const result=better.length?'Значимо ниже RV у альтернативы, мин · '+better.join(', ')+' мин':
-      refs.every(h=>cell(h,k).direction==='lower')?'RV ниже в большинстве пар против каждого из трёх интервалов':'Единого преимущества 3 мин не установлено';
-    return '<td>'+result+'</td>';
-  }).join('')+'</tr>';
-}
 function draw(){
   const page=Number(location.hash.slice(1))||1;
   const current=[1,2,3,4].includes(page)?page:1;
@@ -124,8 +97,6 @@ function draw(){
   document.querySelectorAll('nav a').forEach((a,i)=>{if(i+1===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   el('title').textContent=(sign===1?'Положительная гамма':'Отрицательная гамма')+' · '+(chart?'графики по глубинам':'таблица при глубине '+depthText(depths[index]));
   el('matrix').hidden=chart;el('charts').hidden=!chart;
-  el('direct').hidden=!fresh||chart;
-  if(fresh&&!chart)drawDirect(sign,clock,steps);
   el('pick').value=index;el('slider').value=index;el('slider').setAttribute('aria-valuetext',depthText(depths[index]));
   el('method').textContent=historical?'Прежняя таблица H3 при положительной гамме. Зелёный фон и точки отмечают большинство снижений после односторонней проверки с поправкой Холма по 369 тестам.':
     (fresh?'Новая серия. Для сравнений с фиксированным хеджем поправка Холма охватывает 2 560 проверок по двум отсчётам RV.':'Прежняя серия. Для сравнений с фиксированным хеджем поправка Холма охватывает 1 280 проверок по двум знакам гаммы.')+

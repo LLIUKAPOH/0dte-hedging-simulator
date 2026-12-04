@@ -5,11 +5,11 @@
 | Что искать | Где лежит |
 |---|---|
 | Правила модели, параметры, исходные гипотезы | [Протокол v5](v5/docs/PROTOCOL.md) и [исходные результаты](v5/results/) |
-| Дополнительные проверки в отчёте (стр. 16 и 18) | [Сравнение двух выборок по всем фазам](comparison/hedge-frequency-and-rv/h3-phase-cohort-check/README.md) и [границы часовых окон H2](comparison/hypothesis-checks/h2-hour-boundaries/README.md) |
+| Дополнительные проверки сетки измерения | [Сравнение двух выборок по всем фазам](comparison/hedge-frequency-and-rv/h3-phase-cohort-check/README.md) и [границы часовых окон H2](comparison/hypothesis-checks/h2-hour-boundaries/README.md) |
 | Отчёт и рисунки | [Редактируемый отчёт](report/Отчёт.html), [рисунки](report/figures/), [PDF для чтения](output/pdf/Отчёт%20—%20хеджирование%20опционов%200DTE.pdf) |
 | Исследование реакции рынка на новости | [Проверка на SPY](comparison/SPY-market-data/news-response-calibration/README.md) |
 
-Для текущего отчёта используйте PDF из `output/pdf/`.
+Текущий отчёт v5 занимает 50 страниц. [Код и парные результаты проверки H1 на глубинах 0,75× и 1,5×](comparison/hypothesis-checks/six-defense-checks/01-replay/intermediate-depths/README.md).
 
 ## Самостоятельные выпуски
 

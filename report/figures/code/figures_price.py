@@ -9,7 +9,7 @@ from matplotlib.ticker import FixedLocator, FuncFormatter, MaxNLocator, NullLoca
 
 REPORT = Path(__file__).resolve().parents[2]
 DATA = REPORT.parent / "comparison" / "dealer-hedging/h3-price-paths"
-COLORS = {1: "#006b66", 3: "#a64915", 5: "#5f58a1", 15: "#34668a"}
+COLORS = {1: "#2349a8", 3: "#ae5225", 5: "#805397", 15: "#237981"}
 
 
 def draw(filename, xfield, output, x_label):
@@ -54,8 +54,8 @@ def freeze_curve():
     x = [int(r["horizon"]) for r in series]
     fig, ax = plt.subplots(figsize=(8.5, 2.7))
     ax.fill_between(x, [float(r["abs_ci_low"]) for r in series],
-                    [float(r["abs_ci_high"]) for r in series], color="#c4ded7", label="95%-ный ДИ среднего")
-    ax.plot(x, [float(r["mean_abs_pct"]) for r in series], color="#006b66",
+                    [float(r["abs_ci_high"]) for r in series], color="#ccdafa", label="95%-ный ДИ среднего")
+    ax.plot(x, [float(r["mean_abs_pct"]) for r in series], color="#2349a8",
             lw=2.2, marker="o", ms=3.5, label="Среднее по 256 сценариям")
     ax.set(xlabel="Минут после развилки", ylabel="Среднее |расхождение|, %", xlim=(.7, 16.3), ylim=(0, None))
     ax.set_xticks(x)

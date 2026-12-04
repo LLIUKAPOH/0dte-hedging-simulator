@@ -12,12 +12,10 @@ STEPS = (1, 3, 5, 15)
 
 
 def read_cells(path, dataset):
-    direct = dataset == "direct"
-    schedule = "reference" if direct else "hedge"
     cells = []
     with path.open(encoding="utf-8", newline="") as source:
         for row in csv.DictReader(source):
-            cell = {key: int(row[key]) for key in (schedule, "rv_minutes", "wins", "losses", "ties", "n")}
+            cell = {key: int(row[key]) for key in ("hedge", "rv_minutes", "wins", "losses", "ties", "n")}
             cell.update({key: float(row[key]) for key in
                          ("depth", "fraction", "mean_pp", "ci_low", "ci_high", "p_holm")})
             if dataset == "historical":
@@ -25,18 +23,18 @@ def read_cells(path, dataset):
             else:
                 cell.update(gamma=int(row["gamma"]), direction=row["direction"])
             cell["clock"] = row.get("clock", "open")
-            if dataset in ("new", "direct"):
+            if dataset == "new":
                 for key in ("lower_001", "higher_001"):
                     cell[key] = int(row[key])
             cells.append(cell)
     return cells
 
 
-def validate(cells, depths, signs, hedges, steps, clocks, schedule="hedge"):
-    keys = {(r["gamma"], r["depth"], r[schedule], r["rv_minutes"], r["clock"]) for r in cells}
+def validate(cells, depths, signs, hedges, steps, clocks):
+    keys = {(r["gamma"], r["depth"], r["hedge"], r["rv_minutes"], r["clock"]) for r in cells}
     expected = set(product(signs, depths, hedges, steps, clocks))
     if keys != expected or len(cells) != len(expected):
-        raise ValueError(f"Incomplete or duplicated table for {schedule}, {clocks}")
+        raise ValueError(f"Incomplete or duplicated table for {clocks}")
 
 
 def main():
@@ -50,10 +48,8 @@ def main():
     payload = {"signed": signed, "reference": reference, "depths": depths}
     if NEW.is_dir():
         fresh = read_cells(NEW / "summary.csv", "new")
-        direct = read_cells(NEW / "direct.csv", "direct")
         validate(fresh, depths, [-1, 1], STEPS, STEPS, ["open", "pooled"])
-        validate(direct, depths, [-1, 1], [1, 5, 15], STEPS, ["open", "pooled"], "reference")
-        payload.update(fresh=fresh, direct=direct)
+        payload["fresh"] = fresh
     template = (HERE / "view_template.html.in").read_text(encoding="utf-8")
     contents = json.dumps(payload, allow_nan=False, separators=(",", ":"))
     OUTPUT.write_text(template.replace("/*TABLE_DATA*/", contents), encoding="utf-8")
