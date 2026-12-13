@@ -1,0 +1,11 @@
+{
+  "shares_error": 3.728928277269006e-11,
+  "cash_error": 7.450580596923828e-08,
+  "baseline_window_values_checked": 1152,
+  "earlier_h1_pairs_checked": 640,
+  "paired_rows": 1536,
+  "tests": 36,
+  "seeds_per_panel": 128,
+  "minutes_retained": 1170,
+  "fixed_returns_match": true
+}

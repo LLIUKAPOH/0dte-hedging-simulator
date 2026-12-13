@@ -1,4 +1,4 @@
-"""Report panels for paired prices and rolling freezes. Generated with OpenAI Codex."""
+"""Report panels for paired prices and rolling freezes. Generated with OpenAI Codex (https://openai.com/codex/)."""
 import csv
 from pathlib import Path
 

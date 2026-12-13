@@ -1,6 +1,8 @@
 # Рынок 0DTE
 
-[Как воспроизвести результаты](#как-воспроизвести-результаты) · [Свойства рынка v5](comparison/SPY-market-data/course-validation/README.md) · [Пять размеров позиции](comparison/hypothesis-checks/h1-position-size/README.md)
+Kondratev Makar · Charikov Nikita · Velikih Igor
+
+[Как воспроизвести результаты](#как-воспроизвести-результаты) · [Свойства рынка v5](comparison/SPY-market-data/course-validation/README.md) · [Шесть размеров позиции и 36 тестов](comparison/hypothesis-checks/h123-position-size/README.md)
 
 Итоговая модель проекта — [v5 на Блэке–Шоулзе](v5/README.md). Сначала удобно открыть [каталог экспериментов](comparison/README.md). В нём указано, где лежат планы, код, таблицы по сценариям и выводы по каждому вопросу.
 
@@ -9,9 +11,21 @@
 | Правила модели, параметры, исходные гипотезы | [Протокол v5](v5/docs/PROTOCOL.md) и [исходные результаты](v5/results/) |
 | Дополнительные проверки сетки измерения | [Сравнение двух выборок по всем фазам](comparison/hedge-frequency-and-rv/h3-phase-cohort-check/README.md) и [границы часовых окон H2](comparison/hypothesis-checks/h2-hour-boundaries/README.md) |
 | Отчёт и рисунки | [Редактируемый отчёт](report/Отчёт.html), [рисунки](report/figures/), [PDF для чтения](output/pdf/Отчёт%20—%20хеджирование%20опционов%200DTE.pdf) |
+| Отчёт на английском | [HTML](report/Report.html), [PDF](output/pdf/0DTE%20Hedging%20Report.pdf), [интерактивная таблица глубин](report/H3-depth.html) |
+| Статистика дополнительных проверок | [Русская версия](report/Tests-ru.html), [английская версия](report/Tests-en.html). Поиск по странице и названию проверки. |
 | Исследование реакции рынка на новости | [Проверка на SPY](comparison/SPY-market-data/news-response-calibration/README.md) |
 
-Текущий отчёт v5 занимает 50 страниц. [Код и парные результаты проверки H1 на глубинах 0,75× и 1,5×](comparison/hypothesis-checks/six-defense-checks/01-replay/intermediate-depths/README.md).
+[Проверка требований и вопросы к защите](report/Проверка%20требований%20v5.md) связывает пункты задания с разделами отчёта, кодом и результатами. В редакции от 13 декабря оба полных отчёта занимают по 51 странице. На стр. 47–48 приведены все 36 тестов шести размеров позиции, на стр. 49–50 — 36 сравнений шага RV, времени расчёта дельты, часовых окон, страйков и исполнения. Полные таблицы дополнительных проверок доступны в HTML-вложениях к PDF. Краткая версия хранится у команды отдельно. [Интерактивная таблица](comparison/hedge-frequency-and-rv/h3-rv-depth/Глубина%20и%20хедж.html) открывается в браузере без подключения к сети.
+
+| Где читать | Что сверить |
+|---|---|
+| Стр. 12 | [Исходные результаты H1–H3](v5/results/tests.json) |
+| Стр. 14–17 · H1 | [Повтор одной ленты заявок](comparison/hypothesis-checks/six-defense-checks/01-replay/README.md), [промежуточные глубины](comparison/hypothesis-checks/six-defense-checks/01-replay/intermediate-depths/README.md), [лимит цены](comparison/hypothesis-checks/four-market-checks/03-execution/README.md), [уход ликвидности](comparison/hypothesis-checks/four-market-checks/01-depth/README.md) |
+| Стр. 18–20 · H2 | [Время до экспирации](comparison/hypothesis-checks/h2-expiry-clock/README.md), [страйки](comparison/hypothesis-checks/four-market-checks/02-strikes/README.md), [сезонность](comparison/hypothesis-checks/h2-news-seasonality/README.md), [границы часа](comparison/hypothesis-checks/h2-hour-boundaries/README.md) |
+| Стр. 21–28 · H3 | [Цена расчёта дельты](comparison/hedge-frequency-and-rv/h3-current-auction/README.md), [развороты](comparison/hedge-frequency-and-rv/h3-reversal-contribution/README.md), [шаг RV](comparison/hypothesis-checks/h3-rv-report-check/README.md), [состав участников](comparison/hypothesis-checks/agent-population-behavior/README.md) |
+| Стр. 33–39 · А | [Сверка с курсом](comparison/SPY-market-data/course-validation/README.md), [объединённые дневные оценки](comparison/SPY-market-data/daily-stylized-facts/README.md), [калибровка по SPY](comparison/hypothesis-checks/spy-recalibrated/README.md) |
+| Стр. 40–45 · Б | [Глубина, частота хеджа и шаг RV](comparison/hedge-frequency-and-rv/h3-schedule-grid-replication/README.md), [смешанные позиции](comparison/dealer-hedging/mixed-dealer-gamma/README.md), [финансовый результат](comparison/dealer-hedging/agent-pnl/README.md) |
+| Стр. 46–51 · В | [Первые пять размеров для H1](comparison/hypothesis-checks/h1-position-size/README.md), [шесть размеров для H1–H3](comparison/hypothesis-checks/h123-position-size/README.md), [дополнительные парные проверки](comparison/hypothesis-checks/six-defense-checks/README.md) |
 
 ## Как воспроизвести результаты
 
@@ -60,12 +74,15 @@ python v5/experiment.py --output reproduction/v5
 | Изменение распределения новостей и дневного масштаба, те же 64 пути | 87000000–87000063 | [Контрольные траектории](comparison/SPY-market-data/course-validation/controls.npz), [парные изменения](comparison/SPY-market-data/course-validation/paired_changes.csv) |
 | Повтор H1–H3 при двух режимах внешних шоков | 113700000–113700063 | [Пары](comparison/SPY-market-data/course-validation/hedge_pairs.csv), [шесть тестов](comparison/SPY-market-data/course-validation/hedge_tests.json) |
 | H1 при пяти размерах позиции, 128 общих сценариев | 113710000–113710127 | [План и расчёт](comparison/hypothesis-checks/h1-position-size/README.md), [640 строк](comparison/hypothesis-checks/h1-position-size/pairs.csv), [итоги](comparison/hypothesis-checks/h1-position-size/summary.csv) |
+| H1–H3 при шести размерах позиции, по 128 сценариев в A и B | 113710000–113710127 и 113730000–113730127 | [План](comparison/hypothesis-checks/h123-position-size/PLAN.md), [1 536 строк](comparison/hypothesis-checks/h123-position-size/pairs.csv), [36 тестов](comparison/hypothesis-checks/h123-position-size/summary.csv) |
 | 32 независимых пути по 2 305 сессий | 113720000–113720031 | [Дневные доходности](comparison/SPY-market-data/course-validation/long_paths.npz), [сравнение с учебным рядом](comparison/SPY-market-data/course-validation/length_summary.csv) |
 
 Следующие команды заново создают данные в каталогах экспериментов. Запускайте их в чистой копии, если хотите сохранить предыдущие расчёты.
 
 ~~~sh
 python comparison/hypothesis-checks/h1-position-size/run.py
+python comparison/hypothesis-checks/h123-position-size/run.py
+python comparison/hypothesis-checks/h123-position-size/verify.py
 python comparison/SPY-market-data/course-validation/run.py
 python comparison/SPY-market-data/course-validation/summarize.py
 python comparison/SPY-market-data/course-validation/intraday.py
@@ -92,28 +109,42 @@ python comparison/SPY-market-data/course-validation/check_results.py
 
 ### 5. Построить графики и собрать PDF
 
-Графики строятся из сохранённых таблиц. В опубликованном отчёте пять рисунков. Два дополнительных графика относятся к проверкам по лекциям 11–12. Для сопоставления приведены обе нумерации.
+Семь рисунков строятся из сохранённых таблиц. Запустите команды из корня проекта в окружении v5. Результаты сохраняются в [report/figures](report/figures/).
 
-| График | В PDF на 50 страниц | С проверкой по лекциям | Команда из корня проекта |
-|---|---:|---:|---|
-| Автокорреляции и синхронность сделок | — | 1 и 7 | `python comparison/SPY-market-data/course-validation/figures_validation.py` |
-| Чувствительность к глубине и частота снижений RV | 1 и 2 | 2 и 3 | `python report/figures/code/figures.py` |
-| Расхождение цен и остановка хеджа | 3 и 4 | 4 и 5 | `python report/figures/code/figures_price.py` |
-| Проверки устойчивости H1 и H2 | 5 | 6 | `python report/figures/code/figures_robustness.py` |
+| Номера | Что показывает рисунок | Команда |
+|---|---|---|
+| 1 и 2 | Чувствительность к глубине и частота снижений RV | `python report/figures/code/figures.py` |
+| 3 и 5 | Синхронность сделок и автокорреляции | `python report/figures/code/figures_validation.py` |
+| 4 | Дневной контраст H1 и его изменение между последними двумя часами для H2 | `python report/figures/code/figures_robustness.py` |
+| 6 и 7 | Расхождение цен и остановка хеджа | `python report/figures/code/figures_price.py` |
 
-[Скрипт дополнительных графиков](comparison/SPY-market-data/course-validation/figures_validation.py) сохраняет `market-acf.svg` и `hedge-timing.svg` рядом с данными эксперимента. Остальные скрипты пишут в [report/figures](report/figures/).
-
-Для сборки PDF из [HTML в текущем коммите](report/Отчёт.html) нужны Node.js, Playwright, pdf-lib и Chromium. Сборка использует уже подготовленные рисунки и прикрепляет интерактивную таблицу. Она не запускает симуляции и не добавляет новые разделы в HTML.
+Для сборки PDF из [русского](report/Отчёт.html) и [английского](report/Report.html) исходников нужны Node.js, Playwright, pdf-lib и Chromium. В активированном окружении v5 из корня проекта можно обновить английские рисунки, интерактивную таблицу и статистические приложения по сохранённым данным без новых прогонов рынка. В каждом полном PDF два HTML-вложения на языке отчёта.
 
 ~~~sh
+python report/figures/code/english_assets.py
+python report/supplementary_tests.py
+python report/printed_tests.py
+python comparison/hypothesis-checks/h123-position-size/verify.py
+python report/check_results.py
 npm install --no-save playwright pdf-lib
 npx playwright install chromium
-node report/build_pdf.cjs
+node report/build_pdf.cjs --full
+node report/build_pdf.cjs --english
 ~~~
 
 Для локального Chrome можно задать переменную `CHROME_BIN` с путём к исполняемому файлу. [Сборщик](report/build_pdf.cjs) записывает PDF в `output/pdf/`.
 
-При подготовке кода v5, расчётов, проверок, рисунков и текста использовался [OpenAI Codex](https://openai.com/codex/). Для исходной v5 в отчёте указан локальный коммит `9c24a23`. В командной истории атрибуция сохранена в [заголовках модулей v5](https://github.com/LLIUKAPOH/0dte-hedging-simulator/tree/8b8b0a2e6b2952c9599024418605965ef30994b6/v5). В новых экспериментах источник отмечен в заголовках программ.
+## Как команда использовала ИИ
+
+Участники команды определили правила рынка, порядок событий на аукционе и проверяемые гипотезы. На каждом этапе разные участники ставили [OpenAI Codex](https://openai.com/codex/) конкретные задачи по реализации отдельных частей, запускали код, сопоставляли поведение симулятора с формулами и уточняли задания при отладке. Проверки знака хеджа, порядка исполнения и учёта позиций находятся в [v5/tests](v5/tests/). После расчёта экспериментов команда проверяла парные данные и интерпретировала результаты. Codex также помогал готовить графики, текст и перевод. Подробнее о процессе на стр. 10 обоих отчётов.
+
+В исходных программах указано участие Codex. В зафиксированных версиях [рыночного механизма](v5/market.py) и [параметров](v5/settings.py) сохранены исходные заголовки с названием инструмента и контрольные суммы. Интерактивную [таблицу глубин](comparison/hedge-frequency-and-rv/h3-rv-depth/Глубина%20и%20хедж.html) создаёт [скрипт с атрибуцией](comparison/hedge-frequency-and-rv/h3-rv-depth/view.py).
+
+## Проверка локальных версий отчёта
+
+Из корня проекта после установки [зависимостей v5](v5/requirements.txt) запустите `v5/.venv/bin/python report/check_results.py`. Скрипт проверяет дневные показатели, пересчитывает исходные тесты и сверяет 36 строк приложения и 1 280 ячеек таблицы глубин на обоих языках. Скрипт `comparison/hypothesis-checks/h123-position-size/verify.py` независимо восстанавливает 36 результатов из парных данных. Скрипт `report/printed_tests.py` сверяет ещё 36 сравнений на стр. 49–50 обоих отчётов с исходными результатами. В каждом из приложений `Tests-ru.html` и `Tests-en.html` доступно 3 877 строк в 33 таблицах. Для описательных расчётов без формального теста приведены оценки и имеющиеся интервалы.
+
+Флаг `--english` собирает английский отчёт, без флага собирается полный русский. Флаги `--short` и `--both` требуют отдельного локального исходника краткой версии. Сборщик проверяет номера страниц, внутренние ссылки, границы вёрстки и выбор глубины в HTML.
 
 ## Самостоятельные выпуски
 

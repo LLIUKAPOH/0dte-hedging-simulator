@@ -1,4 +1,4 @@
-"""Build the two report figures from the saved experiments. Prepared with OpenAI Codex."""
+"""Build the two report figures from the saved experiments. Prepared with OpenAI Codex (https://openai.com/codex/)."""
 import csv
 from pathlib import Path
 
