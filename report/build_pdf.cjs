@@ -10,6 +10,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 const { PDFDocument, PDFDict, PDFHexString, PDFName } = require('pdf-lib');
 
+const projectTitle = 'The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market';
 const report = __dirname;
 const RU = require('./Report.ru.json');
 const project = path.dirname(report);
@@ -154,11 +155,13 @@ async function printReport(html, input, isShort) {
     });
     const doc = await PDFDocument.load(bytes, { updateMetadata: false });
     if (doc.getPageCount() !== pageCount) throw new Error('Unexpected PDF pagination');
+    if (headings[0] !== projectTitle)
+      throw new Error('The report cover must use the approved project title.');
     labelBookmarks(doc, headings);
     doc.setAuthor('Kondratev Makar, Charikov Nikita, Velikih Igor');
     doc.setLanguage(english ? 'en-US' : 'ru-RU');
-    doc.setSubject(english ? '0DTE options, delta hedging and market depth in an agent-based market (v5)'
-                           : RU.title);
+    doc.setTitle(projectTitle);
+    doc.setSubject(projectTitle);
     doc.setKeywords(english ? ['0DTE', 'SPY', 'agent-based model', 'hedging', 'volatility']
                             : ['0DTE', 'SPY', RU.agent_based_model, RU.hedging, RU.volatility]);
     if (isShort) return await doc.save();

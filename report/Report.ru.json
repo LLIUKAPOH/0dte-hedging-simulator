@@ -174,7 +174,7 @@
   "market_depth_d": "Глубина рынка D, ×",
   "full_pdf": "Отчёт — хеджирование опционов 0DTE.pdf",
   "short_pdf_path": "output/pdf/Краткий отчёт v5.pdf",
-  "title": "Опционы 0DTE, дельта-хеджирование и глубина рынка в агентной модели v5",
+  "title": "The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market",
   "agent_based_model": "агентная модель",
   "hedging": "хеджирование",
   "volatility": "волатильность",

@@ -1,8 +1,10 @@
+**The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market**
+
 > Preserved source protocol H1–H3. In this issue, only the background return process has been changed. The new inspection period and the order of fixing the model are specified in [VALIDATION_PLAN.md](VALIDATION_PLAN.md).
 
 # Pre-analysis protocol
 
-Agreed theme: To what extent does the depth of the market reverse the impact of delta hedges on expiry day? The two main issues have the same priority. It's a controlled experiment inside a model. The real calibration tool is SPY, an exchange-traded fund on S&P 500. Dealer positions and depth multipliers are scripted. Calibration sets the scale of external minute changes and the seasonal news profile at 13 half-hour intervals before the tests.
+Research question: How does market depth affect the feedback from delta hedging on expiration day? The two main issues have the same priority. It's a controlled experiment inside a model. The real calibration tool is SPY, an exchange-traded fund on S&P 500. Dealer positions and depth multipliers are scripted. Calibration sets the scale of external minute changes and the seasonal news profile at 13 half-hour intervals before the tests.
 
 ## Simulation design
 

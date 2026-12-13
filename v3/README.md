@@ -1,4 +1,4 @@
-# 0DTE: market depth and rebalancing hedge
+# The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market
 
 A general market research simulator with a minute auction, European call expiring at the end of each session, and the price affected by executed bids. One engine serves control, dynamic hedging, and all depth levels. Scale and intraday news profile priced at minute prices SPY, ETF on S&P 500. The optional portfolio and depth are given scenarioly. The credibility of the findings is limited by this market.
 

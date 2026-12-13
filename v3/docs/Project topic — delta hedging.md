@@ -1,6 +1,6 @@
-# How Market Depth Affects the Effect of Delta Hedging Options on the Day of Exiry
+# The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market
 
-We build one agent market and check under which conditions the transactions of option dealers increase price fluctuations, and under which they smooth out. The main result is an assessment of whether, **How much intraday volatility changes due to hedging** different depths of the market.
+We study how dealers’ hedging trades affect stock price stability in an agent-based market. We compare daily and hourly realized volatility across market depths, holding the external shocks fixed within each scenario.
 
 ## 1. Why does the dealer trade stocks?
 

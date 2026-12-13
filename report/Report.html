@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>How market depth shapes the impact of delta hedging on expiration day</title><link rel="stylesheet" href="math/katex.min.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</title><link rel="stylesheet" href="math/katex.min.css"><style>
 @page { size: A4; margin: 0; }
 :root {
   --sans: "Helvetica Neue", Arial, sans-serif;
@@ -59,7 +59,7 @@ code { font: .89em Menlo, monospace; overflow-wrap: anywhere; }
   font: bold 38pt/1.035 var(--sans); letter-spacing: -.05em; color: white;
   margin: 5mm 0 6mm; max-width: 164mm; text-wrap: balance;
 }
-.cover h1 .compound { white-space: nowrap; }
+.cover h1 { font-size: 36pt; white-space: pre-line; text-wrap: wrap; }
 .coverTitle p { font: 400 15.8pt/1.33 var(--sans); color: #e0e9ff; max-width: 144mm; }
 .credits { position: absolute; bottom: 0; left: 0; right: 0; }
 .cover .credits .label { color: #214194; }
@@ -311,7 +311,10 @@ html[lang="en"] #measuring p{line-height:1.5;}
 
 <section id="cover" class="page cover"><div class="wrap"><div class="body"><div class="school">National Research University<br>Higher School of Economics<br>Faculty of Computer Science</div>
 <div class="coverTitle"><div class="label">Financial Mathematics Research Project</div>
-<h1>How market depth shapes the impact of <span class="compound">delta hedging</span> on expiration day</h1>
+<h1 lang="en">The Impact of
+Short-Dated Option Hedging
+on the Stability of an
+Agent-Based Market</h1>
 <p>0DTE options in an agent-based market calibrated to SPY data</p></div>
 <div class="credits"><div class="label">Authors</div><div class="author-name">Kondratev Makar</div><div class="author-name">Charikov Nikita</div><div class="author-name">Velikih Igor</div><div class="coverDate">December 13, 2026</div></div>
 </div></div></section>
@@ -339,7 +342,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <tr class="toc-sub"><td><a href="#position-tests">C. Position size and supplementary tests</a></td><td><a href="#position-tests">46–51</a></td></tr>
 <tr class="toc-sub"><td><a href="#tests-a">All 36 tests of position size</a></td><td><a href="#tests-a">47–48</a></td></tr>
 </tbody></table>
-</div></div><div class="foot"><span>Hedging options on expiration day</span><span>2 / 51</span></div></section>
+</div></div><div class="foot"><span>The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>2 / 51</span></div></section>
 
 <section id="intro" class="page wide"><div class="running"><span>Financial Mathematics</span><span>I · Research question</span></div><div class="wrap"><div class="body">
 <h1 class="part-label">Part I · Research question</h1><h2>Introduction</h2>
@@ -351,7 +354,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>The aim of this study is to isolate the effect of rebalancing at different depths. Market data reveal only one price path. We therefore simulated two markets exposed to the same news and client shocks.</p>
 <div class="callout">We measure the effect of hedging as daily realized volatility (RV) with minute-by-minute rebalancing minus daily RV with the hedge fixed at the open. We then compare this effect across two levels of market depth.</div>
 <p>We first review the literature and formulate <a href="#hypotheses">three hypotheses</a>. Parts II–IV describe the auction, present the results and assess their robustness. Part V discusses the implications. <a href="#spy-base">Appendix A</a> compares the model with SPY data.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>3 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>3 / 51</span></div></section>
 
 <section id="research" class="page lit"><div class="running"><span>Financial Mathematics</span><span>I · Research question</span></div><div class="wrap"><div class="body">
 <h2>How hedging affects stock prices</h2>
@@ -365,7 +368,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>In a simulated limit order book, Buis et al. <a class="paper" href="#paper-5">[5]</a> found that greater net gamma among hedgers reduced volatility. Positive gamma also helped preserve liquidity under stress. We examine whether the effect on volatility survives temporary declines in depth.</p>
 <p>Kawakubo, Izumi and Yoshimura <a class="paper" href="#paper-6">[6]</a> linked an option market to its underlying market. Under positive gamma, periodic hedging stabilized prices. When traders could correct every hedge imbalance, volatility rose under either sign. These findings suggest that H3 may depend on how often dealers trade.</p>
 <div class="callout">These studies leave open how a larger response to one order translates into daily volatility. A dealer who buys after a price rise may reinforce a continuing increase or cushion a decline if the price has already turned.</div>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>4 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>4 / 51</span></div></section>
 
 <section id="measuring" class="page lit"><div class="running"><span>Financial Mathematics</span><span>I · Research question</span></div><div class="wrap"><div class="body">
 <h2>Expiration and volatility measurement</h2>
@@ -379,7 +382,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>In a continuous-time model, He and Zheng <a class="paper" href="#paper-10">[10]</a> showed that longer moving-average windows could induce oscillations or restore stability. We therefore vary how much price history chartists use.</p>
 <p>Chiarella, Iori and Perelló <a class="paper" href="#paper-11">[11]</a> varied the weights on fundamental values, trends and noise in a simulated order book. They identified trend following as the main source of heavy tails and volatility clustering. We examine an alternative explanation by varying the persistence of daily fluctuations in news and order flow while keeping trading rules fixed.</p>
 <div class="callout">Taken together, these findings suggest a way to separate trading from measurement. We first change when dealers rebalance and observe how the price path changes. We then measure volatility at several intervals along each path.</div>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>5 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>5 / 51</span></div></section>
 
 <section id="hypotheses" class="page typeset m5"><div class="running"><span>Financial Mathematics</span><span>I · Research question</span></div><div class="wrap"><div class="body">
 <h2>Three testable hypotheses</h2>
@@ -396,11 +399,11 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>Under long gamma, the price component of the hedge offsets the preceding price movement [5, 7]. At baseline depth, we expect daily RV to fall in a majority of pairs. We estimate this probability as the share of strictly negative differences among all nonzero differences.</p>
 <div class="eq"><span class="math-block">\begin{aligned} &amp;p=\Pr\!\bigl(E_i(1;\,W_{\mathrm d})&lt;0 \mid E_i(1;\,W_{\mathrm d})\ne 0\bigr) \\ &amp;H_0\colon p\leq\tfrac{1}{2} \qquad H_1\colon p&gt;\tfrac{1}{2} \end{aligned}</span></div>
 <p class="note">This report treats H1 as the principal question and H2 and H3 as auxiliary. The original protocol gave H1 and H2 equal priority. Before simulation, we specified one-sided paired <i>t</i>-tests for H1 and H2, an exact one-sided sign test for H3 and Holm’s correction across the three tests at α = 0.05. We retained the original hypotheses and tests.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>6 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>6 / 51</span></div></section>
 
 <section id="simulator" class="page divider"><div class="running"><span>Financial Mathematics</span><span>II · The market model</span></div><div class="wrap"><div class="body">
 <div class="chapter-head"><div class="chapter-no">Part II</div><h1>The market model</h1><p>How news affects the clearing price and the dealer’s position over one trading minute in the baseline model (v5).</p></div><div class="chapter-guide"><div class="chapter-row"><b>News and order flow</b><span>Forty fundamentalists respond to a common news shock. Twenty chartists follow recent price movements. Another 20 agents submit random client orders.</span></div><div class="chapter-row"><b>Dealer orders</b><span>All 20 dealers are long or all are short the same call series. Before each auction, they compute delta using the previous auction price and the latest available variance estimate. Active dealers rebalance every minute.</span></div><div class="chapter-row"><b>Clearing and settlement</b><span>The auction sets a single price at which aggregate demand equals supply. Agents update their holdings after execution. The clearing price enters the next minute’s decisions.</span></div></div><p class="chapter-note"><a href="#design">Trading rules</a> · <a href="#spy-base">Appendix A. Calibration to SPY</a></p>
-</div></div><div class="foot"><span>Hedging options on expiration day</span><span>7 / 51</span></div></section>
+</div></div><div class="foot"><span>The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>7 / 51</span></div></section>
 
 <section id="design" class="page typeset m6"><div class="running"><span>Financial Mathematics</span><span>II · The market model</span></div><div class="wrap"><div class="body">
 <h2>Agents and the one-minute auction</h2>
@@ -420,7 +423,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>Let <span class="math-inline">v</span> denote the one-minute variance available before the auction and <span class="math-inline">M</span> the minutes remaining. With zero interest and dividends, the Black–Scholes price <span class="math-inline">C</span>, delta <span class="math-inline">\Delta</span> and gamma <span class="math-inline">\Gamma</span> are <a class="paper" href="#paper-1">[1]</a></p>
 <span class="math-block">\begin{aligned} u&amp;=\sqrt{vM}, &amp; d_1&amp;=\frac{\ln(S/K)}{u}+\frac{u}{2},\\ C&amp;=S\Phi(d_1)-K\Phi(d_1-u), &amp; \Delta&amp;=\Phi(d_1),\qquad \Gamma=\frac{\varphi(d_1)}{Su}. \end{aligned}</span>
 <p>Here <span class="math-inline">\Phi</span> and <span class="math-inline">\varphi</span> denote the standard normal distribution and density functions. An actively hedging dealer holding <span class="math-inline">h</span> shares orders <span class="math-inline">-n\Phi(d_1)-h</span> shares. One minute remains at the final order. After clearing, agents settle the payoff <span class="math-inline">\max(S-K,\,0)</span> and unwind hedges outside the auction at the closing price.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>8 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>8 / 51</span></div></section>
 
 <section id="parameters" class="page typeset m7"><div class="running"><span>Financial Mathematics</span><span>II · The market model</span></div><div class="wrap"><div class="body">
 <h2>Baseline parameters</h2>
@@ -449,7 +452,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
     Update accounts, holdings, trends and variance. Record metrics from day 2.
   Settle the call and unwind the hedge outside the auction at the closing price.</pre>
 <p class="note">Balances, trends and variance carry over between sessions. We discarded the first 390 of 1,560 minutes as burn-in and retained 1,170. We used <a href="https://openai.com/codex/">OpenAI Codex</a> to help implement the algorithm in <code>v5/market.py</code>.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>9 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>9 / 51</span></div></section>
 
 <section id="development" class="page "><div class="running"><span>Financial Mathematics</span><span>II · The market model</span></div><div class="wrap"><div class="body">
 <h2>How we developed and tested the simulator</h2>
@@ -464,11 +467,11 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3>4. Checking the results against the saved observations</h3>
 <p>We reran the baseline and both position-size series. A second calculation in <a href="https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/main/comparison/hypothesis-checks/h123-position-size/verify.py"><code>verify.py</code></a> reconstructed the contrasts, confidence intervals and decisions for all 36 tests from the paired data. The figure scripts in <a href="https://github.com/LLIUKAPOH/0dte-hedging-simulator/tree/main/report/figures/code"><code>report/figures/code/</code></a> read the saved results.</p>
 <div class="callout">We used Codex for code generation, debugging, figures, drafting and translation. We identify this assistance in the source files. The team specified the economic assumptions and interpreted the results, including the lack of support for H3.</div>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>10 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>10 / 51</span></div></section>
 
 <section id="base-tests" class="page divider"><div class="running"><span>Financial Mathematics</span><span>III · Baseline hypotheses</span></div><div class="wrap"><div class="body">
 <div class="chapter-head"><div class="chapter-no">Part III</div><h1>Tests of H1–H3</h1><p>The baseline simulations supported both depth effects. With long gamma, rebalancing rarely reduced daily RV measured from one-minute returns.</p></div><div class="chapter-guide"><div class="chapter-row"><b>H1 · Full day</b><span>With short gamma, rebalancing raised daily RV by 0.0621 pp more in the shallow market than in the deep market.</span></div><div class="chapter-row"><b>H2 · Final hour</b><span>From the penultimate hour to the final hour, the difference in the hedging effect between the two markets increased by 0.0367 pp.</span></div><div class="chapter-row"><b>H3 · Stabilization</b><span>With long gamma at 1× depth, daily RV fell in 1 of 64 paired replications.</span></div></div><p class="chapter-note">The shallow and deep markets have 0.5× and 2× baseline depth. <a href="#main">Paired estimates and intervals</a>.</p>
-</div></div><div class="foot"><span>Hedging options on expiration day</span><span>11 / 51</span></div></section>
+</div></div><div class="foot"><span>The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>11 / 51</span></div></section>
 
 <section id="main" class="page "><div class="running"><span>Financial Mathematics</span><span>III · Baseline results</span></div><div class="wrap"><div class="body">
 <h2>Baseline results for v5</h2>
@@ -488,13 +491,13 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>With long gamma at 1×, daily RV fell in 20 of 192 sessions. After averaging the three dependent sessions in each replication, just one pair showed a reduction. The median difference was +0.0260 pp. There were no ties. We could not reject the null for H3.</p>
 <h3>Assumptions and sensitivity to outliers</h3>
 <p>Skewness was 0.83 for H1 and 0.80 for H2, with one observation beyond Tukey’s fences in each case. We retained all pairs. Resampling entire replications 10,000 times yielded 95% bootstrap intervals of [0.0526, 0.0717] and [0.0238, 0.0501] pp. Both remained positive. The sign test for H3 requires no normality assumption.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>12 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>12 / 51</span></div></section>
 
 <section id="robustness" class="page divider"><div class="running"><span>Financial Mathematics</span><span>IV · Robustness checks</span></div><div class="wrap"><div class="body"><div class="chapter-head"><div class="chapter-no">Part IV</div><h1>Robustness checks</h1><p>How sensitive are the findings to market design? These follow-up experiments compare each specification with its own control under the same external shocks.</p></div><div class="chapter-guide">
 <div class="chapter-row"><b><a href="#h1-mechanism">4.1 · H1<br>Market depth</a></b><span>Does the auction rule determine the daily effect? We replayed the same orders at two depths and examined the effect of a price limit.</span></div>
 <div class="chapter-row"><b><a href="#expiry">4.2 · H2<br>The final hour</a></b><span>Why does the effect increase near the close? We varied the time to expiration used in delta, the distribution of strikes and the observation windows.</span></div>
 <div class="chapter-row"><b><a href="#delta-prices">4.3 · H3<br>Reductions in RV</a></b><span>Why can buying after a price decline amplify fluctuations? We varied the price used to compute delta, the trading schedule and the RV sampling interval.</span></div>
-</div><p class="chapter-note">We varied the aggregate dealer position from 325 to 1,300 units. <a href="#position-tests">All 36 tests</a> · <a href="#ablation">External shocks</a> · <a href="#calibrated-tests">Recalibration</a>.<br>Some checks reuse the same replications. We report Holm adjustments by test family. See <a class="screen-tests" href="Tests-en.html">the supplementary tables</a><span class="print-tests">the attached <code>Tests-en.html</code></span> for details.</p></div></div><div class="foot"><span>Hedging options on expiration day</span><span>13 / 51</span></div></section>
+</div><p class="chapter-note">We varied the aggregate dealer position from 325 to 1,300 units. <a href="#position-tests">All 36 tests</a> · <a href="#ablation">External shocks</a> · <a href="#calibrated-tests">Recalibration</a>.<br>Some checks reuse the same replications. We report Holm adjustments by test family. See <a class="screen-tests" href="Tests-en.html">the supplementary tables</a><span class="print-tests">the attached <code>Tests-en.html</code></span> for details.</p></div></div><div class="foot"><span>The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>13 / 51</span></div></section>
 
 <section id="h1-mechanism" class="page typeset"><div class="running"><span>Financial Mathematics</span><span>4.1 · H1 · Market depth and daily RV</span></div><div class="wrap"><div class="body">
 <h2>H1. Does the auction rule determine the result?</h2>
@@ -514,7 +517,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <div class="callout"><b>Evidence from the replay.</b> Identical dealer orders reproduced nearly the entire mean gap in RV measured at one-minute intervals. This does not establish equivalence. With five-minute returns, dealers’ responses to local prices widened the gap.</div>
 <p>H1 concerns the mean. Even with full execution, replication 97,361,147 yielded a negative gap under both ordinary hedging (−0.00421 pp) and replay (−0.00301 pp).</p>
 <p>At one-minute sampling, the estimates differed by more than 0.01 pp in 108 of 256 pairs. For depths of 0.75× and 1.5×, the mean gap was +0.02516 pp under ordinary hedging and +0.02651 pp under replay.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>14 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>14 / 51</span></div></section>
 
 <section id="base-depth" class="page "><div class="running"><span>Financial Mathematics</span><span>4.1 · H1 · Market depth and daily RV</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Market depth and position size</h2>
@@ -533,7 +536,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p class="note">H1 estimates and individual 95% confidence intervals in pp, based on 128 pairs per series. Series A extends the initial analysis of five position sizes. Series B uses new replications. The baseline position is highlighted.</p>
 <p>When the short position doubled from 650 to 1,300 units, the difference in RV effects increased almost fivefold in series A. Larger orders have a greater impact on the price that informs subsequent trades.</p>
 <p>All 12 H1 estimates were positive and statistically significant after <a href="#position-tests">adjustment for 36 tests</a>. All of these experiments assumed full execution.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>15 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>15 / 51</span></div></section>
 
 <section id="h1-execution" class="page "><div class="running"><span>Financial Mathematics</span><span>4.1 · H1 · Market depth and daily RV</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Why a price limit reverses the sign of H1</h2>
@@ -555,7 +558,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>With full execution in the 256 replications starting at seed 48,000,000, H1 estimates at 1, 3, 5 and 15 minutes were +0.06336, +0.16882, +0.09538 and +0.03742 pp, respectively.</p>
 <h3 aria-level="4">How the delta calculation affects H1</h3>
 <p>In the series starting at seed 97,361,000, full execution yielded +0.06354 pp. Using variance from the paired control yielded +0.10528 pp, while holding variance at its opening value yielded +0.07739 pp. With delta based on the current clearing price, the <a href="#mechanisms">two price selection rules</a> yielded +0.46047 and +0.46051 pp. These are descriptive estimates for 256 pairs with one-minute RV.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>16 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>16 / 51</span></div></section>
 
 <section id="shock-depth" class="page "><div class="running"><span>Financial Mathematics</span><span>4.1 · H1 · Market depth and daily RV</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">When market depth falls</h2>
@@ -575,7 +578,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3 aria-level="4">Trading frequency and the distribution of positions</h3>
 <p>In a separate series with one-minute RV, hedging every 1, 3, 5 and 15 minutes yielded H1 estimates of +0.06231, +0.04402, +0.04377 and +0.04033 pp. With one-minute hedging and <a href="#mixed">equal probabilities of long and short positions</a>, orders partly offset each other. The gap under mixed gamma was +0.00545 pp.</p>
 <p>Allocating 650 units across one, three and five strikes yielded +0.06288, +0.03007 and +0.01695 pp, respectively. Even after matching opening gamma across five strikes to that of a single strike, H1 was only +0.02973 pp.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>17 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>17 / 51</span></div></section>
 
 <section id="expiry" class="page "><div class="running"><span>Financial Mathematics</span><span>4.2 · H2 · The effect of hedging near the close</span></div><div class="wrap"><div class="body">
 <h2>H2. Why does the effect increase near the close?</h2>
@@ -595,7 +598,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3>How the distribution of strikes affects H2</h3>
 <p>We allocated 650 units equally across five strikes centered on the opening price, spaced half a daily standard deviation of log returns apart. Near expiration, only part of the position was close to the money. H2 fell by 93%. The five-strike estimate remained positive (Holm-adjusted <i>p</i> = 0.00050 across 12 tests).</p>
 <p>With three strikes, H2 was +0.00709 pp. Increasing the five-strike position to an average of 817 units to match opening gamma still yielded a small H2 of +0.00396 pp. Matching gamma at the open does not guarantee a match at the close.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>18 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>18 / 51</span></div></section>
 
 <section id="h2-windows" class="page "><div class="running"><span>Financial Mathematics</span><span>4.2 · H2 · The effect of hedging near the close</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Which minutes count in the final hour?</h2>
@@ -616,7 +619,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3 aria-level="4">The role of variance estimation</h3>
 <p>In v5, a large price move raises the volatility estimate for the next minute. Near the strike, this may limit the rise in gamma as expiration approaches. We tested this mechanism in 256 pairs with minute-by-minute hedging.</p>
 <p>H2 was +0.04067 pp with each market’s own updated variance, +0.06402 with opening variance and +0.07985 with the variance path from the fixed-hedge control. The latter <a href="#newtests">increased H2 by</a> +0.03918 pp [0.03003, 0.04834] relative to each market’s own estimate.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>19 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>19 / 51</span></div></section>
 
 <section id="h2-position" class="page "><div class="running"><span>Financial Mathematics</span><span>4.2 · H2 · The effect of hedging near the close</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Position size and execution conditions</h2>
@@ -639,7 +642,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3 aria-level="4">Agent composition and price selection</h3>
 <p>All 18 configurations with at least 100 agents supported H2. Doubling the population from 100 to 200 changed H2 from +0.04252 to +0.04247 pp. Replacing 30 fundamentalists with chartists raised H2 to +0.55200 pp. Restoring depth and the aggregate order cap brought H2 back to +0.04271 pp.</p>
 <p>With delta based on the current clearing price, two <a href="#mechanisms">price selection rules</a> yielded +0.23162 and +0.23158 pp, compared with +0.04067 using delta based on the previous auction price. This is a descriptive comparison of 256 replications in series 97,361,000.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>20 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>20 / 51</span></div></section>
 
 <section id="delta-prices" class="page typeset"><div class="running"><span>Financial Mathematics</span><span>4.3 · H3 · Lower RV under long gamma</span></div><div class="wrap"><div class="body">
 <h2>H3. Which price should dealers use for delta?</h2>
@@ -659,7 +662,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3>Execution in other models</h3>
 <p>Kawakubo et al. determined order size from a known price <a class="paper" href="#paper-6">[6]</a>. In Frey and Stremme, demand depends on the equilibrium price <a class="paper" href="#paper-2">[2]</a>. Under short gamma, the latter rule can yield <a href="#mechanisms">multiple solutions to the clearing equation</a>.</p>
 <p>In Buis et al., hedgers observed quotes before trading and set a price limit <a class="paper" href="#paper-5">[5]</a>. We examined the effect of <a href="#execution">price limits</a> separately.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>21 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>21 / 51</span></div></section>
 
 <section id="reversals" class="page "><div class="running"><span>Financial Mathematics</span><span>4.3 · H3 · Lower RV under long gamma</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">The role of price reversals</h2>
@@ -673,7 +676,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>Switching the rule on reversals first reduced one-minute RV by 0.08081 pp. When dealers already used the current price in all other minutes, the reduction was 0.07205 pp. Averaging over both sequences gives 0.07643 pp of the total gap of 0.14950 pp. For five-minute RV, the share was 73.2%.</p>
 <div class="callout"><b>Interpretation.</b> The simulation reveals other agents’ orders before clearing. In a real market it may be impossible to identify such reversals in advance. The intermediate rules serve to measure this mechanism.</div>
 <p class="note">The share is a ratio of means across replications. We obtained the interval by resampling whole pairs 10,000 times. The estimate includes subsequent market responses.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>22 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>22 / 51</span></div></section>
 
 <section id="execution" class="page "><div class="running"><span>Financial Mathematics</span><span>4.3 · H3 · Lower RV under long gamma</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Price limits and position size</h2>
@@ -699,7 +702,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 </tbody></table>
 <p class="note">Series A and B each comprise 128 replications. Mean ΔRV measures effect size. The <a href="#position-tests">H3 test</a> uses the frequency of strict declines. All 12 sign tests yielded a Holm-adjusted <i>p</i> of 1.</p>
 <p>Even at +325 units, RV declined in only 10.94% of pairs in each series. At +812.5 units and above, neither sample contained any declines.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>23 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>23 / 51</span></div></section>
 
 <section id="value-and-variance" class="page typeset"><div class="running"><span>Financial Mathematics</span><span>4.3 · H3 · Lower RV under long gamma</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">How a trade affects the next hedge</h2>
@@ -719,7 +722,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>In the second row, five-minute RV fell in 182 pairs by an average of 0.02408 pp. In the remaining 74 pairs, it rose by an average of 0.10104 pp. The mean increase was 4.2 times the magnitude of the mean decline.</p>
 <div class="eq"><span class="math-block">\frac{182\,(-0.02408)+74\,(0.10104)}{256}\approx +0.01209\;\text{pp}</span></div>
 <p>The sign test measures how often RV declines. The mean also reflects the size of each change. The two statistics therefore answer different questions.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>24 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>24 / 51</span></div></section>
 
 <section id="measures" class="page typeset"><div class="running"><span>Financial Mathematics</span><span>4.3 · H3 · Lower RV under long gamma</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Hedging frequency and the RV sampling interval</h2>
@@ -742,7 +745,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3 aria-level="4">When hedging and sampling coincide</h3>
 <p>We also varied the hedging schedule. With trading and sampling every three minutes, the grid starting at the open yielded 123 declines and 133 increases. All absolute changes were below 0.01 pp. After averaging over three offsets on the same price paths, RV fell in all 256 pairs by an average of 0.02246 pp.</p>
 <p>Shifting the sampling grid leaves trades unchanged. Shifting the dealers’ schedule changes prices too. The <a href="#depth-panel">table in Appendix B</a> allows separate choices of hedging frequency and RV interval.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>25 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>25 / 51</span></div></section>
 
 <section id="depth-replication" class="page "><div class="running"><span>Financial Mathematics</span><span>4.3 · H3 · Lower RV under long gamma</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">At what depth does RV fall in most pairs?</h2>
@@ -756,7 +759,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>At 4.375×, RV declined in 298 of 512 pairs. Across all 512 pairs, mean ΔRV was −0.00018 pp. No decline exceeded 0.01 pp.</p>
 <p>With three-minute hedging and five-minute RV, all 512 pairs showed declines relative to the fixed hedge at every depth. At 1×, this schedule yielded lower RV than one-minute hedging in 198 pairs in the first series and 193 in the second.</p>
 <p class="note">The thresholds apply only to the tested depths. They depend on the sample, the grid and the number of comparisons.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>26 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>26 / 51</span></div></section>
 
 <section id="current-clocks" class="page "><div class="running"><span>Financial Mathematics</span><span>4.3 · H3 · Lower RV under long gamma</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Do dealers trade at the same time?</h2>
@@ -772,7 +775,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 </tbody></table>
 <p class="note">Mean differences from a fixed hedge in pp. We averaged over five sampling offsets within each day. In every cell, RV declined in all 256 pairs under long gamma and in none under short gamma.</p>
 <p>In series 48,000,000, hedging every 15 minutes from the open yielded 47 declines in one-minute RV out of 256 at +650 units and two at +1,300. This schedule had a fixed starting time. Figure 3 averages across all possible starting times.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>27 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>27 / 51</span></div></section>
 
 <section id="agents" class="page "><div class="running"><span>Financial Mathematics</span><span>4.3 · H3 · Lower RV under long gamma</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Market composition and the share of declines</h2>
@@ -794,7 +797,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3 aria-level="4">Strikes and temporary liquidity withdrawals</h3>
 <p>In a separate series of 256 pairs, <b>one-minute</b> RV declined in 2 pairs with one strike, 6 with three strikes and 12 with five. Matching the opening gamma of the five-strike portfolio to that of a single strike yielded 3 declines. When depth temporarily fell after a large reference price move, only one decline remained.</p>
 <p>Using the <a href="#delta-prices">current clearing price for delta</a> in series 48,000,000 yielded the opposite result. With minute-by-minute hedging at 1× depth, one-minute RV fell in all 256 pairs in each of the 18 configurations.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>28 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>28 / 51</span></div></section>
 
 <section id="basefind" class="page divider"><div class="running"><span>Financial Mathematics</span><span>V · Conclusions</span></div><div class="wrap"><div class="body">
 <div class="chapter-head"><div class="chapter-no">Part V</div><h1>Conclusions</h1><p>With full execution, hedging has a larger effect on volatility in a shallow market. Whether it dampens price fluctuations depends on the sign of the position and on how dealers calculate and execute their orders.</p></div>
@@ -802,7 +805,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <div class="chapter-row"><b><a href="#base-results">Findings for H1–H3</a></b><span>Under short gamma, the effect increased near the close. Under long gamma, using delta based on the current clearing price reduced one-minute RV in most pairs.</span></div>
 <div class="chapter-row"><b><a href="#conclusion">Size and sign of the effect</a></b><span>Replaying the same orders at two depths nearly reproduced the daily gap. A price limit reversed its sign for one-minute RV.</span></div>
 <div class="chapter-row"><b><a href="#majority">The majority and the mean</a></b><span>In a separate test, RV declined in most pairs, but larger increases in the remaining pairs raised the mean.</span></div>
-</div></div></div><div class="foot"><span>Hedging options on expiration day</span><span>29 / 51</span></div></section>
+</div></div></div><div class="foot"><span>The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>29 / 51</span></div></section>
 
 <section id="base-results" class="page "><div class="running"><span>Financial Mathematics</span><span>V · Conclusions</span></div><div class="wrap"><div class="body">
 <h2>What the results imply for 0DTE markets</h2>
@@ -814,7 +817,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3>Implications and limitations</h3>
 <p>The contrast with the stabilizing effect reported by Amaya et al. <a class="paper" href="#paper-7">[7]</a> warrants caution. They estimated the effect of aggregate gamma on an index. We changed the hedge rule for a fixed call position. Interpreting gamma in practice requires information on depth, execution and strike concentration. The model omits order queues and funding constraints and takes option positions as given. <a href="#stylized-facts">Relative to SPY</a>, it overstated volatility and understated multiday clustering. We found no clear leverage effect.</p>
 <p>Future research could match dealer positions by strike with time-stamped stock trades and order book depth. This would allow us to test whether prices move further after hedge trades when liquidity is scarce in the final hour.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>30 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>30 / 51</span></div></section>
 
 <section id="papers" class="page sources"><div class="running"><span>Financial Mathematics</span><span>References</span></div><div class="wrap"><div class="body">
 <h2>References and course materials</h2>
@@ -836,14 +839,14 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p class="note">SPY data sources appear under <a href="#spy-base">calibration</a>, <a href="#stylized-facts">daily returns</a> and <a href="#seconds">market data</a>.</p>
 <h3>Code, figures and text</h3>
 <p class="note">We describe the development process, code checks and use of <a href="https://openai.com/codex/">OpenAI Codex</a> in the <a href="#development">methods section</a>. We used Codex and the academic writing course materials when drafting and translating the text.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>31 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>31 / 51</span></div></section>
 
 <section id="appendices" class="page divider"><div class="running"><span>Financial Mathematics</span><span>Appendices A–C</span></div><div class="wrap"><div class="body">
 <div class="chapter-head"><div class="chapter-no">A–C</div><h1>Appendices</h1><p>Model calibration, additional market characteristics and statistical details of the experiments.</p></div><div class="chapter-guide">
 <div class="chapter-row"><b><a href="#spy-base">A · The model and SPY</a></b><span><a href="#spy-base">One-minute data</a>, <a href="#stylized-facts">daily return distributions and autocorrelations</a>, <a href="#ablation">external shocks</a>, <a href="#calibration">alternative calibration</a> and <a href="#seconds">limitations of market data</a>.</span></div>
 <div class="chapter-row"><b><a href="#depth-panel">B · Market design</a></b><span><a href="#depth-panel">Market depth</a>, <a href="#price">price divergence</a>, <a href="#price-freeze">a pause in hedging</a>, <a href="#mixed">offsetting positions</a>, <a href="#mechanisms">market clearing</a>, <a href="#hedge-threshold">trading thresholds</a> and <a href="#pnl">profit and loss</a>.</span></div>
 <div class="chapter-row"><b><a href="#position-tests">C · Statistical tests</a></b><span><a href="#position-tests">Six position sizes</a>, all 36 tests in <a href="#tests-a">series A</a> and <a href="#tests-b">series B</a>, and <a href="#timing-tests">RV sampling</a>, <a href="#window-tests">hourly windows</a> and <a href="#newtests">paired tests</a>.</span></div>
-</div><p class="chapter-note">Return to the main findings via the <a href="#main">three original tests</a> or the <a href="#robustness">robustness checks for H1, H2 and H3</a>.</p></div></div><div class="foot"><span>Hedging options on expiration day</span><span>32 / 51</span></div></section>
+</div><p class="chapter-note">Return to the main findings via the <a href="#main">three original tests</a> or the <a href="#robustness">robustness checks for H1, H2 and H3</a>.</p></div></div><div class="foot"><span>The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>32 / 51</span></div></section>
 
 <section id="spy-base" class="page "><div class="running"><span>Financial Mathematics</span><span>Appendix A · The model and SPY data</span></div><div class="wrap"><div class="body">
 <h2>Calibration and validation using SPY</h2>
@@ -863,7 +866,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>The frequency of large moves in v5 is close to that of SPY. Adjacent returns are less correlated than in v4. However, v5 overstates mean RV and understates intraday volatility clustering. We reused this quarter in a <a href="#calibration">separate calibration</a>.</p>
 <h3>Why the speed of adjustment matters for hedging</h3>
 <p>With long gamma at 1× depth, one-minute RV fell in 13 of 64 pairs in v4. Increasing response speed alone reduced the count to 3. Changing only the amplitude reduced it to 9. Changing both left one decline. The faster prices reflect news, the less time dealers have to trade on the previous signal.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>33 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>33 / 51</span></div></section>
 
 <section id="stylized-facts" class="page course"><div class="running"><span>Financial Mathematics</span><span>Appendix A · The model and SPY data</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Properties of daily returns</h2>
@@ -882,7 +885,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <figure><img src="figures/en/market-acf.svg" alt="In v5 the autocorrelation of absolute returns quickly falls to zero. For SPY it remains positive at most lags."><figcaption><b>Figure 5.</b> Autocorrelations at lags of 1 to 20 sessions with the hedge fixed at the open and depth at 1×. The band shows variation across v5 paths. The orange line represents one year of SPY data.</figcaption></figure>
 <p>Kurtosis in v5 exceeds the Gaussian benchmark of 3 but falls short of the SPY estimate. The model overstates annualized volatility. Figure 5 shows that the autocorrelation of absolute returns in v5 is close to zero by day five. Volatility clustering persists longer in SPY.</p>
 <p class="note">For each regime, the simultaneous 95% confidence band for return autocorrelations includes zero at all 20 lags. The 95% interval for the leverage effect in the control [−0.022, 0.011] also includes zero. We drew 4,000 bootstrap samples of whole paths and pooled moments without forming pairs across path boundaries.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>34 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>34 / 51</span></div></section>
 
 <section id="daily-hedge" class="page "><div class="running"><span>Financial Mathematics</span><span>Appendix A · The model and SPY data</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">From one-minute returns to longer horizons</h2>
@@ -910,7 +913,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 </tbody></table>
 <p class="note">The S&amp;P 500 series uses 2007–2016 closing prices from <code>stockdata.csv</code>. Index returns include overnight moves. The model covers trading hours only. The v5 row reports means for 32 new paths at 1× depth with a fixed hedge. We used 32 Gaussian series scaled to index volatility as a benchmark. Lags are in days.</p>
 <p>The longer v5 series still exhibit heavy tails and weak autocorrelation in absolute returns on consecutive days. Correlations at lags 5 and 20 are close to zero, as is the leverage effect. The agent rules omit margin calls after losses, which could otherwise amplify selling.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>35 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>35 / 51</span></div></section>
 
 <section id="ablation" class="page "><div class="running"><span>Financial Mathematics</span><span>Appendix A · The model and SPY data</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">What accounts for heavy tails?</h2>
@@ -936,7 +939,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 </tbody></table>
 <p class="note">H1 and H2 are measured in pp of RV. H3 reports the share of declines at 1× depth. The intervals are pointwise. We applied Holm’s correction to six one-sided tests at α = 0.05. The four <i>t</i>-tests had 63 degrees of freedom. Neither exact sign test had ties.</p>
 <p>Both specifications supported H1 and H2. All four bootstrap intervals for the means lie above zero. For H3, only two pairs in each specification showed a decline. Thus, changing the distribution and scale of external shocks left the original decisions unchanged. We did not test whether the effect sizes were equal.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>36 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>36 / 51</span></div></section>
 
 <section id="calibration" class="page compact-page"><div class="running"><span>Financial Mathematics</span><span>Appendix A · The model and SPY data</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">An alternative volatility calibration</h2>
@@ -962,7 +965,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 </tbody></table>
 <p class="note">We normalized absolute returns within each session. The three SPY quarters comprised 62, 62 and 61 full sessions, respectively. Each model used 512 replications.</p>
 <p>We selected the 30-minute specification using the first quarter of 2024. The correlation error fell by 41% at the 30-minute lag but rose by 0.0075 at the five-minute lag. This quarter therefore forms part of model selection. The independent one-year validation of baseline v5 begins in April 2024.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>37 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>37 / 51</span></div></section>
 
 <section id="calibrated-tests" class="page "><div class="running"><span>Financial Mathematics</span><span>Appendix A · The model and SPY data</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Sensitivity of effect sizes to calibration</h2>
@@ -980,7 +983,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3 aria-level="4">Performance of the Q2 calibration under stress</h3>
 <p>We also tested the Q2 calibration without the intraday multiplier under 23 stress conditions with at least 100 agents. For each model we retained the original Holm adjustment over 288 tests before selecting the 276 eligible results. Two decisions changed between models. With 20 fundamentalists and 40 chartists, the number of declines under long gamma fell from 154 to 140 at three minutes and from 156 to 143 at five minutes. Both counts remained above half the sample, but neither majority was statistically significant.</p>
 <p class="note">The 30-minute specification serves as a robustness check. The main analysis uses baseline v5. The next section examines <a href="#seconds">what market data can establish</a>.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>38 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>38 / 51</span></div></section>
 
 <section id="seconds" class="page "><div class="running"><span>Financial Mathematics</span><span>Appendix A · The model and SPY data</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">What market data can establish</h2>
@@ -999,7 +1002,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3 aria-level="4">Does low market depth precede larger price changes?</h3>
 <p>In the same five sessions in October 2013, absolute price moves in the next minute were 0.129 bp smaller on average after minutes with little volume at the best quotes. We observed the expected increase on only two of the five days.</p>
 <div class="callout"><b>Limitations.</b> The quote, expiration calendar and option flow data cover different periods. They cannot identify the share of SPY price fluctuations attributable to hedging.</div>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>39 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>39 / 51</span></div></section>
 
 <section id="depth-panel" class="page "><div class="running"><span>Financial Mathematics</span><span>Appendix B · Market design</span></div><div class="wrap"><div class="body">
 <h2>Hedging frequency and market depth</h2>
@@ -1014,7 +1017,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p class="note">Replications 48,000,000–48,000,255. We averaged over sampling offsets within each day. Shading indicates the results of two-sided sign tests after Holm’s correction for 2,560 comparisons with the fixed hedge. White cells also include significant majorities in the opposite direction.</p>
 <p class="depth-online note"><a href="H3-depth.html">Full table with replication sets, sampling options and charts</a></p>
 <p class="depth-offline note">For other depths, open the attached <code>H3-depth.html</code> in a browser. You can select market depth, the replication set and the starting point of the RV sampling grid.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>40 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>40 / 51</span></div></section>
 
 <section id="price" class="page typeset"><div class="running"><span>Financial Mathematics</span><span>Appendix B · Market design</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Price divergence between the two markets</h2>
@@ -1028,7 +1031,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>Consider short gamma at 1× depth with hedging every three minutes in the series starting at 48,000,000. Sampling every three minutes from the open yielded 107 declines and 149 increases in daily RV. After averaging over the three offsets, RV rose in all 256 pairs, by 0.03799 pp on average.</p>
 <p>Shifting the start of the sampling grid leaves both price paths and the distance between them unchanged. It affects only how we group returns <a href="#measures">when calculating RV</a>.</p>
 <div class="callout">The gap relative to the market with a fixed hedge measures how far hedging moved the price. To assess pricing accuracy, we also compare the price with the <a href="#price-freeze">fundamental value</a>, which is known in the simulation.</div>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>41 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>41 / 51</span></div></section>
 
 <section id="price-freeze" class="page typeset"><div class="running"><span>Financial Mathematics</span><span>Appendix B · Market design</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">A temporary pause in hedging</h2>
@@ -1043,7 +1046,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <tr><td>Daily RV, 5-min returns</td><td>−0.02684 pp [−0.02772, −0.02596]</td><td>256</td></tr>
 <tr><td>Absolute pricing error</td><td>+0.08605 bp [+0.08031, +0.09180]</td><td>3</td></tr></tbody></table>
 <p>With long gamma at 1× depth and hedging every three minutes, five-minute RV fell in every pair. Yet pricing error rose in 253 of 256 pairs. Mean error increased from 1.359 to 1.445 bp.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>42 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>42 / 51</span></div></section>
 
 <section id="mixed" class="page "><div class="running"><span>Financial Mathematics</span><span>Appendix B · Market design</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Dealers with opposing positions</h2>
@@ -1066,7 +1069,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 </tbody></table>
 <p class="note">Mean daily share turnover at 1× depth. Gross turnover sums absolute order sizes across dealers. Net turnover sums the absolute net dealer flow across auctions. In the first two rows, each dealer had a 50% probability of going long.</p>
 <p>Even with an exactly zero net position, staggering trades across minutes produced a mean absolute price gap of 0.00078% relative to the control. Equal probabilities of long and short positions do not guarantee zero net exposure in any given replication. Sections <a href="#shock-depth">H1</a> and <a href="#h2-windows">H2</a> compare these results with the case where all dealers are short gamma.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>43 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>43 / 51</span></div></section>
 
 <section id="mechanisms" class="page wide"><div class="running"><span>Financial Mathematics</span><span>Appendix B · Market design</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Multiple clearing prices and trade thresholds</h2>
@@ -1086,7 +1089,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p>With long gamma, scheduled hedging reduced five-minute RV relative to the hedge fixed at the open in all 256 pairs. Threshold hedging did so in 223. For one-minute RV, the counts were 1 and 4, respectively.</p>
 <p>At similar trade counts, threshold hedging kept portfolio delta closer to zero and required more turnover. The average increase in five-minute RV relative to scheduled hedging was below 0.01 pp for both signs of gamma.</p>
 <p class="note">¹ We measured residual delta after each auction before expiration, including minutes without a trade. <a href="#newtests">Sample and statistical tests</a>.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>44 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>44 / 51</span></div></section>
 
 <section id="pnl" class="page wide"><div class="running"><span>Financial Mathematics</span><span>Appendix B · Market design</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Profits and risks by agent type</h2>
@@ -1104,7 +1107,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <h3 aria-level="4">Accounting checks</h3>
 <p>Clients and dealers exchange the option premium and payoff. Before rounding, total P&amp;L across all 100 agents is zero. In the original experiment, the largest deviation of aggregate cash balances from the initial total was below 0.000001 currency units. The share imbalance was below 0.000001 shares.</p>
 <p class="note">Individual results and schedule comparisons are available in <code>comparison/dealer-hedging/agent-pnl/</code> (<code>individual.csv</code> and the <code>schedules/</code> directory).</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>45 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>45 / 51</span></div></section>
 
 <section id="position-tests" class="page "><div class="running"><span>Financial Mathematics</span><span>Appendix C · Statistical tests</span></div><div class="wrap"><div class="body">
 <h2>Tests across position sizes</h2>
@@ -1125,7 +1128,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <div class="callout"><a href="#tests-a">Series A</a> and <a href="#tests-b">series B</a> across six sizes and three hypotheses yielded <b>36 one-sided tests</b> with a single Holm adjustment. The adjusted <i>p</i> was below 0.000023 in all 24 tests of H1 and H2 and equal to 1 in all 12 sign tests of H3.</div>
 <p>For H1 and H2, the lower bounds of the individual 95% Student’s t intervals and bootstrap intervals were positive. We used 10,000 bootstrap resamples of replications. Omitting one pair at a time never changed the sign of the mean. We did not test differences between adjacent sizes.</p>
 <p>H3 had no ties. The largest share of declines was 14 of 128, with an exact 95% interval from 6.11% to 17.67%. Even the upper bound is below 50%.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>46 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>46 / 51</span></div></section>
 
 <section id="tests-a" class="page size-detail"><div class="running"><span>Financial Mathematics</span><span>Appendix C · Statistical tests</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Position size · Series A</h2>
@@ -1159,7 +1162,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 </tbody></table>
 <p class="note">H1 and H2 compare 0.5× with 2× under short gamma. Paired <i>t</i>-tests and Student’s <i>t</i> intervals use 127 degrees of freedom. H₀ specifies μ ≤ 0 and the alternative μ &gt; 0. For H3 at 1× under long gamma, <i>k</i> counts declines. There were no ties. We used the exact sign test and Clopper–Pearson intervals. For the probability of a decline, H₀ specifies π ≤ ½ and the alternative π &gt; ½.</p>
 <p class="size-result">All six sizes supported H1 and H2. None supported H3. <a href="#tests-b">Series B</a></p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>47 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>47 / 51</span></div></section>
 
 <section id="tests-b" class="page size-detail"><div class="running"><span>Financial Mathematics</span><span>Appendix C · Statistical tests</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Position size · Series B</h2>
@@ -1193,7 +1196,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 </tbody></table>
 <p class="note">H1 and H2 compare 0.5× with 2× under short gamma. Paired <i>t</i>-tests and Student’s <i>t</i> intervals use 127 degrees of freedom. H₀ specifies μ ≤ 0 and the alternative μ &gt; 0. For H3 at 1× under long gamma, <i>k</i> counts declines. There were no ties. We used the exact sign test and Clopper–Pearson intervals. For the probability of a decline, H₀ specifies π ≤ ½ and the alternative π &gt; ½.</p>
 <p class="size-result">All six sizes supported H1 and H2. None supported H3. <a href="#tests-a">Series A</a></p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>48 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>48 / 51</span></div></section>
 
 <section id="timing-tests" class="page extra-tests"><div class="running"><span>Financial Mathematics</span><span>Appendix C · Statistical tests</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Sampling intervals and delta timing</h2>
@@ -1226,7 +1229,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <tr><td>Current − lag · 5</td><td>87.50%</td><td>[82.81, 91.29]</td><td>224</td><td>1.17·10<sup>−36</sup></td><td>2.34·10<sup>−36</sup></td><td>Yes</td></tr>
 </tbody></table>
 <p class="note">Lag and current refer to the previous and current auction prices used for delta. Fixed means the opening hedge. Comparisons with fixed use H3’s alternative. Direct tests use π = ½ against π ≠ ½. Current-price delta lowered RV in a majority of pairs relative to lagged delta at both intervals. Only lag versus fixed at one minute lacked support.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>49 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>49 / 51</span></div></section>
 
 <section id="window-tests" class="page extra-tests"><div class="running"><span>Financial Mathematics</span><span>Appendix C · Statistical tests</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Hourly windows, strikes and execution</h2>
@@ -1259,7 +1262,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <tr><td>H2 · 3</td><td>0.00423</td><td>[0.00034, 0.00811]</td><td>2.14</td><td>0.0165</td><td>0.0827</td><td>No</td></tr>
 </tbody></table>
 <p class="note">Holm families contain 2, 12 and 64 tests, respectively. Row two tests μ = 0 against μ ≠ 0. Other means use μ ≤ 0 against μ &gt; 0. H3 uses the exact test of π ≤ ½ against π &gt; ½. <i>K</i> counts declines and bounds are in %. The flat profile retained H2 with no detectable change. Five strikes still supported H2. Under execution constraints, H1 lacked support at one minute and H2 at three. Both delta rules supported H3 at one minute.</p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>50 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>50 / 51</span></div></section>
 
 <section id="newtests" class="page methods"><div class="running"><span>Financial Mathematics</span><span>Appendix C · Statistical tests</span></div><div class="wrap"><div class="body">
 <h2 aria-level="3">Statistical tests for additional experiments</h2>
@@ -1288,7 +1291,7 @@ html[lang="en"] #measuring p{line-height:1.5;}
 <p class="note">The table reports pointwise Student’s t intervals. Five differences in the second series were significant. The test of replayed orders found no significant difference, which does not establish equivalence.</p>
 <p>We pooled two earlier sets of 256 pairs for the <a href="#depth-replication">80 simultaneous intervals for H3</a>. Further test statistics appear in <a class="screen-tests" href="Tests-en.html">the supplementary tables</a><span class="print-tests">the attached file <code>Tests-en.html</code></span>. Other numerical comparisons are descriptive.</p>
 <p class="note"><a href="https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/main/README.md#%D0%BA%D0%B0%D0%BA-%D0%B2%D0%BE%D1%81%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%B8-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D1%8B">Reproduction instructions in the GitHub README</a></p>
-</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　Hedging options on expiration day</span><span>51 / 51</span></div></section>
+</div></div><div class="foot"><span><a href="#contents">Contents</a>　/　The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>51 / 51</span></div></section>
 <!-- KaTeX for equation rendering, MIT license in math/LICENSE.txt. https://katex.org/ -->
 <script src="math/katex.min.js"></script>
 <script>

@@ -2,14 +2,14 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Глубина рынка и хеджирование · v5</title>
+<title>The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</title>
 <style>
 :root{--cobalt:#213f9c;--ink:#122957;--blue:#1c41a0;--muted:#4e6185;--line:#c6d2ea;--p:clamp(20px,4vw,58px)}
 *{box-sizing:border-box}
 body{margin:0;background:#e8edf6;color:var(--ink);font:16px/1.48 "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:1210px;margin:0 auto;background:#fff;min-height:100vh;padding:0 var(--p) 30px;box-shadow:0 2px 28px #142d5810}
 header{margin:0 calc(-1 * var(--p));background:var(--cobalt);color:#fff;padding:22px var(--p) 25px}
-.running{display:flex;justify-content:space-between;align-items:center;color:#dae5ff;font-size:13px;letter-spacing:.045em}
+.running{display:flex;gap:18px;justify-content:space-between;align-items:center;color:#dae5ff;font-size:13px;letter-spacing:.045em}
 h1,h2,p,figure{margin:0}h1,h2{font-weight:400;line-height:1.16;letter-spacing:-.018em;text-wrap:balance}
 h1{font-size:clamp(28px,3.2vw,40px);margin:15px 0 11px}
 header p{font-size:15px;line-height:1.5;color:#edf3ff;max-width:1060px}
@@ -171,7 +171,7 @@ figure{padding-top:10px}
 </style>
 </head>
 <body><main id="top">
-<header><div class="running"><span>Финансовая математика</span><span>0DTE　/　Модель v5</span></div>
+<header><div class="running"><span lang="en">The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>0DTE　/　Модель v5</span></div>
 <h1>Как хедж дилеров меняет волатильность акции</h1>
 <p>Сравниваем два рынка с одними и теми же новостями и заявками клиентов. На одном дилеры обновляют хедж, на другом сохраняют его с открытия. В каждом сценарии измеряем разницу в реализованной волатильности (RV).</p></header>
 <nav aria-label="Позиции дилеров в коллах">
@@ -314,7 +314,7 @@ function updatePage(){
      if(i===mode)el('tab'+i).setAttribute('aria-current','page');
      else el('tab'+i).removeAttribute('aria-current');
    }
-   document.title=labels[mode-1]+' · Глубина рынка и хеджирование · v5';
+   document.title='The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market';
    const mixed=mode===3;
    el('depthGroup').hidden=el('chartScale').hidden=mixed;
    el('hedgeGroup').hidden=el('windowGroup').hidden=!mixed;

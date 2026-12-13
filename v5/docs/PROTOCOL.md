@@ -1,3 +1,5 @@
+**The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market**
+
 # Pre-analysis protocol for v5
 
 This replication preserves the original hypotheses and dealer rules. We fix the news response and amplitude at the values selected in the earlier autocorrelation study before examining the final seeds.
