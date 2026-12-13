@@ -1,0 +1,130 @@
+[
+  {
+    "variant": "v5",
+    "hypothesis": "H1",
+    "method": "one-sided one-sample t on paired seed contrasts",
+    "n": 64,
+    "effect": 0.061429231595427194,
+    "unit": "volatility percentage points",
+    "se": 0.005120067449925152,
+    "ci95": [
+      0.05119759322980098,
+      0.0716608699610534
+    ],
+    "statistic": 11.997738740009217,
+    "p": 3.2004813920743228e-18,
+    "skewness": 1.1253042154557322,
+    "outside_tukey_fences": 2,
+    "bootstrap_ci95": [
+      0.05206060005980876,
+      0.07143872991244626
+    ],
+    "p_holm": 1.6002406960371614e-17,
+    "reject": true
+  },
+  {
+    "variant": "v5",
+    "hypothesis": "H2",
+    "method": "one-sided one-sample t on paired seed contrasts",
+    "n": 64,
+    "effect": 0.035097330539517205,
+    "unit": "volatility percentage points",
+    "se": 0.006326135957981928,
+    "ci95": [
+      0.02245555657718363,
+      0.04773910450185078
+    ],
+    "statistic": 5.547988657315143,
+    "p": 3.064799097132301e-07,
+    "skewness": 0.8485832049018653,
+    "outside_tukey_fences": 0,
+    "bootstrap_ci95": [
+      0.02328086685779555,
+      0.0474358785429249
+    ],
+    "p_holm": 1.2259196388529203e-06,
+    "reject": true
+  },
+  {
+    "variant": "v5",
+    "hypothesis": "H3",
+    "method": "exact one-sided sign test",
+    "n": 64,
+    "ties": 0,
+    "effect": 0.03125,
+    "unit": "fraction negative",
+    "ci95": [
+      0.003807181381872369,
+      0.10837052222451712
+    ],
+    "statistic": 2,
+    "p": 1.0,
+    "median_delta_pp": 0.025014036168149012,
+    "p_holm": 1.0,
+    "reject": false
+  },
+  {
+    "variant": "normal_constant",
+    "hypothesis": "H1",
+    "method": "one-sided one-sample t on paired seed contrasts",
+    "n": 64,
+    "effect": 0.049282463419280775,
+    "unit": "volatility percentage points",
+    "se": 0.0034769221353128242,
+    "ci95": [
+      0.04233438895309737,
+      0.05623053788546418
+    ],
+    "statistic": 14.174163671585,
+    "p": 1.4461092668713574e-21,
+    "skewness": 0.546581657396842,
+    "outside_tukey_fences": 0,
+    "bootstrap_ci95": [
+      0.042732433899807874,
+      0.05622513451405094
+    ],
+    "p_holm": 8.676655601228145e-21,
+    "reject": true
+  },
+  {
+    "variant": "normal_constant",
+    "hypothesis": "H2",
+    "method": "one-sided one-sample t on paired seed contrasts",
+    "n": 64,
+    "effect": 0.025516415633445602,
+    "unit": "volatility percentage points",
+    "se": 0.005342957013165224,
+    "ci95": [
+      0.01483936801709201,
+      0.03619346324979919
+    ],
+    "statistic": 4.775710448459964,
+    "p": 5.5408689490741735e-06,
+    "skewness": 0.8470827703034706,
+    "outside_tukey_fences": 2,
+    "bootstrap_ci95": [
+      0.015606059514337097,
+      0.03619646076050536
+    ],
+    "p_holm": 1.6622606847222522e-05,
+    "reject": true
+  },
+  {
+    "variant": "normal_constant",
+    "hypothesis": "H3",
+    "method": "exact one-sided sign test",
+    "n": 64,
+    "ties": 0,
+    "effect": 0.03125,
+    "unit": "fraction negative",
+    "ci95": [
+      0.003807181381872369,
+      0.10837052222451712
+    ],
+    "statistic": 2,
+    "p": 1.0,
+    "median_delta_pp": 0.020411831144481973,
+    "p_holm": 1.0,
+    "reject": false
+  }
+]

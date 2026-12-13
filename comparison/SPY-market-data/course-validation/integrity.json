@@ -1,0 +1,19 @@
+{
+  "paths": 192,
+  "minutes_per_path": 98280,
+  "burn_in": 390,
+  "agents": {
+    "fundamentalists": 40,
+    "trend_followers": 20,
+    "clients": 20,
+    "dealers": 20
+  },
+  "archive": "daily-stylized-facts/daily.npz",
+  "matched": true,
+  "max_absolute_error": {
+    "shares_error": 1.0069925338029861e-08,
+    "cash_error": 1.043081283569336e-06,
+    "clearing_error": 3.434752482434078e-16,
+    "price_error": 4.440892098500626e-16
+  }
+}

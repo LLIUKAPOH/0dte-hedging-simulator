@@ -1,0 +1,18 @@
+{
+  "source": "FinMath Seminar 11, section 8: stockdata.csv / GSPC",
+  "sha256": "60bf505fec160ce05ba959382adee32ea6e53ce14fe22886db27c58fe1b0d26b",
+  "from_close": "2007-01-03",
+  "to_close": "2016-03-01",
+  "returns": 2305,
+  "facts": {
+    "annual_vol_pct": 21.649905801474983,
+    "kurtosis": 12.32082092788511,
+    "acf_r_1": -0.10507960958062593,
+    "acf_abs_1": 0.25854805509892936,
+    "acf_abs_5": 0.38061177022273,
+    "acf_abs_20": 0.26159508314294466,
+    "leverage": -0.1338031770054112,
+    "seminar11_centered_abs_5": 0.3805131966417088,
+    "seminar11_centered_abs_20": 0.2617351423058715
+  }
+}

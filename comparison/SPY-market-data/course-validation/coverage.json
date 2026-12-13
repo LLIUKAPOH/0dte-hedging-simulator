@@ -1,0 +1,16 @@
+{
+  "instrument": "SPY",
+  "source": "https://media.githubusercontent.com/media/Ascensao/Intraday-momentum-strategy/5a9e956994d1ca9ef16e5e0ae6af4ce4e04e87eb/spy_intra_data.csv",
+  "sha256": "d4671c48d18bdaab21f4b44e02992d2fc91070b01a357189f67b2305a75f9ee6",
+  "first": "2024-04-01",
+  "last": "2025-04-04",
+  "complete_sessions": 252,
+  "excluded_dates_and_row_counts": {
+    "2024-07-03": 348,
+    "2024-11-29": 344,
+    "2024-12-24": 332
+  },
+  "minutes_per_session": 390,
+  "timing": "09:30\u201315:59 ET, close/open, no overnight return",
+  "gaussian_seed": 113700
+}
