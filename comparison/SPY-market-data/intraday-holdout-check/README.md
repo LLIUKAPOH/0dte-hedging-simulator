@@ -1,34 +1,34 @@
-# Насколько внутридневная динамика симулятора похожа на SPY
+# How much the intraday dynamics of the simulator is similar to SPY
 
-Для дополнительного эксперимента выбрана длительность периодов активности 30 минут. Модель с такой настройкой ближе к SPY по тому, как сохраняется связь между размерами движений на интервалах 15–30 минут. В январе–марте 2024 года она всё ещё завышает среднюю дневную RV и недооценивает активность в конце сессии.
+For an additional experiment, the duration of the activity periods of 30 minutes was selected. The model with this setting is closer to SPY in terms of how the relationship between the size of movements at intervals of 15-30 minutes is maintained. In January-March 2024, it still overstates the average daily RV and underestimates activity at the end of the session.
 
-## Что проверено
+## What's tested
 
-Фоновый рынок, глубина 1×, опционы выключены. Все модельные оценки получены на одинаковых 512 новых сценариях, по три дня после разогрева. Каждый биржевой день содержит 390 минут. Январь–март 2024 использован для однократного решения между двумя длительностями. Все коэффициенты потоков получены по апрелю–июню 2023.
+Background market, depth 1×, Options are off. All model scores were obtained on the same 512 new scenarios, three days after warming up. Each trading day contains 390 minutes. January–March 2024 is used for a single solution between two durations. All flow coefficients were received from April to June 2023.
 
-| Показатель | SPY, апр–июн 2023 | SPY, июл–сен | SPY, окт–дек | SPY, янв–мар 2024 | Модель, 15 мин | Модель, 30 мин |
+| Indicator | SPY, April-June 2023 | SPY, July-Sen | SPY, Oct-Dec | SPY, January-March 2024 | Model, 15 minutes | Model, 30 minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Средняя дневная RV, % | 0,588 | 0,555 | 0,596 | 0,494 | 0,586 | 0,584 |
-| Корреляция последовательных минутных доходностей | −0,010 | −0,014 | −0,039 | +0,005 | −0,011 | −0,012 |
-| Корреляция размеров движений через 1 минуту | 0,129 | 0,111 | 0,131 | 0,134 | 0,130 | 0,126 |
-| Через 5 минут | 0,108 | 0,093 | 0,093 | 0,086 | 0,095 | 0,102 |
-| Через 15 минут | 0,081 | 0,076 | 0,074 | 0,066 | 0,054 | 0,074 |
-| Через 30 минут | 0,077 | 0,057 | 0,058 | 0,065 | 0,021 | 0,039 |
-| Доля дневной суммы квадратов в первые 30 минут, % | 13,87 | 15,14 | 12,49 | 12,42 | 13,40 | 13,40 |
-| В последние 30 минут, % | 8,44 | 9,53 | 7,98 | 11,92 | 8,27 | 8,36 |
-| Отношение пятиминутной RV к минутной | 0,973 | 0,976 | 0,968 | 0,986 | 0,979 | 0,979 |
+| Average daily RV, % | 0,588 | 0,555 | 0,596 | 0,494 | 0,586 | 0,584 |
+| Correlation of sequential minute returns | −0,010 | −0,014 | −0,039 | +0,005 | −0,011 | −0,012 |
+| Correlation of motion sizes after 1 minute | 0,129 | 0,111 | 0,131 | 0,134 | 0,130 | 0,126 |
+| In 5 minutes | 0,108 | 0,093 | 0,093 | 0,086 | 0,095 | 0,102 |
+| In 15 minutes | 0,081 | 0,076 | 0,074 | 0,066 | 0,054 | 0,074 |
+| In 30 minutes | 0,077 | 0,057 | 0,058 | 0,065 | 0,021 | 0,039 |
+| Share of daily sum of squares in the first 30 minutes, % | 13,87 | 15,14 | 12,49 | 12,42 | 13,40 | 13,40 |
+| In the last 30 minutes, % | 8,44 | 9,53 | 7,98 | 11,92 | 8,27 | 8,36 |
+| The ratio of five-minute RV to minute | 0,973 | 0,976 | 0,968 | 0,986 | 0,979 | 0,979 |
 
-Размер движения — модуль минутной лог-доходности после деления на RMS собственного дня. Корреляция вычисляется по всем внутридневным парам на данном лаге. Нормировка убирает разницу масштабов между днями, но сохраняет систематическую разницу активности между временем открытия, серединой дня и закрытием. Доля дисперсии — средняя по дням доля суммы квадратов доходностей. Пятиминутные RV усреднены по пяти фазам внутри дня.
+Motion Size – Module of minute log-yield after dividing by RMS of your own day. Correlation is calculated for all intraday pairs on this lag. Normation removes the difference in scale between days, but maintains a systematic difference in activity between opening time, mid-day and closing. The share of variance is the daily average share of the sum of the squares of returns. Five-minute RVs are averaged over five phases within a day.
 
-**Как выбирали поправку.** На Q2 отклонения в долях открытия и закрытия оказались меньше 0,6 п.п., поэтому поправка к профилю времени суток не потребовалась. В двух следующих кварталах обнаружилось слишком быстрое затухание корреляции модулей. Оно видно и после удаления среднего получасового профиля. До просмотра результатов следующего квартала зафиксировали одну замену — постоянная времени в AR(1) для интенсивности новостей и клиентского потока увеличивается с 15 до 30 минут. Аукцион и расчёт дельты по-прежнему идут по минутной сетке. На Q1 2024 ошибка корреляции на лаге 30 снизилась с 0,0431 до 0,0254 (на 41%). На лаге 5 разрыв вырос на 0,0075, на лаге 1 — на 0,0040. Все заранее указанные условия принятия поправки выполнены. Период Q1 относится к выбору настройки и не может повторно служить независимым подтверждением выбранного варианта. [Первый план](PLAN.md) и [условия сравнения длительностей](PERSISTENCE_PLAN.md).
+**How the amendment was chosen.** On Q2, the deviations in the opening and closing shares were less than 0.6 pp, so no correction to the time of day profile was required. In the next two quarters, the correlation of the modules was found to decay too quickly. It is visible after removing the average half-hour profile. Prior to the next quarter’s results, one replacement was recorded – the time constant in AR(1) for news intensity and customer flow increased from 15 to 30 minutes. The auction and settlement of the delta are still on the minute grid. At Q1 2024, the correlation error at lag 30 decreased from 0.0431 to 0.0254 (by 41%). On lag 5, the gap increased by 0.0075, on lag 1 - by 0.0040. All the predetermined conditions for the adoption of the amendment are fulfilled. The Q1 period refers to the choice of settings and cannot be repeated as an independent confirmation of the selected option. [First plan](PLAN.md) and [comparisons of durations](PERSISTENCE_PLAN.md).
 
-**Что всё ещё расходится.** Средняя дневная RV оказалась примерно на 18% выше SPY в спокойном Q1 2024. На закрытие приходится 8,36% дневной суммы квадратов против 11,92% у SPY в этом квартале. Движения свыше трёх RMS своего дня в модели встречаются в 1,33% минут против 0,96–1,11% в четырёх кварталах. Совпадение нескольких характеристик фонового рынка ограничивает выводы минутным масштабом и проверенными периодами. В сравнении нет эмпирической оценки причинного эффекта хеджа.
+**That's still going away.** Average daily RV was about 18% higher than SPY in calm Q1 2024. Closing accounts for 8.36% of the daily amount of squares versus 11.92% for SPY this quarter. Movements over three RMS of the day in the model occur in 1.33% of minutes against 0.96-1.11% in four quarters. The coincidence of several characteristics of the background market limits the conclusions to the minute scale and verified periods. In comparison, there is no empirical estimate of the causal effect of hedge.
 
-**Что стало с гипотезами.** На прежних 256 парных сценариях все 12 основных решений после поправки Холма сохранились. На минутной RV H1 составила +0,02646 п.п. против +0,02745 при прежней длительности, H2 — +0,02143 против +0,02335. В H3 число снижений при шагах 1/3/5/15 минут изменилось с 3/232/231/207 до 3/229/226/197.
+**What happened to the hypotheses?** In the previous 256 paired scenarios, all 12 major decisions after the Holm correction were retained. On the minute RV H1 was +0.02646 pp against +0.02745 at the previous duration, H2 - +0.02143 against +0.02335. In H3, the number of decreases at steps 1/3/5/15 minutes changed from 3/232/231/207 to 3/229/226/197.
 
-## Материалы и повтор
+## Materials and repetition
 
-- [Итоговая конфигурация](persistence_decision.json), [код множителя активности](persistence.py), [результаты всех четырёх кварталов с индивидуальными 95%-ными интервалами](persistence_validation.csv).
-- [Исходная проверка до поправки](validation.csv), [доли по 13 получасам](half_hours.csv), [зависимость после удаления сезонности](adjusted_persistence.csv), [эффект изменения длительности на H1–H3](hedge_check.csv).
-- [Покрытие и происхождение данных](coverage_extended.json). Кварталы содержат соответственно 61, 62, 62 и 61 полную сессию. Для SPY интервалы получены циклическим бутстрепом блоков по пять дней, для модели — бутстрепом целых сценариев, 2000 повторов.
-- Из корня проекта в окружении v5 последовательно запустить `.venv/bin/python comparison/SPY-market-data/intraday-holdout-check/validate_clock.py`, затем `persistence.py` и `hedge_check.py` из того же каталога тем же интерпретатором. Для применения в новом эксперименте передать результат `long_tapes(params, seeds, minutes=30)` в `paths`; параметры находятся в итоговой конфигурации.
+- [Final configuration](persistence_decision.json), [activity-multiplier](persistence.py), [Results of all four quarters with individual 95% intervals](persistence_validation.csv).
+- [Background check before amendment](validation.csv), [share 13 half-hour](half_hours.csv), [dependency](adjusted_persistence.csv), [effect of changing duration on H1–H3](hedge_check.csv).
+- [Coverage and origin of data](coverage_extended.json). The quarters comprise 61, 62, 62 and 61 full sessions, respectively. For SPY intervals are obtained by cyclic bootstrap blocks of five days, for the model - bootstrap whole scenarios, 2000 repetitions.
+- From the root of the project in the environment v5 sequentially run `.venv/bin/python comparison/SPY-market-data/intraday-holdout-check/validate_clock.py`then `persistence.py` and `hedge_check.py` from the same directory by the same interpreter. For use in a new experiment, transfer the result `long_tapes(params, seeds, minutes=30)` in `paths`The parameters are in the final configuration.

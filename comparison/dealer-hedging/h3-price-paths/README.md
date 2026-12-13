@@ -1,15 +1,15 @@
-# Ценовое влияние хеджирования в v5
+# Price Impact of Hedging in V5
 
-Единая выборка № 48000000–48000255 связывает три набора результатов. Все цены и RV взяты из минутного рынка v5 при одних и тех же шоках. Глубины, знаки гаммы и сроки расписаний совпадают по ключам между таблицами.
+Single sample No 48000000–48000255 It connects three sets of results. All prices and RVs are taken from the minute market v5 for the same shocks. Depths, gamma signs, and schedule dates match keys between tables.
 
-| Вопрос | Сводные результаты | Данные по сценарию |
+| Question | Consolidated results | Data on scenarios |
 |---|---|---|
-| Как изменилась дневная RV? | [4×4 против фиксированного хеджа](../../hedge-frequency-and-rv/h3-schedule-grid-replication/summary.csv) и [прямые сравнения](../../hedge-frequency-and-rv/h3-schedule-grid-replication/direct.csv). Основная оценка — clock=pooled, чувствительность — open. Величины в п.п. | [Пять парных RV для каждого сочетания](../../hedge-frequency-and-rv/h3-schedule-grid-replication/pairs.csv) |
-| Как далеко ушла цена от траектории с фиксированным хеджем? | [320 сочетаний](path_summary.csv). Ключи gamma, depth, hedge. Среднее абсолютное и знаковое расстояния в процентах цены. | [Дни и средние по сценарию](path_raw.csv) |
-| Как далеко уйдёт цена после остановки обновлений прямо сейчас? | [5120 точек](freeze_summary.csv). Ключи depth, gamma, hedge, horizon. Горизонты от 1 до 16 минут. | [Два массива по сценариям и горизонту](freeze_seeds.npz) |
+| How has the daytime RV changed? | [4×4 vs. fixed hedge](../../hedge-frequency-and-rv/h3-schedule-grid-replication/summary.csv) and [comparison](../../hedge-frequency-and-rv/h3-schedule-grid-replication/direct.csv). The main score is clock=pooled, sensitivity is open. Values in pp | [Five paired RVs for each combination](../../hedge-frequency-and-rv/h3-schedule-grid-replication/pairs.csv) |
+| How far has the price gone from a fixed hedge trajectory? | [320 combinations](path_summary.csv). Keys gamma, depth, hedge. Average absolute and iconic distances as a percentage of price. | [Days and averages by scenarios](path_raw.csv) |
+| How far will the price go after the updates stop right now? | [5120 points](freeze_summary.csv). Keys depth, gamma, hedge, horizon. Horizons are 1 to 16 minutes. | [Two Arrays by Scenario and Horizon](freeze_seeds.npz) |
 
-Шаг измерения RV и сдвиг его сетки меняют только первую метрику. Для сопоставления дневных цен используется фиксированный хедж от открытия каждой сессии. В локальной ветви контроль удерживает позицию из состояния активного рынка в минуту развилки. При обоих определениях нормируем на цену соответствующего контроля в тот же момент.
+The step of measuring the RV and the shift of its grid changes only the first metric. A fixed hedge from the opening of each session is used to compare daily prices. In the local branch, control keeps the position from an active market at the fork-minute. In both definitions, we ration the price of the corresponding control at the same time.
 
-Методы, интервалы, проверки и команды воспроизведения приведены в [описании парных цен](README-path.md) и [описании локальной остановки](README-freeze.md). Итоговая [репликация H1–H3](../../hypothesis-checks/h3-rv-report-check/README.md) также использует эту выборку.
+Methods, intervals, checks and playback commands are given in [pairing](README-path.md) and [localization](README-freeze.md). Final [replication of H1–H3](../../hypothesis-checks/h3-rv-report-check/README.md) It's also using this sample.
 
-В [ноутбуке «Акция, опцион и хедж»](Акция,%20опцион%20и%20хедж.ipynb) можно проследить цену акции, стоимость колла и позицию дилеров на одной сессии.
+In [Laptop "Promotion, option and hedge"] (Stock,%20option%20and%20hedge.ipynb) You can track the price of the share, the cost of the call and the position of the dealers in one session.

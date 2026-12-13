@@ -13,6 +13,10 @@ from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter
 import numpy as np
 
+# Localized text for the Russian edition of the report.
+import json as _json
+RU = _json.loads((Path(__file__).resolve().parents[2] / "Report.ru.json").read_text(encoding="utf-8"))
+
 REPORT = Path(__file__).resolve().parents[2]
 STUDY = REPORT.parent / "comparison/SPY-market-data/course-validation"
 BLUE, COPPER, BAND, INK = "#2449aa", "#a34720", "#dce7ff", "#11264b"
@@ -41,7 +45,7 @@ def draw():
     fig.subplots_adjust(left=0.078, right=0.99, top=0.85, bottom=0.29, wspace=0.085)
     lags = np.arange(1, 21)
     for ax, metric, title in zip(axes, ("r", "abs_r"),
-                                 ("Дневные доходности", "Модули дневных доходностей")):
+                                 (RU["daily_returns"], RU["absolute_daily_returns"])):
         ax.set_title(title, loc="left", fontsize=11, fontweight="bold", color=INK, pad=7)
         ax.set_xlim(0.6, 20.45)
         ax.set_xticks([1, 5, 10, 15, 20])
@@ -61,8 +65,8 @@ def draw():
                 markersize=2.9, markeredgewidth=0, linewidth=1.0)
         ax.plot(lags, data[metric, "v5", "mean"], color=BLUE, marker="o",
                 markersize=3.6, markeredgewidth=0, linewidth=1.6)
-    handles = [Line2D([], [], color=BLUE, marker="o", markersize=4.2, label="v5, среднее"),
-               Patch(facecolor=BAND, label="v5, от 10-го до 90-го процентиля"),
+    handles = [Line2D([], [], color=BLUE, marker="o", markersize=4.2, label=RU["v5_mean"]),
+               Patch(facecolor=BAND, label=RU["v5_10th_90th_percentiles"]),
                Line2D([], [], color=COPPER, marker="s", markersize=3.8, label="SPY")]
     fig.legend(handles=handles, ncol=3, loc="lower center", frameon=False, fontsize=9.7,
                columnspacing=1.6, handletextpad=.52, handlelength=1.8, borderaxespad=.12)
@@ -80,12 +84,12 @@ def draw_schedules():
     assert len(rows) == 12
     fig, axes = plt.subplots(ncols=2, figsize=(7.35, 2.54))
     fig.subplots_adjust(left=.108, right=.963, top=.82, bottom=.3, wspace=.37)
-    for ax, sign, title in zip(axes, (1, -1), ("Положительная гамма", "Отрицательная гамма")):
+    for ax, sign, title in zip(axes, (1, -1), (RU["long_gamma"], RU["short_gamma"])):
         ax.set_title(title, loc="left", fontsize=10.5, color=INK, fontweight="bold", pad=9)
         ax.axvline(0, linewidth=1.0, color="#7386a0")
         ax.set_axisbelow(True)
         ax.grid(axis="x", color="#d8e2f4", linewidth=.65)
-        ax.set_yticks([2, 1, 0], ["3 мин", "5 мин", "15 мин"])
+        ax.set_yticks([2, 1, 0], [RU["label_3_min"], RU["label_5_min"], RU["label_15_min"]])
         ax.set_ylim(-.45, 2.45)
         if sign == 1:
             ax.set_xlim(-.045, .011)
@@ -104,8 +108,8 @@ def draw_schedules():
             ax.errorbar(m, np.array([2, 1, 0])+offset, xerr=[m-lo, hi-m], color=color,
                         linewidth=1.5, capsize=3.5, capthick=1.2, fmt=marker, markersize=4.8)
     fig.legend(handles=[Line2D([], [], marker=marker, color=color, markersize=5, linestyle="", label=text)
-                        for marker, color, text in [("o", BLUE, "Все дилеры одновременно"),
-                                                     ("s", COPPER, "Группы в разные минуты")]],
+                        for marker, color, text in [("o", BLUE, RU["all_dealers_trade_together"]),
+                                                     ("s", COPPER, RU["dealer_groups_trade_at_staggered_times"])]],
                ncol=2, frameon=False, loc="lower center", fontsize=9.8, columnspacing=2,
                handlelength=.9, handletextpad=.4, borderaxespad=.22)
     fig.savefig(REPORT / "figures/hedge-timing.svg", metadata={"Date": None})

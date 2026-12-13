@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """Invariants of minute-scale empirical calibration. Generated with OpenAI Codex."""
 import math
 import unittest

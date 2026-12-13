@@ -1,34 +1,34 @@
-# H3 при разной частоте сделок и наблюдений цены
+# H3 with different frequency of transactions and price observations
 
-Исследование чувствительности H3 после основной серии. Использована v5 при положительной гамме и базовой глубине 1×. Взяты прежние 64 исходных seed и 256 seed эксперимента по частоте хеджа. Результаты в двух выборках показаны отдельно. Параметры рынка зафиксированы в v5.
+H3 sensitivity study after the main series. Used v5 at positive gamma and a base depth of 1×. The previous 64 seed and 256 seed experiments were taken at hedge frequency. The results in the two samples are shown separately. The market parameters are fixed in v5.
 
-**Интервал хеджирования** определяет, когда дилер пересчитывает позицию на минутных аукционах. Сравниваем три интервала (1, 5 и 15 минут) с фиксированным при открытии хеджем. Для каждого расписания моделируем собственную траекторию на тех же внешних шоках.
+**Hedging interval** determines when the dealer recalculates the position in minute auctions. We compare three intervals (1, 5 and 15 minutes) with a fixed one when opening the hedge. For each schedule, we model our own trajectory on the same external shocks.
 
-**Шаг измерения RV** определяет, какие изменения цены видит исследователь на уже полученной траектории. С начала каждой сессии суммируем минутные лог-доходности внутри последовательных непересекающихся блоков по 1, 5 или 15 минут. Все 390 минут входят ровно в один блок, границы блоков привязаны к открытию. Для каждого дня берём 100 × квадратный корень из суммы квадратов блочных доходностей, затем усредняем три дневных RV внутри seed. Контроль и активный режим всегда измеряются при одном шаге. Результаты относятся к такой фазе измерения и такому расписанию.
+**Step of measuring RV** determines what price changes the researcher sees on the trajectory already obtained. From the beginning of each session, we sum up minute log-returns within consecutive non-overlapping blocks of 1, 5 or 15 minutes. All 390 minutes are included in one block, the boundaries of the blocks are tied to the opening. For each day, take the 100 × square root from the sum of the squares of the block yields, then average the three daily RVs inside the seed. Control and active mode are always measured in one step. The results relate to this measurement phase and this timetable.
 
-## Число пар со снижением RV и средняя разность
+## Number of pairs with a decrease in RV and average difference
 
-В каждой ячейке сначала указано число seed из 256, для которых средняя за три сессии RV снизилась, затем приведена средняя разность «активный хедж минус фиксированный» в процентных пунктах дневной RV. Ничьи отсутствуют.
+In each cell, the number of seeds of 256 for which the average for the three sessions of the RV has decreased is first indicated, then the average difference of "active hedge minus fixed" in percentage points of the daily RV is given. No one's here.
 
-| Дилер обновляет хедж | Измерение через 1 минуту | Через 5 минут | Через 15 минут |
+| Dealer updates hedge | Measurement in 1 minute | In 5 minutes | In 15 minutes |
 |---|---:|---:|---:|
-| Раз в минуту | 4 · +0,048411 | 228 · −0,018763 | 192 · −0,004174 |
-| Раз в 5 минут | 1 · +0,019894 | 215 · −0,000029 | 0 · +0,000156 |
-| Раз в 15 минут | 2 · +0,017965 | 176 · −0,000013 | 153 · −0,000004 |
+| Once a minute | 4 · +0,048411 | 228 · −0,018763 | 192 · −0,004174 |
+| Every 5 minutes | 1 · +0,019894 | 215 · −0,000029 | 0 · +0,000156 |
+| Every 15 minutes | 2 · +0,017965 | 176 · −0,000013 | 153 · −0,000004 |
 
-При ежеминутном хедже меняется знак среднего эффекта, если наблюдать цены с шагом 5 или 15 минут. Промежуточные разнонаправленные движения частично погашаются при сложении лог-доходностей. На исходных 64 seed при тех же трёх шкалах хедж снизил RV в 1, 61 и 54 парах соответственно. Первое число относится к среднему за три сессии. При подсчёте по отдельным сессиям снижение минутной RV наблюдалось в 20 из 192 дней и хотя бы раз у 17 из 64 seed.
+When a minute-by-minute hedge changes the sign of the average effect, if you observe prices in increments of 5 or 15 minutes. Intermediate multidirectional movements are partially offset by the addition of log-incomes. On the original 64 seed at the same three scales, hedge reduced RV by 1, 61 and 54 pairs, respectively. The first number refers to the average for three sessions. When counting for individual sessions, a decrease in minute RV was observed in 20 of 192 days and at least once in 17 of 64 seed.
 
-При редком хедже и редких наблюдениях различия с фиксированным контролем могут быть очень малы по модулю. Например, снижение в 215 из 256 пар при обоих интервалах в 5 минут соответствует средней разности всего −0,000029 п.п. Это описание траекторий симулятора при указанном способе измерения.
+With rare hedges and rare observations, the differences with fixed control can be very small modulo. For example, a decrease of 215 out of 256 pairs at both intervals of 5 minutes corresponds to an average difference of only −0.000029 pp. This is a description of the trajectories of the simulator in the specified method of measurement.
 
-Шаги измерения исследованы после просмотра результатов основной H3. Приведены описательные оценки без новых решений о подтверждении гипотез. В [сводной таблице](summary.csv) 95%-ный интервал для среднего рассчитан отдельно в каждой ячейке процентильным бутстрэпом 20 000 выборок целых парных seed. Дни одного seed и разные способы измерения его траектории связаны между собой. Средние, интервалы и счётчики получены из [дневных значений по каждому seed](raw.csv).
+Measurement steps are examined after reviewing the results of the main H3. Descriptive estimates are given without new decisions on confirming hypotheses. In [summary-table](summary.csv) The 95% interval for the mean is calculated separately in each cell by a percentile bootstrap of 20,000 samples of whole paired seed. The days of one seed and the different ways of measuring its trajectory are related. Averages, intervals and counters are derived from [daily values for each seed](raw.csv).
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта в окружении с зависимостями v5 выполнить
+From the root of the project in an environment with dependencies v5
 
 ~~~sh
 python comparison/hedge-frequency-and-rv/h3-rv-sampling/run.py
 (cd comparison/hedge-frequency-and-rv/h3-rv-sampling && python -m unittest discover -v)
 ~~~
 
-Скрипт проверяет сохранение денег и акций, расписание дилера и совпадение минутной RV каждой пары с опубликованным значением с абсолютным допуском 10⁻¹³ п.п. Для 256 seed сверяются все четыре режима, для исходных 64 — фиксированный и ежеминутный. В raw.csv столбцы day1, day2, day3 — дневные RV в процентах, mean_rv — их среднее. В summary.csv столбцы wins и ties — число снижений и совпадений по seed, days_lower — число снижений по отдельным дням, seeds_any_day_lower — число seed хотя бы с одним таким днём.
+The script checks the preservation of money and shares, the dealer’s schedule and the coincidence of the minute RV of each pair with the published value with absolute tolerance 10⁻¹³ pp For 256 seed, all four modes are checked, for the original 64, fixed and minute-by-minute. In raw.csv, the columns day1, day2, day3 are daily RVs in percent, mean_rv is their average. In summary.csv, the columns wins and ties are the number of decreases and coincidences according to seed, days_lower are the number of decreases on individual days, seeds_any_day_lower are the number of seed with at least one such day.

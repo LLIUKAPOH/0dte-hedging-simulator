@@ -1,10 +1,10 @@
-# 0DTE: глубина рынка и ребалансировка хеджа
+# 0DTE: market depth and rebalancing hedge
 
-Общий исследовательский симулятор рынка с минутным аукционом, европейскими коллами, истекающими в конце каждой сессии, и ценой, на которую влияют исполненные заявки. Один движок обслуживает контроль, динамическое хеджирование и все уровни глубины. Масштаб и внутридневной профиль новостей оценены по минутным ценам SPY, ETF на S&P 500. Опционный портфель и глубина заданы сценарно. Убедительность выводов ограничена этим рынком.
+A general market research simulator with a minute auction, European call expiring at the end of each session, and the price affected by executed bids. One engine serves control, dynamic hedging, and all depth levels. Scale and intraday news profile priced at minute prices SPY, ETF on S&P 500. The optional portfolio and depth are given scenarioly. The credibility of the findings is limited by this market.
 
-## Запуск из чистого репозитория
+## Starting from a clean repository
 
-Проверенное окружение — Python 3.12. Команды выполнять из корня.
+The verified environment is Python 3.12. Commands run from the root.
 
 ~~~sh
 python3.12 -m venv .venv
@@ -14,56 +14,56 @@ python -m unittest discover -v
 python experiment.py
 ~~~
 
-Эксперимент по умолчанию использует версионированные агрегаты, новых загрузок не требует. Результаты пишутся в results/. Для независимой проверки можно указать другую папку: `python experiment.py --output /tmp/finmath-rerun`. Для повторной калибровки из источника выполнить `python support/calibration.py --holdout-facts`. Потребуется интернет или локальный архив источника. Условия доступа и определения метрик в [описании данных](data/README.md).
+The experiment by default uses versioned units, new downloads do not require. Results are written in results/. For independent verification, you can specify another folder: `python experiment.py --output /tmp/finmath-rerun`. For recalibration from the source, perform `python support/calibration.py --holdout-facts`. You will need an internet or local source archive. Conditions of access and definition of metrics in [description](data/README.md).
 
-## Версии и короткий прогон
+## Versions and short run
 
-| Тег Git | Команда | Что можно проверить |
+| Tag Git | Team team | What can I check? |
 |---|---|---|
-| v1-market | `python support/stage.py 1` | Клиринг и возврат цены к фундаментальной оценке, шум и трендовые заявки. Опционная позиция равна нулю. |
-| v2-static | `python support/stage.py 2` | Покупка/продажа опциона, начальный хедж, экспирация и денежный результат. Статический хедж при открытии исполняется отдельным блоком по текущей цене, поэтому с этим допущением внутридневной путь совпадает с v1. |
-| v3-study | `python support/stage.py 3 --seed 42 --output trace.csv` | Дельта пересчитывается каждую минуту. В CSV можно проследить заявку дилеров, объём, цену и удалённость от страйка. |
+| v1-market | `python support/stage.py 1` | Clearing and return of price to fundamental valuation, noise and trend orders. The optional position is zero. |
+| v2-static | `python support/stage.py 2` | Buy/sell option, initial hedge, expiry and cash result. The static hedge is executed by a separate block at the current price, so with this assumption the intraday path coincides with v1. |
+| v3-study | `python support/stage.py 3 --seed 42 --output trace.csv` | The delta is counted every minute. In CSV, you can trace the request of dealers, volume, price and distance from strike. |
 
-Теги фиксируют проверенные **конфигурации одного ядра** и доступные на этапе команды. Оценки рассчитываются через experiment.py. Все три версии доступны из последнего тега.
+Tags fix verified **single-core configuration** and available at the team stage. Estimates are calculated through experiment.py. All three versions are available from the last tag.
 
-## Эксперимент
+## Experiment
 
-В каждом сценарии 100 агентов, 1 560 минут, включая 390 минут прогрева, 64 независимых повтора. Схема — пять глубин × два знака гаммы × два режима. Всего 1 280 прогонов в эксперименте, ещё 64 базовых прогона используются для проверки рынка без опционов. Внутри каждого seed одни и те же внешние шоки подаются в обе стратегии. Таким образом, для каждого статистического контраста имеются 64 независимых наблюдения. Подробно: [зафиксированный план](docs/PROTOCOL.md), [модель и параметры](docs/MODEL.md), [литература и код аналогов](docs/SOURCES.md), [поиск готовых реализаций](docs/REPO_SEARCH.md).
+Each scenario has 100 agents, 1,560 minutes, including 390 minutes of warm-up, 64 independent repeats. The scheme is five depths × two gamma × two modes. A total of 1,280 runs in the experiment, with another 64 base runs used to test the market without options. Within each seed, the same external shocks are fed into both strategies. Thus, for each statistical contrast, there are 64 independent observations. Details: [fixed-plan](docs/PROTOCOL.md), [model](docs/MODEL.md), [literature and code](docs/SOURCES.md), [search for ready implementations](docs/REPO_SEARCH.md).
 
-## Что получилось
+## What happened?
 
-Положительный эффект означает, что ребалансировка повысила реализованную волатильность относительно сохранения первоначального хеджа. Ниже индивидуальные 95%-ные интервалы и p после поправки Холма. Интервалы описывают неопределённость симуляции при выбранных параметрах.
+A positive effect means that rebalancing has increased realized volatility relative to the preservation of the original hedge. Below are the individual 95% intervals and p after the Holm correction. Intervals describe the uncertainty of the simulation at the selected parameters.
 
-| Проверка | Эффект [95% ДИ] | Скорр. p | Интерпретация |
+| Verification | The effect [95% DI] | Scorr. p | Interpreting |
 |---|---|---:|---|
-| H1. Отрицательная гамма, эффект за день при глубине 0,5 минус эффект при глубине 2 | +0,0543 п.п. [0,0470; 0,0616] | 4,48×10⁻²² | Обновление хеджа увеличивало дневную волатильность на 0,0676 п.п. в неглубоком рынке и на 0,0133 п.п. в глубоком. |
-| H2. Та же разность глубин для изменения эффекта от предпоследнего часа к последнему | +0,0297 п.п. [0,0175; 0,0419] | 0,00000833 | На глубине 0,5 эффект вырос с 0,0299 до 0,0613 п.п., на глубине 2 — с 0,0055 до 0,0072 п.п. |
-| H3. Положительная гамма при базовой глубине: доля пар со снижением дневной волатильности | 11/64 = 17,2% [8,9%; 28,7%] | ≈1,00 | Предсказание о снижении в большинстве прогонов не подтверждено. Медианное изменение составило +0,0085 п.п. |
+| H1. Negative gamma, effect per day at a depth of 0.5 minus effect at a depth of 2 | +0.0543 pp [0,0470; 0,0616] | 4,48×10⁻²² | The hedge update increased daily volatility by 0.0676 pp in the shallow market and by 0.0133 pp in the deep. |
+| H2. Same depth difference to change effect from penultimate hour to last | +0.0297 pp [0,0175; 0,0419] | 0,00000833 | At a depth of 0.5, the effect increased from 0.0299 to 0.0613 pp, at a depth of 2 from 0.0055 to 0.0072 pp. |
+| H3. Positive gamma at base depth: the proportion of pairs with a decrease in daily volatility | 11/64 = 17.2% [8,9%; 28,7%] | ≈1,00 | The prediction of a decline in most runs is not confirmed. Median change was +0.0085 pp |
 
-H1 и H2 равнозначны. Для H2 выборка контрастов асимметрична (асимметрия 1,04); 95%-ный bootstrap-интервал [0,0184; 0,0418] даёт близкую оценку. Полные статистики, исходные и скорректированные p, размеры выборок и интервалы: [tests.json](results/tests.json).
+H1 and H2 are equivalent. For H2, contrast sampling is asymmetric (asymmetry 1.04); 95% bootstrap interval [0,0184; 0,0418] Gives a close assessment. Full statistics, baseline and adjusted p, sample sizes and intervals: [tests.json](results/tests.json).
 
-![Средний эффект ребалансировки по пяти глубинам и знакам итоговой опционной позиции](results/effects.png)
+![Average rebalancing effect on the five depths and signs of the final option position](results/effects.png)
 
-**Чувствительность.** При отрицательной гамме средний эффект за день убывает на всех пяти уровнях глубины: 0,0676 → 0,0406 → 0,0292 → 0,0184 → 0,0133 п.п. При положительной гамме знак среднего эффекта зависит от глубины. Противоположное направление заявки дилера по отношению к прошлому движению цены само по себе не гарантирует меньшую сумму квадратов последующих доходностей. Эта модель использует дискретное исполнение по следующей цене, неограниченную ликвидность на границах сессии и единый страйк. Вклад этих допущений в H3 отдельно не идентифицирован. [Все оценки по глубине](results/sensitivity.csv) · [Данные каждого прогона](results/replications.csv).
+**Sensitivity.** With negative gamma, the average effect per day decreases at all five depth levels: 0.0676 → 0.0406 → 0.0292 → 0.0184 → 0.0133 pp With a positive gamma, the sign of the average effect depends on the depth. The opposite direction of the dealer’s order in relation to the past price movement does not in itself guarantee a smaller amount of squares of subsequent returns. This model uses a discrete execution at the next price, unlimited liquidity at session boundaries and a single strike. The contribution of these assumptions to H3 is not separately identified. [All depth assessments](results/sensitivity.csv) · [Data for each run](results/replications.csv).
 
-## Насколько типичен рынок
+## How typical is the market
 
-| На одинаковой минутной сетке | SPY, 62 отложенные сессии | Базовый рынок без опционов | Отрицательная гамма с ребалансировкой, глубина 1 |
+| On the same minute grid | SPY, 62 deferred sessions | Base market without options | Negative gamma with rebalancing, depth 1 |
 |---|---:|---:|---:|
-| Средняя дневная реализованная волатильность | 1,078% | 0,929% | 0,958% |
-| Эксцесс минутных доходностей | 17,22 | 0,41 | 0,44 |
-| Корреляция соседних минутных доходностей | −0,002 | 0,133 | 0,230 |
-| Корреляция модулей соседних доходностей | 0,236 | 0,060 | 0,099 |
-| Доля минут с движением более трёх обучающих σ | 1,79% | 0,24% | 0,30% |
+| Average daily realized volatility | 1,078% | 0,929% | 0,958% |
+| Excess of one-minute returns | 17,22 | 0,41 | 0,44 |
+| Correlation of Neighboring Minute Returns | −0,002 | 0,133 | 0,230 |
+| Correlation of Neighbouring Return Modules | 0,236 | 0,060 | 0,099 |
+| Proportion of minutes with movement of more than three learning σ | 1.79% | 0.24% | 0.30% |
 
-Симулятор воспроизводит более волатильное открытие: в базовой модели RV первого часа 0,484% против 0,362% в предпоследний час; на отложенном SPY — 0,574% против 0,370%. Часть этого совпадения объясняется калибровкой внутридневного профиля новостей. Масштаб дневных движений сопоставим, но редкие экстремальные движения и устойчивость всплесков волатильности модель заметно недооценивает. Предсказуемость знака следующей минутной доходности также завышена по сравнению с близкой к нулю автокорреляцией SPY. Применять результаты как оценку вероятности реального краха или эффекта реальных дилеров SPX нельзя. [Все сопоставления](results/market_comparison.csv).
+The simulator reproduces a more volatile opening: in the base model RV of the first hour 0.484% versus 0.362% in the penultimate hour; on the delayed SPY - 0.574% versus 0.370%. Part of this overlap is due to the calibration of the intraday news profile. The scale of daytime movements is comparable, but the rare extreme movements and stability of volatility spikes are markedly underestimated by the model. The predictability of the sign of the next minute return is also overstated compared to the near-zero autocorrelation SPY. It is not possible to use the results as an estimate of the probability of a real crash or the effect of real SPX dealers. [All comparisons](results/market_comparison.csv).
 
-Для агентных симуляторов структура типична: неоднородный спрос, эндогенная цена, дискретные сделки, сравнение параллельных рынков. В [ближайшей модели Buis et al.](https://doi.org/10.1016/j.jedc.2024.104880) используется стакан, тогда как здесь глубина задаёт наклон кривых спроса в минутном аукционе. Усиление волатильности при отрицательной гамме согласуется по направлению; для положительной гаммы при базовой глубине результат иной. Численные эффекты между моделями напрямую несопоставимы.
+For agent simulators, the structure is typical: heterogeneous demand, endogenous price, discrete trades, comparison of parallel markets. In [The nearest model is Buis et al.](https://doi.org/10.1016/j.jedc.2024.104880) The order book is used, whereas here the depth sets the tilt of the demand curves in the minute auction. Increased volatility in negative gamma is consistent in direction; for positive gamma at base depth, the result is different. The numerical effects between the models are directly incomparable.
 
-## Происхождение
+## Origins
 
-Источники и формулы указаны рядом с реализацией и в обзоре. Список изученных репозиториев ограничен найденными совпадениями. Сохранены агрегаты исторических данных с атрибуцией HistoricalData.net и результаты собственной симуляции. Исходный архив и ряд минутных доходностей остаются в локальном кеше.
+Sources and formulas are listed next to implementation and in the review. The list of studied repositories is limited to the found matches. Historical data aggregates with historicalData.net attribution and the results of own simulation are saved. The source archive and a number of minute returns remain in the local cache.
 
-Для интерпретации H1 и H2 существенно, что в клиринге одна дополнительная заявка при прочих равных сильнее сдвигает цену на меньшей глубине. Эксперимент измеряет совокупный эффект последовательности исполнений. Разница между часами включает влияние времени до экспирации, удалённости цены от страйка, текущей оценки волатильности и профиля новостей. Она не идентифицирует вклад одного только истечения времени.
+For the interpretation of H1 and H2, it is essential that in clearing, one additional order, all other things being equal, shifts the price more at a lower depth. The experiment measures the cumulative effect of the sequence of executions. The difference between hours includes the impact of time to expiry, the distance of price from strike, the current volatility estimate, and the news profile. It does not identify the contribution of the expiration of time alone.
 
-Короткая проверка воспроизводимости: на чистой локальной копии прошли 11 тестов, затем повторный запуск с сохранённой калибровкой воспроизвёл все пять выходных файлов в results/ байт в байт в проверенном окружении. Историческое описание темы в корне отражает первоначальную постановку. Точные спецификации финальных тестов заданы в PROTOCOL.md.
+Short reproducibility check: 11 tests were taken on a clean local copy, then a rerun with saved calibration reproduced all five output files in results/bytes per byte in the verified environment. The historical description of the topic fundamentally reflects the initial formulation. The exact specifications of the final tests are given in PROTOCOL.md.

@@ -1,31 +1,31 @@
-# Проверка H1, H2 и H3 на общей сетке размеров позиции
+# Check H1, H2 and H3 on a common grid of position sizes
 
-13 декабря 2026 года. План этого дополнительного опыта записан до его запуска. Уже известны [первоначальные результаты](../../../v5/results/tests.json), [пять значений H1](../h1-position-size/README.md) и [отдельные проверки на 325, 650 и 1 300 единицах](../spy-recalibrated/hypotheses.csv). Исходный [протокол](../../../v5/docs/PROTOCOL.md) и его решения сохраняются.
+December 13, 2026. A plan for this additional experience is written before it launches. Already known [start-up](../../../v5/results/tests.json), [five-point1](../h1-position-size/README.md) and [separate checks on 325, 650 and 1,300 units](../spy-recalibrated/hypotheses.csv). Original [protocol](../../../v5/docs/PROTOCOL.md) And his decisions are preserved.
 
-## Что меняем
+## What we change
 
-Один параметр — модуль суммарной позиции всех 20 дилеров в коллах 0DTE, выраженный в единицах базового актива с учётом мультипликатора. В симуляторе это `market.OPTION_UNITS`. Пять уровней взяты из предыдущей проверки H1. Точка 812,5 лежит посередине между базой 650 и 975. Итого шесть уровней, из них пять помимо базы.
+One parameter is the total position module of all 20 dealers in 0DTE calls, expressed in units of the underlying asset, taking into account the multiplier. In the simulator, it's `market.OPTION_UNITS`. The five levels are taken from the previous H1 test. Point 812.5 lies midway between base 650 and 975. There are six levels in total, five of them besides the base.
 
-| Множитель позиции | 0,50 | 0,75 | 1,00 | 1,25 | 1,50 | 2,00 |
+| Position multiplication | 0,50 | 0,75 | 1,00 | 1,25 | 1,50 | 2,00 |
 |---|---:|---:|---:|---:|---:|---:|
-| Модуль позиции | 325 | 487,5 | 650 | 812,5 | 975 | 1 300 |
+| Position module | 325 | 487,5 | 650 | 812,5 | 975 | 1 300 |
 
-Знак всегда отрицательный для H1 и H2, положительный для H3. Веса дилеров, глубины внутри каждой гипотезы, остальные параметры v5 и все правила одинаковы на шести уровнях. Новых подгонок нет. Сто участников, один страйк на открытии дня, хедж раз в минуту по предыдущей цене либо сохранение хеджа с открытия, полное исполнение. На сценарий четыре сессии по 390 минут. Исключаем первую, затем усредняем внутри сценария три сессии.
+The sign is always negative for H1 and H2, positive for H3. The dealer weights, the depths within each hypothesis, the rest of the v5 parameters, and all the rules are the same on the six levels. No new fits. One hundred participants, one strike at the opening of the day, hedge once per minute at the previous price or save the hedge from the opening, full execution. The scenarios have four sessions of 390 minutes. Exclude the first, then average within scenarios three sessions.
 
-## Что считаем
+## We believe
 
-Для RV окна суммируем квадраты минутных лог-доходностей, извлекаем корень и умножаем на 100, получая `100 × sqrt(sum(r²))`. Для каждой глубины и каждого окна E — средняя по трём сессиям RV при активном хедже минус такая же RV при фиксированном хедже.
+For RV windows, we sum up the squares of minute log returns, extract the root and multiply by 100, getting `100 × sqrt(sum(r²))`. For each depth and each window, E is the average for the three sessions of an active hedge RV minus the same RV for a fixed hedge.
 
-- H1. Средняя разность E за весь день на 0,5× и 2× положительна.
-- H2. Для каждой глубины берём E последнего часа [330, 390) минус E предыдущего [270, 330). Средняя разность этих величин на 0,5× и 2× положительна.
-- H3. На 1× и при положительной гамме доля сценариев с E за весь день строго ниже нуля среди ненулевых разностей превышает 1/2.
+- H1. The average E difference for the whole day is 0.5× and 2× positive.
+- H2. For each depth, take E of the last hour [330, 390) minus E of the previous [270, 330). The average difference of 0.5× and 2× is positive.
+- H3. At 1× and with a positive gamma, the proportion of scenarios with E for the whole day is strictly below zero among non-zero differences exceeds 1/2.
 
-Две серии по 128 независимых сценариев. Серия A воспроизводит номера 113710000–113710127 из проверки H1. Серия B использует другие номера 113730000–113730127. На каждом номере внешние шоки общие для всех размеров, глубин, знаков и стратегий. Не объединяем серии и не считаем размеры позиции независимыми наблюдениями.
+Two series of 128 independent scenarios. Series A reproduces numbers 113710000–113710127 from the H1 check. Series B uses other numbers 113730000-113730127. On each issue, external shocks are common to all sizes, depths, signs, and strategies. We do not combine the series and do not consider the size of the position as independent observations.
 
-## Правила вывода и проверки
+## Rules of withdrawal and verification
 
-Для H1 и H2 используем односторонние t-тесты по парным разностям с границей ноль, для H3 — точный односторонний тест знаков с границей 1/2. Нулевые гипотезы включают границу и меньшие значения. Уровень 5%, одна поправка Холма на все 36 проверок этого опыта (две серии, шесть уровней, три гипотезы). Индивидуальные двусторонние 95%-е интервалы, для долей точные. Для средних проверяем асимметрию, выбросы по Тьюки, оценки при поочерёдном исключении одного сценария и бутстреп по 10 000 выборкам целых сценариев. Сохраняем все наблюдения. Решение сопоставляем с исходным на каждом уровне. Соседние уровни между собой формально не сравниваем.
+For H1 and H2, we use one-sided t-tests for paired differences with a zero border, for H3, we use an exact one-sided test with a 1/2 border. The null hypotheses include a boundary and lower values. Level 5%, one Holm correction on all 36 tests of this experience (two series, six levels, three hypotheses). Individual two-way 95% intervals, for the shares are accurate. For averages, we check asymmetry, Tukey emissions, estimates with the alternate exclusion of one scenario and a bootstrap of 10,000 samples of entire scenarios. Keeping all observations. The solution is compared with the original at each level. Neighboring levels are not formally compared.
 
-Сверяем с архивом исходные парные RV для 64 сценариев при 650. На пяти общих уровнях проверяем соответствие всех 640 контрастов H1 прежней серии A. Проверяем число минут, балансы, отсутствие внутридневных заявок хеджа в контроле, одинаковые доходности в фиксированном режиме при разных размерах и повторно считаем статистику из сохранённых наблюдений. В каталоге эксперимента сохраняем план, код, средние RV по режимам и окнам, парные разности, сводку тестов и результаты сверки.
+Verify the original paired RVs for 64 scenarios with 650. In five general levels, check the compliance of all 640 H1 contrasts with the previous A series. We check the number of minutes, balances, no intraday hedge orders in control, the same returns in fixed mode at different sizes and recalculate the statistics from the stored observations. In the catalog of the experiment, we save the plan, code, average RVs by modes and windows, paired differences, a summary of tests and reconciliation results.
 
-Подготовлено с помощью [OpenAI Codex](https://openai.com/codex/).
+Prepared with assistance [OpenAI Codex](https://openai.com/codex/).

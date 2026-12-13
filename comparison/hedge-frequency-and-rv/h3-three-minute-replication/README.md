@@ -1,28 +1,28 @@
-# Трёхминутный хедж на новых сценариях v5
+# Three-minute hedge on new scenarios v5
 
-Глубина 1×, два знака гаммы, 256 новых сценариев (47000000–47000255). Все режимы используют одни и те же внешние шоки внутри сценария. Дилеры либо сохраняют начальный хедж, либо обновляют его раз в три минуты. При синхронном хедже все 20 дилеров торгуют в одну фазу цикла. При разнесённом хедже они распределены между фазами группами по 6–7 человек и у каждого остаётся 130 запланированных обновлений в сессию.
+Depth 1×, gamma, 256 new scenarios (47000000–47000255). All modes use the same external shocks within scenarios. Dealers either keep the initial hedge or update it every three minutes. In a synchronized hedge, all 20 dealers trade in one phase of the cycle. In a spaced hedge, they are distributed between phases by groups of 6-7 people, each with 130 scheduled updates per session.
 
-## Результат
+## The result
 
-Для 3/5 синхронный и разнесённый хедж снизили RV относительно фиксированного в 256 из 256 пар при положительной гамме и повысили во всех 256 при отрицательной. Это выполняется при каждом из пяти смещений, усреднении внутри seed и обоих правилах границ. Четыре основных теста дали p Холма 3,45 × 10⁻⁷⁷ каждый. Проверялось большинство в заранее выбранном направлении.
+For 3/5, the synchronous and spaced hedge decreased RV relative to fixed at 256 of 256 pairs with positive gamma and increased in all 256 with negative. This is done at each of the five displacements, the average within the seed, and both boundary rules. Four major tests gave Holm-adjusted p 3.45 × 10⁻⁷⁷ everyone. The majority was checked in a pre-selected direction.
 
-В таблице — число снижений из 256. Стрелка соединяет отсчёт от открытия и среднее по всем фазам внутри seed. Покрытие — весь торговый день. Ничьих во всех 120 срезах нет.
+In the table, the number of decreases from 256. The arrow connects the countdown from the opening and the average for all phases inside the seed. Coverage is the whole trading day. No one in all 120 slices.
 
-| Сравнение | 3/3, +γ | 3/3, −γ | 3/5, +γ | 3/5, −γ |
+| Comparison | 3/3, +γ | 3/3, −γ | 3/5, +γ | 3/5, −γ |
 |---|---:|---:|---:|---:|
-| Синхронный с фиксированным | 123 → 256 | 109 → 0 | 256 → 256 | 0 → 0 |
-| Разнесённый с фиксированным | 256 → 256 | 0 → 0 | 256 → 256 | 0 → 0 |
-| Разнесённый с синхронным | 256 → 236 | 0 → 145 | 173 → 218 | 106 → 86 |
+| Synchronous with fixed | 123 → 256 | 109 → 0 | 256 → 256 | 0 → 0 |
+| Separated with fixed | 256 → 256 | 0 → 0 | 256 → 256 | 0 → 0 |
+| Spread with synchronized | 256 → 236 | 0 → 145 | 173 → 218 | 106 → 86 |
 
-При 3/3 и положительной гамме отсчёт от открытия дал небольшое большинство повышений при синхронной торговле (133 из 256, среднее +0,000067 п.п., все изменения меньше 0,01 п.п. по модулю). Сдвиги на одну и две минуты дали соответственно 256 и 254 снижения. Разнесение сделок при прежнем отсчёте тоже дало 256 снижений. При отрицательной гамме относительно фиксированного хеджа большинство остаётся на стороне повышения. При прямом сравнении двух расписаний сдвиг наблюдений на одну минуту полностью переворачивает результат для каждого знака: разнесённый даёт более высокую RV при +γ и более низкую при −γ во всех 256 парах. Фазы 0 и 2 дают обратную картину. Эти сравнения описательные.
+At 3/3 and a positive gamma, the countdown from the opening gave a small majority of increases in synchronous trading (133 out of 256, average +0.000067 pp, all changes less than 0.01 pp modulus). Shifts of one and two minutes gave respectively 256 and 254 decreases. Separation of transactions at the previous countdown also gave 256 decreases. With a negative gamma relative to a fixed hedge, most remain on the upside. By directly comparing the two schedules, a one-minute shift of observations completely reverses the result for each sign: the spaced gives a higher RV at +γ and a lower at −γ in all 256 pairs. Phase 0 and 2 give the opposite picture. These comparisons are descriptive.
 
-## Файлы и воспроизведение
+## Files and reproduction
 
-- [План до запуска](PLAN.md) задаёт четыре основные проверки. Все относятся к пятиминутной RV, полному дню и синхронному хеджу против фиксированного.
-- [Парные данные](pairs.csv) содержат среднюю за три дня RV каждого режима для одного seed, знака гаммы, шага, покрытия и фазы. Значение `pooled` означает среднее по фазам внутри одного seed. В `full` используются все 390 минут. В `equal` у всех фаз одинаковое число полных блоков.
-- [Все 120 сравнений](summary.csv) включают снижения, повышения, ничьи, среднюю разность в п.п. и оба строгих порога ±0,01 п.п. В имени контраста первым стоит режим, из RV которого вычитают RV второго. Скорректированные p приводятся для основной семьи. Срезы по отдельным смещениям используют те же 256 сценариев.
+- [Plan before launch](PLAN.md) It sets four basic checks. All refer to a five-minute RV, full day and synchronous hedge versus fixed.
+- [Paired data](pairs.csv) contain the three-day average RV of each mode for one seed, gamma sign, step, coating, and phase. Meaning `pooled` It is a phase average within a single seed. In `full` All 390 minutes are used. In `equal` All phases have the same number of full blocks.
+- [All 120 comparisons](summary.csv) include decreases, increases, draws, average pp difference and both strict ±0.01 pp thresholds In the name of the contrast, the first is the mode from which the RV of the second is subtracted. Adjusted p is given for the main family. Slices on individual biases use the same 256 scenarios.
 
-Из корня проекта с установленными зависимостями v5 выполните
+From the root of the project with established dependencies v5
 
 ~~~sh
 v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-three-minute-replication/run.py

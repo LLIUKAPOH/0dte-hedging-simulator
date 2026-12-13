@@ -1,12 +1,12 @@
-# Поиск готовых реализаций, 22.11.2026
+# Search for ready implementations, 22.11.2026
 
-Проверка дополняет литературный обзор в [SOURCES.md](SOURCES.md). Критерий пригодности: сделки дилера должны менять цену базового актива, и эффект в последний час должен возникать в результате сделок. Движок должен поддерживать одинаковые внешние шоки в контроле и эксперименте. Цель поиска — найти близкие решения, а не доказать отсутствие конкретной реализации во всех публичных или закрытых репозиториях.
+The review complements the literary review in [SOURCES.md](SOURCES.md). Suitability Criterion: Dealer transactions must change the price of the underlying asset, and the last hour effect must result from the transactions. The engine must maintain the same external shocks in the control and experiment. The purpose of search is to find close solutions, not to prove the absence of a specific implementation in all public or private repositories.
 
-## Что искали
+## Looking for
 
-Использован публичный GitHub API `GET /search/repositories` (поиск репозиториев по метаданным, не поиск по всем исходным файлам). Для воспроизведения передайте одну из строк как параметр `q`; количество результатов может измениться.
+Used public GitHub API `GET /search/repositories` (Search repositories from metadata, not search all source files). To reproduce, transfer one of the lines as a parameter `q`The number of results may change.
 
-| Запрос | Найдено |
+| Request | Found |
 |---|---:|
 | `"gamma squeeze" simulation` | 1 |
 | `"0DTE" "gamma" simulation` | 1 |
@@ -18,11 +18,11 @@
 | `"gamma squeeze" agent-based` | 0 |
 | `"gamma squeeze" simulator` | 0 |
 
-Дополнительно искали в интернете по названию статьи Buis с ключами «replication data software» и по именам Kawakubo и Buis с ключами «simulator code». Поиск привёл к [работе Buis и соавторов](https://doi.org/10.1016/j.jedc.2024.104880) и [работе Kawakubo и соавторов](https://doi.org/10.20965/jaciii.2014.p0558). Публичный репозиторий репликации этих работ по данным запросам не подтверждён. Это ограниченный поиск, не доказательство отсутствия материалов.
+Additionally, they searched the Internet for the Buis article with the keys “replication data software” and for Kawakubo and Buis with the keys “simulator code”. The search led to [work of Buis and co-authors](https://doi.org/10.1016/j.jedc.2024.104880) and [Kawakubo and co-authors](https://doi.org/10.20965/jaciii.2014.p0558). The public repository of the replication of these works on these requests has not been confirmed. It's a limited search, not a proof of lack of material.
 
-## Две близкие реализации
+## Two close implementations
 
-1. **gamma-exposure-0dte-agent-based-simulation**. В этой демонстрации уже есть знак гаммы, хеджирующий поток, импульсные и шумовые заявки, внутридневной горизонт и изменение спот-цены. Проверка исходного `simulationService.ts` выявила важное отличие: в последних 20% траектории хеджирующие потоки специально усиливаются, а в заданном авторами режиме squeeze удваивается воздействие заявки на цену. Использование этих правил для нашего вопроса частично предопределило бы ответ. Проверки также работают с минутами одного прогона. В проверенной версии отсутствует файл лицензии, API GitHub не указывает лицензию проекта. Исходники не переносились. [Зафиксированная версия, расчёт потоков и цены](https://github.com/oolgamakogonova-debug/gamma-exposure-0dte-agent-based-simulation/blob/18b6e0e6e5f07fd57827ac57fd5ff90878f25f13/services/simulationService.ts#L213-L280)
-2. **TheGreeksOptionAnalysis** (MIT). В секции Gamma Squeeze Jupyter-блокнота автор сравнивает две траектории при общем потоке случайных чисел. Это подходящий принцип парного сравнения. Однако цена строится по GBM с заданной положительной добавкой к дрейфу, когда цена выше начального порога; исходящая от контрагентов ликвидность и клиринг не моделируются. Это учебная иллюстрация механизма. Мы сохранили принцип сопоставимости шоков и реализовали собственный аукцион. Код не копировался. [Блокнот в проверенной версии](https://github.com/JRodriguezToledo/TheGreeksOptionAnalysis/blob/c2e90ba592b84b2e3218261e66723f41433f4448/TheGreeksJRT.ipynb) · [Лицензия этой версии](https://github.com/JRodriguezToledo/TheGreeksOptionAnalysis/blob/c2e90ba592b84b2e3218261e66723f41433f4448/LICENSE)
+1. **gamma-exposure-0dte-agent-based-simulation**. This demonstration already has a gamma sign hedging flow, impulse and noise bids, intraday horizon and spot price change. Verification of the reference `simulationService.ts` It revealed an important difference: in the last 20% of the trajectory, hedging flows are specially strengthened, and in the squeeze regime specified by the authors, the impact of the bid on the price is doubled. Using these rules for our question would, in part, predetermine the answer. Checks also work with minutes of one run. There is no license file in the verified version, and the GitHub API does not specify the project license. The source was not transferred. [Fixed version, calculation of flows and prices](https://github.com/oolgamakogonova-debug/gamma-exposure-0dte-agent-based-simulation/blob/18b6e0e6e5f07fd57827ac57fd5ff90878f25f13/services/simulationService.ts#L213-L280)
+2. **TheGreeksOptionAnalysis** (MIT). In the Gamma Squeeze Jupyter Notepad section, the author compares two trajectories with a common flux of random numbers. This is a suitable principle of pair comparison. However, the price is based on GBM with a predetermined positive addition to drift when the price is above the initial threshold; the liquidity and clearing coming from counterparties are not modeled. This is a training illustration of the mechanism. We kept the principle of comparability of shocks and implemented our own auction. The code wasn't copied. [Notepad in the verified version](https://github.com/JRodriguezToledo/TheGreeksOptionAnalysis/blob/c2e90ba592b84b2e3218261e66723f41433f4448/TheGreeksJRT.ipynb) · [License for this version](https://github.com/JRodriguezToledo/TheGreeksOptionAnalysis/blob/c2e90ba592b84b2e3218261e66723f41433f4448/LICENSE)
 
-В нашем эксперименте приближение экспирации действует через остаточное время в дельте и исполнение новой заявки на том же аукционе, который используется в предыдущий час. Таким образом, последний час может и не показать большего эффекта.
+In our experiment, the expiry approximation acts through the residual time in the delta and the execution of a new bid at the same auction as used in the previous hour. So the last hour may not show any more effect.

@@ -1,26 +1,26 @@
-# H3 по глубине, частоте хеджа и шагу RV
+# H3 in depth, hedge frequency and pitch RV
 
-[Интерактивные таблицы и графики](Глубина%20и%20хедж.html) · [360 ячеек](summary.csv) · [Пороговые точки](cutoffs.csv) · [9 парных сравнений концов сетки](endpoints.csv) · [RV по всем траекториям](raw.csv) · [План](PLAN.md).
+[Interactive tables and graphs] (Depth%20and%20hedging.html) · [360 cells](summary.csv) · [Threshold points](cutoffs.csv) · [9 paired comparisons of the ends of the grid](endpoints.csv) · [RV on all trajectories](raw.csv) · [Plan](PLAN.md).
 
-В HTML страницы 1–2 показывают положительную гамму, страницы 3–4 — отрицательную. Набор «Исходный H3» на страницах 1–2 воспроизводит значения и поправку этого каталога. Расширенная таблица включает интервал 3 минуты и использует [самостоятельную семью двусторонних проверок](../h3-signed-rv-depth/PLAN.md).
+In HTML, pages 1–2 show positive gamma, and pages 3–4 show negative gamma. The original H3 set on pages 1–2 reproduces the values and corrections of this directory. Extended table includes an interval of 3 minutes and uses [separate family of bilateral checks](../h3-signed-rv-depth/PLAN.md).
 
-Замороженная v5, положительная гамма, 256 прежних seed. При каждой из 40 глубин симулируются фиксированный хедж и три расписания, всего 40 960 траекторий. Для каждого пути трижды измеряется дневная RV, затем три дня усредняются по seed. Наблюдения начинаются на открытии. Контроль пересчитывается для той же глубины, шага и seed. В строках summary.csv отрицательная mean_pp означает меньшую среднюю RV при динамическом хедже. Wins — число пар со строго меньшей RV, ties — число совпадений.
+Frozen v5, positive gamma, 256 previous seedd. At each of the 40 depths, a fixed hedge and three schedules are simulated, totaling 40,960 trajectories. For each path, the daily RV is measured three times, then the three days are averaged by seed. Observations begin at the opening. Controls are recalculated for the same depth, pitch and seed. In summary.csv, a negative mean_pp indicates a lower average RV in a dynamic hedge. Wins is the number of pairs with a strictly lower RV, ties is the number of matches.
 
-| Интервал хеджа | Шаг RV 1 мин | Шаг RV 5 мин | Шаг RV 15 мин |
+| Hedge interval | Step RV 1 min | Step RV 5 min | Step RV 15 min |
 |---|---|---|---|
-| 1 мин | С 5,625× | С 0,75× | С 0,75× |
-| 5 мин | Значимых точек нет | С 0,5× | С 3× |
-| 15 мин | Значимых точек нет | От 0,5× до 8× включительно | Только 0,5× и 0,75× |
+| 1 minute | S 5.625× | S 0.75× | S 0.75× |
+| 5 minutes | No meaningful points | 0.5×x | S 3× |
+| 15 minutes | No meaningful points | From 0.5× before 8× inclusively | Only 0.5× and 0.75× |
 
-Указаны точки сетки со значимым большинством снижений RV. «С» означает, что поддержка сохраняется до последней точки 12×. Для хеджа 15 мин и шага RV 5 мин при 12× ещё наблюдается большинство (154/256), но оно уже не проходит поправку. При обоих интервалах по 15 минут на 12× снижения наблюдаются в 140/256 пар. Частота и величина снижения дают разные характеристики. Например, при ежеминутном хедже и шаге RV 5 мин с 1× до 12× частота выросла с 228/256 до 256/256, а среднее снижение уменьшилось с 0,01876 до 0,00272 п.п.
+Grid points are indicated with a significant majority of RV decreases. “C” means that support is maintained up to the last 12× point. For a hedge of 15 min and a pitch of 5 min at 12 ×, the majority is still observed (154/256), but it is no longer corrected. At both intervals, 15 minutely 12× decrease observed in 140/256 steam. The frequency and magnitude of the decrease give different characteristics. For example, in a minute-by-minute hedge and an RV move 5 mine 1× before 12× frequency increased 228/256 before 256/256, (a) the average decrease has decreased with 0.01876 before 0.00272 pp
 
-В endpoints.csv вычислена разность эффектов при 12× и 0,5× для каждого seed. Отрицательное значение означает сдвиг в пользу динамического хеджа. При минутном измерении эффект сдвинулся вниз у всех 256 пар для каждого расписания. При ежеминутном хедже и более редком измерении знак этого парного сдвига варьировался: при 5-минутной RV вниз сдвинулась 121 пара, при 15-минутной — 127. Разность между средними и число индивидуальных снижений отвечают на разные вопросы.
+Endpoints.csv calculates the difference in effects 12× and 0.5× for each seed. A negative value indicates a shift in favor of a dynamic hedge. When measured minutely, the effect shifted downward for all 256 pairs for each schedule. In a minute-by-minute hedge and a rarer measurement, the sign of this pair shift varied: at a 5-minute RV, 121 pairs moved down, at a 15-minute one 127. The difference between averages and the number of individual decreases answer different questions.
 
-Порог относится к наблюдаемой сетке и выбранной семье из 369 тестов. Интервалы среднего индивидуальные. Работа продолжает уже изученные серии. Повторно использованные траектории не дают независимой репликации. Сетка глубин сценарная, без пересчёта в акции или доллары ликвидности SPY.
+The threshold refers to the observed grid and the selected family of 369 tests. The average intervals are individual. The work continues the already studied series. Re-used trajectories do not produce independent replication. The depth grid is scenario-based, not counted in stocks or SPY liquidity dollars.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта с Python 3.12 и зависимостями v5:
+From the root of the project with Python 3.12 and v5 dependencies:
 
 ~~~sh
 python comparison/hedge-frequency-and-rv/h3-rv-depth/run.py --workers 4
@@ -28,4 +28,4 @@ python comparison/hedge-frequency-and-rv/h3-rv-depth/summarize.py
 python comparison/hedge-frequency-and-rv/h3-rv-depth/view.py
 ~~~
 
-Симулятор проверяет сохранение денег и акций, расписание сделок и полноту панели. Все 40 960 значений минутной RV сверяются с прежним опытом по глубине, все 3 072 значения при 1× — с прежней матрицей частоты и измерения. Сверка требует точного численного равенства.
+The simulator checks the preservation of money and shares, the schedule of transactions and the completeness of the panel. All 40,960 values of minute RV are checked against the previous experience in depth, all 3,072 values at 1× - with the previous frequency and measurement matrix. Reconciliation requires precise numerical equality.

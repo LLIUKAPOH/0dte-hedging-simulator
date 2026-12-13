@@ -1,24 +1,24 @@
-# Как быстро цена учитывает новости — калибровка v5 по минутным данным SPY
+# How quickly the price takes into account the news - calibration v5 from minute data SPY
 
-Это самостоятельная диагностическая копия движка с кандидатом на изменение правила публичных новостей. Исходная версия v4 сохранена. Опционы выключены для всех оценок и контрфактов этого исследования.
+This is a self-driving diagnostic copy of the engine with a candidate to change the public news rule. The original version of v4 is saved. Options are turned off for all estimates and counterfacts of this study.
 
-## Механизм
+## Mechanism
 
-Пусть ε — изменение логарифма фундаментальной стоимости за минуту, G — разность фундаментальной лог-стоимости и лог-цены перед новостью, u — суммарный вклад прочих заявок в изменение лог-цены. Из линейного клиринга следует r = aG + bε + u. В v4 используются одни и те же коэффициенты реакции на старое расхождение и на новую публичную информацию. Для совокупной кривой спроса a=b=0,7710 (среднее реакций, взвешенное по наклону заявок). Если рынок находился в равновесии, опционов и прочих потоков нет, единичная новость вызывает движение 0,771 сейчас, 0,177 в следующую минуту, затем 0,040. Отсюда продолжение движения даже при независимых знаках новостей. Отдельная случайная заявка клиента, напротив, сдвигает цену относительно фундаментальной стоимости и стимулирует обратное движение.
+Let ε be the change in the logarithm of the fundamental value per minute, let G be the difference in the fundamental log value and the log price before the news, and let u be the total contribution of other applications to the change in the log price. From linear clearing follows r = aG + bε + u. V4 uses the same response rates for old discrepancies and new public information. For the aggregate demand curve a=b=0.7710 (average reaction weighted by tilt of applications). If the market was in equilibrium, there were no options or other flows, a single news event would cause 0.771 now, 0.177 the next minute, then 0.040. Hence the continuation of the movement even with independent news signs. A single random bid by a customer, by contrast, shifts the price relative to the fundamental value and stimulates the reverse movement.
 
-На одинаковых шоках исходная ACF 0,1552. Без трендовых заявок 0,1284; без шумовых заявок клиентов 0,2658; с немедленной передачей публичной новости в цену (b=1) −0,0125. Текущий вклад реакции на старое расхождение в нормированной лаговой ковариации составляет +0,1168, трендовых заявок +0,0308, новой информации +0,0089, текущего клиентского потока −0,0012. Это точное арифметическое разложение в исследованной выборке. Вклад нового независимого шока в лаговую ковариацию в конечной выборке может отличаться от нуля. При выключении канала меняются и будущие состояния; причинный эксперимент поэтому не обязан совпадать с одним слагаемым. [Все конфигурации и интервалы](results/ablation.csv)
+At the same shock, the original ACF 0.1552. No trending orders 0.1284; no customer noise orders 0.2658; with immediate transmission of public news to the price (b=1) −0.0125. The current contribution of the reaction to the old divergence in the normalized lag covariance is +0.1168, trending applications +0.0308, new information +0.0089, current customer flow −0.0012. This is the exact arithmetic decomposition in the sample studied. The contribution of the new independent shock to the lag covariance in the final sample may differ from zero. When the channel is switched off, the future states also change; the causal experiment therefore does not have to coincide with one component. [All configurations and intervals](results/ablation.csv)
 
-## Изменение и ограничения
+## Modification and limitations
 
-Параметр w ускоряет учёт только новой публичной информации: b=a+w(1−a). Величина a для ранее возникшего расхождения сохраняется. Обучающие цели — минутная ACF и RMS за июль–сентябрь 2022 (64 полных дня SPY), глубина 1 и нулевая позиция по опционам. Оценены w=0,6479 и амплитуда публичной новости 0,9875 против прежней 1,0939. Получено b=0,9194. Остальные параметры фиксированы. Это условная калибровка при заданных спросе, глубине и клиентском потоке. По одной исторической автокорреляции нельзя восстановить истинные правила инвесторов. [Протокол](PROTOCOL.md) · [Параметры](results/frozen.json)
+The w parameter speeds up the accounting of only new public information: b=a+w(1−a). The value of a for a previously occurring discrepancy is retained. Learning goals are the minute ACF and RMS for July–September 2022 (64 full days SPY), depth 1 and zero option position. W = 0.6479 and the amplitude of public news 0.9875 against the previous 1.0939 are estimated. Received b=0.9194. The rest of the parameters are fixed. This is conditional calibration for specified demand, depth and customer flow. Historical autocorrelation alone cannot restore true investor rules. [Protocol](PROTOCOL.md) · [Parameters](results/frozen.json)
 
-Свежая внешняя выборка — 61 полная сессия SPY в апреле–июне 2023. ACF рыночного ряда −0,0097 (95% блочный интервал −0,0235…0,0027); у исходной модели 0,1552 (0,1472…0,1631); у кандидата 0,0289 (0,0207…0,0370). Результаты моделей — 64 независимых прогона по три дня после разогрева. Ни лаги, ни суточные блоки доходностей не соединяются через границы сессий при расчёте ACF. Целиком ресэмплируются независимые прогоны или блоки из пяти последовательных рыночных сессий (циклический bootstrap).
+A fresh external sample is 61 full SPY sessions in April–June 2023. ACF market series −0.0097 (95% blockage −0.0235…0.0027); baseline 0.1552 (0.1472…0.1631); candidate 0.0289 (0.0207…0.0370). The results of the models are 64 independent runs for three days after heating up. Neither lags nor daily blocks of returns are connected across session boundaries in the ACF calculation. Independent runs or blocks of five consecutive market sessions (cyclic bootstrap) are re-emplified.
 
-Кандидат значительно ближе к околонулевой ACF доходностей, но разрыв остаётся. Другие показатели улучшаются неоднозначно. Доля минут с движением более трёх внутридневных стандартных отклонений — 1,11% в SPY, 1,04% в v4 и 1,14% у кандидата. Дневная RV — 0,588% в SPY, 0,901% в v4 и 0,934% у кандидата. Автокорреляция модулей доходностей — 0,187 в данных, 0,147 в v4 и 0,107 у кандидата. Поэтому это исправление конкретного механизма; преимущество по общей реалистичности рынка не установлено. Дилерские гипотезы H1–H3 не использовались в выборе и для кандидата не проверялись. [Полная внешняя проверка](results/validation.csv)
+The candidate is significantly closer to near-zero ACF returns, but the gap remains. Other indicators are improving ambiguously. The proportion of minutes with movement of more than three intraday standard deviations is 1.11% in SPY, 1.04% in v4 and 1.14% in candidate. Daily RV is 0.588% in SPY, 0.901% in v4 and 0.934% in candidate. The autocorrelation of the yield modules is 0.187 in data, 0.147 in v4 and 0.107 in the candidate. Therefore, this is a correction of a particular mechanism; the advantage in the overall realism of the market is not established. Dealer hypotheses H1–H3 were not used in the selection and were not tested for the candidate. [Complete external verification](results/validation.csv)
 
-## Воспроизведение
+## Reproduction
 
-Python 3.12, из этой папки:
+Python 3.12, from this folder:
 
 ~~~sh
 python3.12 -m venv .venv
@@ -30,4 +30,4 @@ python study.py train
 python study.py validate
 ~~~
 
-Агрегаты обучения сохранены. Для проверки их из первичных данных запустите `python train_moments.py`. Источник — [HistoricalData.net](https://historicaldata.net/stocks.html), проверяется хеш минутного ряда SPY. Внешняя валидация при отсутствии кеша загружает закреплённый файл. [Происхождение данных и проверка сессий](HOLDOUT.md).
+Training units are maintained. To check them from the primary data run `python train_moments.py`. Source [HistoricalData.net](https://historicaldata.net/stocks.html)The hash of the SPY minute series is checked. External validation in the absence of a cache loads the fixed file. [Origin of data and verification of sessions](HOLDOUT.md).

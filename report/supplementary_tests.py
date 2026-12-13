@@ -14,6 +14,10 @@ from pathlib import Path
 
 from scipy.stats import binomtest, t
 
+# Localized text for the Russian edition of the report.
+import json as _json
+RU = _json.loads((Path(__file__).resolve().parents[0] / "Report.ru.json").read_text(encoding="utf-8"))
+
 REPORT = Path(__file__).resolve().parent
 ROOT = REPORT.parent
 HC = "comparison/hypothesis-checks/"
@@ -116,78 +120,78 @@ def build(en):
 
     f = HC+"six-defense-checks/primary_family.csv"
     labels = L([
-        "H1 · свой рынок − повтор заявок", "Ошибка цены · хедж − контроль",
-        "H2 · дисперсия контроля − своя", "Средняя ΔRV (+γ) · дисперсия контроля − своя",
-        "RV5 · порог − таймер (−γ)", "RV5 · порог − таймер (+γ)"], [
+        RU["h1_own_market_replay"], RU["pricing_error_dynamic_fixed"],
+        RU["h2_control_variance_own_variance"], RU["mean_rv_control_variance_own_variance"],
+        RU["rv5_threshold_timer_2"], RU["rv5_threshold_timer"]], [
         "H1 · own market − replay", "Pricing error · dynamic − fixed",
         "H2 · control variance − own variance", "Mean ΔRV (+γ) · control variance − own variance",
         "RV5 · threshold − timer (−γ)", "RV5 · threshold − timer (+γ)"])
-    add("14, 19, 24, 42, 44", L("Повтор заявок, ошибка цены, дисперсия и порог", "Order replay, pricing error, variance and trade thresholds"),
-        L("Сценарии 97 361 000–97 361 255. Сравниваем средние. Для порога шаг RV равен 5 минутам, для других оценок RV — одной минуте.",
+    add("14, 19, 24, 42, 44", L(RU["order_replay_pricing_error_variance_and_trade_thresholds"], "Order replay, pricing error, variance and trade thresholds"),
+        L(RU["scenarios_97_361_000_97_361_255_we"],
           "Scenarios 97,361,000–97,361,255. We compare means. The threshold tests use five-minute RV. Other RV tests use one-minute returns."),
         f, (mean(r, name, "mean t_low t_high", True, raw="p_raw", unit=r["unit"])
             for r, name in zip(read(f), labels, strict=True)), 6)
 
     f = HC+"h3-rv-report-check/hypotheses.csv"
-    add("16, 19, 25, 38", L("Базовая v5 и четыре шага RV", "Baseline v5 at four RV sampling intervals"),
-        L("Сценарии 48 000 000–48 000 255. Хедж ежеминутный. Внутри дня усреднены все сдвиги измерения. Это база для сравнения с 30-минутной калибровкой.",
+    add("16, 19, 25, 38", L(RU["baseline_v5_at_four_rv_sampling_intervals"], "Baseline v5 at four RV sampling intervals"),
+        L(RU["scenarios_48_000_000_48_000_255_dealers"],
           "Scenarios 48,000,000–48,000,255. Dealers hedge every minute. We average all sampling offsets within each day. This is the benchmark for the 30-minute calibration."),
         f, (hypothesis(r, "", "estimate estimate_ci95_low estimate_ci95_high", adj="p_holm_12") for r in read(f)), 12)
 
     f = FM+"03-execution/hypotheses.csv"
-    regimes = dict(baseline=L("Полное исполнение","Full execution"), spread=L("Спред","Spread"),
-                   limit=L("Лимит","Price limit"), both=L("Лимит и спред","Limit and spread"))
+    regimes = dict(baseline=L(RU["full_execution"],"Full execution"), spread=L(RU["spread"],"Spread"),
+                   limit=L(RU["price_limit"],"Price limit"), both=L(RU["limit_and_spread"],"Limit and spread"))
     rows = []
     for r in read(f):
         title = f"{regimes[r['regime']]} · {r['hypothesis']} · k={r['step']}"
         rows.append(sign(r, title, "lower", "prob_lo prob_hi") if r["hypothesis"].startswith("H3")
                     else mean(r, title, "mean_pp lo95_pp hi95_pp"))
-    add("16, 20, 23", L("Лимит цены и спред", "Price limits and spreads"),
-        L("Сценарии 96 310 000–96 310 255. H3_lag использует прошлую цену, H3_current — цену текущего аукциона. H1 и H2 используют прошлую цену.",
+    add("16, 20, 23", L(RU["price_limits_and_spreads"], "Price limits and spreads"),
+        L(RU["scenarios_96_310_000_96_310_255_h3"],
           "Scenarios 96,310,000–96,310,255. H3_lag uses the preceding price and H3_current uses the current clearing price. H1 and H2 use the preceding price."), f, rows, 64)
 
     f = FM+"primary_family.csv"
-    labels = L(["Расхождение цен · событие − постоянная глубина","Расхождение цен · событие − случайные эпизоды",
-                "ΔRV · событие − постоянная глубина","ΔRV · событие − случайные эпизоды",
-                "H2 · пять страйков − один", "Разрыв ΔRV · лимит и спред − полное исполнение"],
+    labels = L([RU["price_gap_event_constant_depth"],RU["price_gap_event_random_episodes"],
+                RU["rv_event_constant_depth"],RU["rv_event_random_episodes"],
+                RU["h2_five_strikes_one"], RU["rv_gap_limit_and_spread_full_execution"]],
                ["Price gap · event − constant depth", "Price gap · event − random episodes",
                 "ΔRV · event − constant depth", "ΔRV · event − random episodes",
                 "H2 · five strikes − one", "ΔRV gap · limit and spread − full execution"])
-    add("17, 18, 23", L("Прямые сравнения рыночных механизмов","Direct comparisons of market mechanisms"),
-        L("Событие — падение глубины после движения опорной цены. Расхождение цен измерено в процентах контрольной цены. Последняя строка сравнивает разрыв между текущей и прошлой дельтой.",
+    add("17, 18, 23", L(RU["direct_comparisons_of_market_mechanisms"],"Direct comparisons of market mechanisms"),
+        L(RU["an_event_is_a_drop_in_depth_after"],
           "An event is a drop in depth after a reference price move. The price gap is a percentage of the control price. The final row compares the gap between current and lagged delta."),
         f, (mean(r, name, "estimate individual_lo95 individual_hi95", True, "p_holm6") for r, name in zip(read(f), labels, strict=True)), 6)
 
     f = HC+"h2-news-seasonality/primary.csv"
-    add("18", L("H2 и сезонность новостей","H2 and intraday news intensity"),
-        L("Ровный профиль сохраняет ожидаемую дневную дисперсию новостей. Сначала проверяем знак H2, затем сравниваем H2 двух профилей.",
+    add("18", L(RU["h2_and_intraday_news_intensity"],"H2 and intraday news intensity"),
+        L(RU["the_flat_profile_preserves_expected_daily_news_variance"],
           "The flat profile preserves expected daily news variance. We test the sign of H2 and then compare H2 across news profiles."),
-        f, (mean(r, L("Ровный профиль","Flat profile") if r["test"]=="flat_positive" else L("Ровный профиль − базовый","Flat − baseline"),
+        f, (mean(r, L(RU["flat_news_profile"],"Flat profile") if r["test"]=="flat_positive" else L(RU["flat_baseline"],"Flat − baseline"),
                  "mean_pp ci_low ci_high", r["test"]!="flat_positive") for r in read(f)), 2)
 
     f = HC+"h2-hour-boundaries/results/h2.csv"
-    names = {"H2_full_equal":L("Оба правила","Both rules"),"H2_full":L("Полный час","Full hour"),
-             "H2_equal":L("Целые блоки","Complete intervals"),"equal_minus_full":L("Целые блоки − полный час","Complete intervals − full hour")}
+    names = {"H2_full_equal":L(RU["both_rules"],"Both rules"),"H2_full":L(RU["full_hour"],"Full hour"),
+             "H2_equal":L(RU["full_blocks"],"Complete intervals"),"equal_minus_full":L(RU["complete_intervals_full_hour"],"Complete intervals − full hour")}
     for family, size in (("H2_7",7), ("shift_3",3)):
-        add("19", L("H2 по часовым окнам","H2 by time window") if size==7 else L("Изменение H2 при сокращении окна","Change in H2 under shorter windows"),
-            L("При k=1 правила совпадают. При k=3, 5 и 15 целые интервалы покрывают 57, 55 и 45 минут в каждом часу.",
+        add("19", L(RU["h2_by_time_window"],"H2 by time window") if size==7 else L(RU["change_in_h2_under_shorter_windows"],"Change in H2 under shorter windows"),
+            L(RU["the_two_rules_coincide_at_k_1_at"],
               "The two rules coincide at k=1. At k=3, 5 and 15, complete intervals cover 57, 55 and 45 minutes of each hour."),
             f, (mean(r, f"{names[r['contrast']]} · k={r['step']}", "mean_pp ci_low ci_high", size==3)
                 for r in read(f) if r["family"] == family), size)
 
     f = HF+"h3-current-auction/summary.csv"
-    names = {"lag-fixed":L("Прошлая цена − контроль","Lagged − fixed"),
-             "current-fixed":L("Текущая цена − контроль","Current − fixed"),
-             "current-lag":L("Текущая цена − прошлая","Current − lagged")}
-    add("21", L("Цена для расчёта дельты","Price used to calculate delta"),
-        L("Положительная гамма, 1×. K показывает, в скольких парах дневная RV при первом правиле ниже. В прямом сравнении правил тест двусторонний.",
+    names = {"lag-fixed":L(RU["lagged_fixed"],"Lagged − fixed"),
+             "current-fixed":L(RU["current_fixed"],"Current − fixed"),
+             "current-lag":L(RU["current_lagged"],"Current − lagged")}
+    add("21", L(RU["price_used_to_calculate_delta"],"Price used to calculate delta"),
+        L(RU["long_gamma_at_1_k_counts_the_pairs"],
           "Long gamma at 1×. K counts the pairs in which the first rule yields lower daily RV. The direct comparison of the two pricing rules is two-sided."),
         f, (sign(r, f"{names[r['contrast']]} · k={r['rv_minutes']}", "lower", "fraction_low fraction_high",r["alternative"]=="two-sided")
             for r in read(f) if r["clock"]=="phase_mean"), 6)
 
     f = "comparison/depth-and-news/h3-depth-replication/summary.csv"
-    add("26", L("Уточнённая сетка глубин для v4 и v5","Refined depth grid for v4 and v5"),
-        L("Серия 44 млн. Положительная гамма. Хедж и RV ежеминутные. K — число снижений относительно фиксированного хеджа.",
+    add("26", L(RU["refined_depth_grid_for_v4_and_v5"],"Refined depth grid for v4 and v5"),
+        L(RU["the_44_million_series_uses_long_gamma_one"],
           "The 44 million series uses long gamma, one-minute hedging and one-minute RV. K counts reductions relative to the fixed hedge."),
         f, (sign(r, f"{r['version']} · D={r['depth']}×", "stabilized","ci_low ci_high") for r in read(f)), 68)
 
@@ -197,27 +201,27 @@ def build(en):
     for r in read(f)+read(end):
         h, ref = r["contrast"].split("-")
         depth = r.get("depth","12−0.5")
-        ref_label = L("фикс.","fixed") if ref=="frozen" else ref
+        ref_label = L(RU["fixed"],"fixed") if ref=="frozen" else ref
         rows.append(sign(r, f"D={depth}× · {h} − {ref_label}", "wins","prob_low prob_high",ref!="frozen"))
-    add("26", L("Интервалы хеджа на 40 глубинах","Hedge intervals at 40 depths"),
-        L("Серия 45 млн, минутная RV, +γ. Слева и справа от знака вычитания указаны интервалы хеджа в минутах или фиксированный контроль. K — число отрицательных разностей. Последние две строки сравнивают разность на 12× и 0,5×.",
+    add("26", L(RU["hedge_intervals_at_40_depths"],"Hedge intervals at 40 depths"),
+        L(RU["the_45_million_series_uses_one_minute_rv"],
           "The 45 million series uses one-minute RV and long gamma. Each contrast subtracts the second hedge rule from the first. Intervals are in minutes. K counts negative differences. The last two rows compare the contrast at 12× with the contrast at 0.5×."),
         [f,end], rows, 202)
 
     f = HC+"agent-population-behavior/summary.csv"
-    codes = L("Коды соответствуют исходной таблице. size — число участников, mix — число фундаменталистов и чартистов, memory — окно памяти, trend — сила трендового спроса, rev — возврат к фундаментальной цене.",
+    codes = L(RU["labels_follow_the_source_table_size_denotes_market"],
               "Labels follow the source table. size denotes market size, mix gives fundamentalist and chartist counts, memory is the lookback window, trend measures trend demand and rev denotes mean reversion.")
-    stress = L("В таблице только рынки со 100 и более участниками. Поправка охватывает все исходные конфигурации.",
+    stress = L(RU["the_table_covers_markets_with_at_least_100"],
                "The table covers markets with at least 100 participants. The adjustment includes all original configurations.")
     for base in [True,False]:
-        add("17, 20, 28", L("Состав и поведение участников","Market composition and behavior")+(" · k=1" if base else " · k=3, 5, 15"),
+        add("17, 20, 28", L(RU["market_composition_and_behavior"],"Market composition and behavior")+(" · k=1" if base else " · k=3, 5, 15"),
             stress+" "+codes, f, (hypothesis(r,r["scenario"], "estimate ci_low ci_high","count_direction") for r in read(f)
                                    if (r["step"]=="1")==base),57 if base else 171)
 
     f = "comparison/SPY-market-data/intraday-holdout-check/hedge_check.csv"
     for k, rr in grouped(read(f),lambda r:r["minutes"]):
-        add("38", L("Калибровка активности","Activity calibration")+f" · {k} "+L("мин","min"),
-            L("Время затухания внутридневной активности. Каждой настройке соответствует своя семья из 12 проверок. Сопоставление решений по отдельным моделям не проверяет равенство эффектов.",
+        add("38", L(RU["activity_calibration"],"Activity calibration")+f" · {k} "+L(RU["min"],"min"),
+            L(RU["the_interval_measures_the_decay_of_intraday_activity"],
               "The interval measures the decay of intraday activity. Each calibration has its own family of 12 tests. Comparing decisions across models does not test equality of effect sizes."),
             f, (hypothesis(r,"","estimate ci_lo ci_hi") for r in rr),12)
 
@@ -226,45 +230,45 @@ def build(en):
         if model not in ("v5","q2") or (model=="v5" and family=="primary"):
             continue
         main = family=="primary"
-        title = ("v5" if model=="v5" else L("Квартальная калибровка","Quarterly calibration"))+" · "
-        add("38", title + (L("база","baseline") if main else L("стрессовые режимы","stress tests")),
-            L("Модель без внутридневного множителя активности.","The model has no intraday activity multiplier.") +
-            ("" if main else " "+stress+" "+codes+" "+L("Показаны 23 режима и 276 решений.", "We report 276 decisions across 23 configurations.")),
+        title = ("v5" if model=="v5" else L(RU["quarterly_calibration"],"Quarterly calibration"))+" · "
+        add("38", title + (L(RU["baseline"],"baseline") if main else L(RU["stress_tests"],"stress tests")),
+            L(RU["the_model_has_no_intraday_activity_multiplier"],"The model has no intraday activity multiplier.") +
+            ("" if main else " "+stress+" "+codes+" "+L(RU["we_report_276_decisions_across_23_configurations"], "We report 276 decisions across 23 configurations.")),
             f, (hypothesis(r,r["case"],"estimate estimate_lo estimate_hi") for r in rr),12 if main else 288)
 
     f = FM+"04-empirical/calendar_summary.csv"
-    names = [L("Дневная RV","Daily RV"), L("RV последнего часа − RV предыдущего","Final hour RV − preceding hour RV")]
-    add("39", L("Расписание экспираций SPY","SPY expiration calendar"),
-        L("Вторник и четверг против остальных дней. Статистика B — изменение средней недельной разности после введения экспираций. 22 полные недели до изменения и 20 после него. Двусторонний тест по центрированному блочному бутстрепу, блоки по четыре недели, 10 000 повторов. Интервал процентильный.",
+    names = [L(RU["daily_rv"],"Daily RV"), L(RU["final_hour_rv_preceding_hour_rv"],"Final hour RV − preceding hour RV")]
+    add("39", L(RU["spy_expiration_calendar"],"SPY expiration calendar"),
+        L(RU["tuesday_and_thursday_versus_the_other_weekdays_b"],
           "Tuesday and Thursday versus the other weekdays. B is the change in the mean weekly gap after the new expirations. We use 22 complete weeks before the change and 20 after it. The two-sided test uses a centered block bootstrap with four-week blocks and 10,000 draws. The interval is a percentile interval."),
         f,(Row(name,"B≠","pp",float(r["post_minus_pre"]),float(r["ci_low"]),float(r["ci_high"]),float(r["post_minus_pre"]),float(r["p"]),float(r["p_holm"]),"22+20")
            for r,name in zip(read(f),names,strict=True)),2)
 
     for folder, code, levels in [
-        ("01-depth/hypotheses.csv","mode",dict(constant=L("Постоянная","Constant"),random=L("Случайные эпизоды","Random episodes"),
-                                               event=L("Опорная цена","Reference price"), endogenous=L("Собственная цена","Own price"))),
-        ("02-strikes/summary.csv","portfolio",dict(atm=L("Один","One"),narrow=L("Три","Three"),wide=L("Пять","Five"),
-                                                     wide_gamma=L("Пять с равной гаммой","Five with matched gamma")))]:
+        ("01-depth/hypotheses.csv","mode",dict(constant=L(RU["constant"],"Constant"),random=L(RU["random_episodes"],"Random episodes"),
+                                               event=L(RU["reference_price"],"Reference price"), endogenous=L(RU["own_price"],"Own price"))),
+        ("02-strikes/summary.csv","portfolio",dict(atm=L(RU["one"],"One"),narrow=L(RU["three"],"Three"),wide=L(RU["five"],"Five"),
+                                                     wide_gamma=L(RU["five_with_matched_gamma"],"Five with matched gamma")))]:
         f = FM+folder
         depth = code=="mode"
         for level, rr in grouped(read(f),lambda r:r[code]):
-            add("17, 20, 28" if depth else "18, 28", (L("Глубина","Depth") if depth else L("Страйки","Strikes"))+" · "+levels[level],
-                L("Серия 96 310 000. Для каждого варианта отдельная поправка Холма по 12 вторичным проверкам.",
+            add("17, 20, 28" if depth else "18, 28", (L(RU["depth"],"Depth") if depth else L(RU["strikes"],"Strikes"))+" · "+levels[level],
+                L(RU["scenario_series_96_310_000_each_specification_has"],
                   "Scenario series 96,310,000. Each specification has a separate Holm adjustment for 12 secondary tests."),
                 f, (hypothesis(r,"","estimate ci_low ci_high" if depth else "estimate lo hi",adj="p_holm12" if depth else "p_holm_12") for r in rr),12)
 
     f = "comparison/dealer-hedging/mixed-dealer-gamma/primary.csv"
-    add("43", L("Дилеры с разными знаками гаммы","Dealers with opposite gamma exposures"),
-        L("Вероятность длинной позиции одного дилера. Динамический хедж минус фиксированный, 1×. Хедж каждые 3 минуты и шаг RV 5 минут. Два нулевых изменения при 50% входят в среднее.",
+    add("43", L(RU["dealers_with_opposite_gamma_exposures"],"Dealers with opposite gamma exposures"),
+        L(RU["the_percentage_gives_each_dealer_s_probability_of"],
           "The percentage gives each dealer’s probability of holding a long position. Dynamic minus fixed hedging at 1×. Dealers hedge every three minutes and RV uses five-minute returns. At 50%, the mean includes two ties."),
         f, (mean(r,f"{float(r['p'])*100:.0f}% · h=3 · k=5","mean ci_low ci_high",True,raw="p_t") for r in read(f)),3)
 
     f = HF+"h3-schedule-grid-replication/summary.csv"
     def grid(r):
-        mode = L("от открытия","open") if r["clock"]=="open" else L("все сдвиги","all offsets")
+        mode = L(RU["open"],"open") if r["clock"]=="open" else L(RU["all_offsets"],"all offsets")
         return f"{'+' if r['gamma']=='1' else '−'}γ · D={r['depth']}× · h={r['hedge']} · k={r['rv_minutes']} · {mode}"
-    add("40", L("Полная сетка интерактивной таблицы","Full grid for the interactive table"),
-        L("Серия 48 млн. h — интервал хеджа в минутах. K — число пар со снижением RV по сравнению с фиксированным хеджем. Двусторонний тест выявляет и преобладание повышений, если K < 128.",
+    add("40", L(RU["full_grid_for_the_interactive_table"],"Full grid for the interactive table"),
+        L(RU["the_48_million_series_h_is_the_hedge"],
           "The 48 million series. h is the hedge interval in minutes. K counts reductions in RV relative to the fixed hedge. The two-sided test also detects a majority of increases when K < 128."),
         f, (sign(r,grid(r),"wins","prob_low prob_high",True) for r in read(f)),2560)
     # Report the two direct schedule contrasts cited in the depth section.
@@ -278,15 +282,15 @@ def build(en):
             name = "+γ · D=1× · h=3 − h=1 · k=5" if focus else ""
             rows.append(sign(r, name, "wins", "prob_low prob_high", two=True))
         assert sum(bool(r.label) for r in rows) == 1
-        add("26", L("Хедж раз в три минуты против ежеминутного · серия " + series + " млн",
+        add("26", L(RU["three_minute_versus_one_minute_hedging"] + series + RU["million_series"],
                     "Three-minute versus one-minute hedging · " + series + " million series"),
-            L("Показано прямое сравнение из отчёта. В обеих ветвях дилер обновляет хедж по предыдущей цене. K — число пар с меньшей пятиминутной RV при хедже раз в три минуты. Усредняем все сдвиги измерения внутри дня.",
+            L(RU["we_show_the_direct_comparison_cited_in_the"],
               "We show the direct comparison cited in the report. Both rules update the hedge using the previous price. K counts pairs with lower five-minute RV under three-minute hedging. We average all sampling offsets within each day."),
             f, rows, 1920, selected_only=True)
 
     f = HF+"h3-current-schedule-phases/direct.csv"
-    add("27", L("Текущая дельта и интервал между сделками", "Current-price delta and the hedging interval"),
-        L("Серия 97 361 000, 1×. Из дневной RV при интервале хеджа h вычитаем RV при ежеминутном хедже. В обоих режимах дилеры торгуют синхронно. Все общие сдвиги расписания усредняем внутри сценария. Сравнение с разнесёнными сделками на рисунке 3 описательное.",
+    add("27", L(RU["current_price_delta_and_the_hedging_interval"], "Current-price delta and the hedging interval"),
+        L(RU["series_97_361_000_at_1_we_subtract"],
           "Series 97,361,000 at 1×. We subtract daily RV with one-minute hedging from daily RV at interval h. Dealers trade simultaneously under both rules. We average over all common trading offsets within each replication. Figure 3 compares simultaneous and staggered trading descriptively."),
         f, (mean(r, ("+γ" if r["gamma"]=="1" else "−γ") + f" · h={r['h']} − h=1 · k={r['k']}",
                  "mean lo hi", two=True) for r in read(f)), 12)
@@ -305,8 +309,8 @@ def build(en):
         name = f"{r['scenario']} · +{u} · h={h} · k=1" if keep else ""
         rows.append(sign(r, name, "wins", "prob_low prob_high"))
     assert sum(bool(r.label) for r in rows) == 21
-    add("21, 27, 28", L("Текущая дельта при разных позициях и составе рынка", "Current-price delta by position and market composition"),
-        L("Серия 48 млн, 1×, +γ. В отчёте рассматриваем 18 вариантов состава рынка при h=1 и две позиции при h=15. Дилеры торгуют от открытия. K — число снижений минутной RV относительно фиксированного хеджа.",
+    add("21, 27, 28", L(RU["current_price_delta_by_position_and_market_composition"], "Current-price delta by position and market composition"),
+        L(RU["series_48_000_000_at_1_with_long"],
           "Series 48,000,000 at 1× with long gamma. The report covers 18 market compositions at h=1 and two position sizes at h=15. Dealers follow a schedule anchored at the open. K counts reductions in one-minute RV relative to a fixed hedge.")
         + " " + stress + " " + codes, f, rows, 1024, selected_only=True)
 
@@ -321,12 +325,12 @@ def build(en):
         test = binomtest(k, n, .5, alternative="two-sided")
         check(test.pvalue, float(r["p_sign"]), r["contrast"])
         ci = test.proportion_ci(confidence_level=.95, method="exact")
-        name = (L("Малая глубина − большая", "Shallow − deep") if r["contrast"]=="shallow_minus_deep_bp"
-                else L("Разрыв в последнем часу − в предпоследнем", "Final-hour gap − preceding-hour gap"))
+        name = (L(RU["shallow_deep"], "Shallow − deep") if r["contrast"]=="shallow_minus_deep_bp"
+                else L(RU["final_hour_gap_preceding_hour_gap"], "Final-hour gap − preceding-hour gap"))
         quote_rows.append(Row(name, "K≠", "%", 100*k/n, 100*ci.low, 100*ci.high, k,
                               test.pvalue, float(r["p_holm"]), str(n)))
-    add("39", L("Глубина и абсолютное изменение цены SPY", "Depth and absolute price changes in SPY"),
-        L("Пилот по котировкам 7–11 октября 2013 года. K — число дней с отрицательной разностью. В первой строке сравниваем абсолютные минутные доходности при малой и большой глубине. Во второй — как изменился этот разрыв к закрытию. Единица наблюдения — торговый день. При пяти днях мощность мала, независимость знаков между днями предполагается.",
+    add("39", L(RU["depth_and_absolute_price_changes_in_spy"], "Depth and absolute price changes in SPY"),
+        L(RU["quote_pilot_october_7_11_2013_k_counts"],
           "Quote pilot, October 7–11, 2013. K counts days with a negative contrast. The first row compares absolute one-minute returns at low and high depth. The second measures how this gap changed near the close. A trading day is one observation. Power is low with five days and we assume independent daily signs."),
         [f,days], quote_rows, 2)
 
@@ -443,54 +447,54 @@ def render(en):
     sections = build(en)
     total = sum(len(s[-1]) for s in sections)
     pages = sorted({int(p) for s in sections for p in s[0].split(", ")})
-    title = L("Статистика дополнительных проверок","Supplementary statistical tests")
-    labels = L(["Сравнение","Тест","n","Оценка","95% ДИ","Статистика","p","p Холма","Решение"],
+    title = L(RU["tests_description"],"Supplementary statistical tests")
+    labels = L([RU["comparison"],RU["test"],"n",RU["effect"],RU["label_95_ci"],RU["statistic"],"p",RU["holm_p"],RU["decision"]],
                ["Comparison","Test","n","Estimate","95% CI","Statistic","Raw p","Holm p","Decision"])
     head = "".join(f'<th scope="col">{s}</th>' for s in labels)
     options = "".join(f'<option>{p}</option>' for p in pages)
-    placeholder = L("Поиск по названию или строке таблицы","Search by title or table entry")
+    placeholder = L(RU["search_by_title_or_table_entry"],"Search by title or table entry")
     html = [f"""<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="generator" content="OpenAI Codex">
 <title>{title} · 0DTE</title><style>{STYLE}</style></head><body><main>
-<header><div class="kicker">0DTE · {L('Финансовая математика','Financial Mathematics')} · v5</div>
+<header><div class="kicker">0DTE · {L(RU["financial_mathematics"],'Financial Mathematics')} · v5</div>
 <h1>{title}</h1>
-<p>{L('В каждом разделе указаны размер исходной семьи Холма и число показанных тестов. Номера страниц отсылают к основному отчёту. Один и тот же сценарий может участвовать в нескольких проверках.', 'Each section gives the size of the original Holm family and the number of tests shown. Page numbers refer to the main report. Some tests reuse the same scenarios.')}</p></header>
+<p>{L(RU["each_section_gives_the_size_of_the_original"], 'Each section gives the size of the original Holm family and the number of tests shown. Page numbers refer to the main report. Some tests reuse the same scenarios.')}</p></header>
 <div class="guide"><div>
-<p><b>H1</b> {L('При короткой гамме сравниваем прибавки к дневной RV на глубинах 0,5× и 2×. Прибавка равна RV с обновлением хеджа минус RV с хеджем, фиксированным с открытия.', 'For short gamma, H1 compares the effect of hedging on daily realized volatility (RV) at 0.5× and 2× depth. We subtract RV with a fixed opening hedge from RV with dynamic hedging.')}</p>
-<p><b>H2</b> {L('На каждой глубине вычитаем эффект предпоследнего часа из эффекта последнего. Затем берём разность между 0,5× и 2×, как в H1.', 'At each depth we subtract the effect in the preceding hour from the final-hour effect. We then take the difference between 0.5× and 2×, as in H1.')}</p>
-<p><b>H3</b> {L('При длинной гамме на 1× оцениваем долю пар со строго меньшей дневной RV при динамическом хедже. k — шаг измерения RV в минутах, h — интервал хеджа в минутах.', 'For long gamma at 1×, H3 concerns the share of pairs with strictly lower daily RV under dynamic hedging. The RV sampling interval k and hedge interval h are in minutes.')}</p>
+<p><b>H1</b> {L(RU["for_short_gamma_h1_compares_the_effect_of"], 'For short gamma, H1 compares the effect of hedging on daily realized volatility (RV) at 0.5× and 2× depth. We subtract RV with a fixed opening hedge from RV with dynamic hedging.')}</p>
+<p><b>H2</b> {L(RU["at_each_depth_we_subtract_the_effect_in"], 'At each depth we subtract the effect in the preceding hour from the final-hour effect. We then take the difference between 0.5× and 2×, as in H1.')}</p>
+<p><b>H3</b> {L(RU["for_long_gamma_at_1_h3_concerns_the"], 'For long gamma at 1×, H3 concerns the share of pairs with strictly lower daily RV under dynamic hedging. The RV sampling interval k and hedge interval h are in minutes.')}</p>
 </div><div>
-<p><b>t+</b> H₀ μ ≤ 0, Hₐ μ &gt; 0. <b>t≠</b> H₀ μ = 0, Hₐ μ ≠ 0. {L('Парный t-тест среднего контраста μ по 256 сценариям, 255 степеней свободы. Единицы — процентные пункты (п.п.) или базисные пункты (б.п.).','Paired t-tests use the mean contrast μ across 256 scenarios with 255 degrees of freedom. Effects are in percentage points (pp) or basis points (bp).')}</p>
-<p><b>K+</b> H₀ π ≤ 50%, Hₐ π &gt; 50%. <b>K≠</b> H₀ π = 50%, Hₐ π ≠ 50%. {L('Точный тест знаков. K — число снижений среди ненулевых разностей, π — вероятность снижения. При K≠ отклонение H₀ означает преобладание снижений при K &gt; n/2 и повышений при K &lt; n/2. Для календаря SPY (B≠) H₀ δ = 0, Hₐ δ ≠ 0, где δ — изменение разности.','Exact sign tests use the count K of reductions among nonzero pairs. π is the probability of a reduction. For K≠, rejecting H₀ indicates that declines predominate if K &gt; n/2 and increases predominate if K &lt; n/2. The SPY calendar test (B≠) tests H₀ δ = 0 against Hₐ δ ≠ 0, where δ denotes the change in the gap.')}</p>
-<p><b>α = 5%</b> {L('Отвергаем H₀ при p Холма ниже 0,05. Индивидуальные 95%-е интервалы Стьюдента для средних и Клоппера — Пирсона для долей не учитывают множественность.', 'We reject H₀ when the Holm-adjusted p-value is below 0.05. Pointwise 95% intervals use Student’s t for means and Clopper–Pearson limits for proportions.')}</p>
+<p><b>t+</b> H₀ μ ≤ 0, Hₐ μ &gt; 0. <b>t≠</b> H₀ μ = 0, Hₐ μ ≠ 0. {L(RU["paired_t_tests_use_the_mean_contrast_across"],'Paired t-tests use the mean contrast μ across 256 scenarios with 255 degrees of freedom. Effects are in percentage points (pp) or basis points (bp).')}</p>
+<p><b>K+</b> H₀ π ≤ 50%, Hₐ π &gt; 50%. <b>K≠</b> H₀ π = 50%, Hₐ π ≠ 50%. {L(RU["exact_sign_tests_use_the_count_k_of"],'Exact sign tests use the count K of reductions among nonzero pairs. π is the probability of a reduction. For K≠, rejecting H₀ indicates that declines predominate if K &gt; n/2 and increases predominate if K &lt; n/2. The SPY calendar test (B≠) tests H₀ δ = 0 against Hₐ δ ≠ 0, where δ denotes the change in the gap.')}</p>
+<p><b>α = 5%</b> {L(RU["we_reject_h_when_the_holm_adjusted_p"], 'We reject H₀ when the Holm-adjusted p-value is below 0.05. Pointwise 95% intervals use Student’s t for means and Clopper–Pearson limits for proportions.')}</p>
 </div></div>
-<nav><select id="page" aria-label="{L('Страница отчёта','Report page')}"><option value="">{L('Все страницы','All pages')}</option>{options}</select>
+<nav><select id="page" aria-label="{L(RU["report_page"],'Report page')}"><option value="">{L(RU["all_pages"],'All pages')}</option>{options}</select>
 <input id="search" type="search" aria-label="{placeholder}" placeholder="{placeholder}">
-<button id="expand">{L('Раскрыть все','Expand all')}</button><button id="close">{L('Свернуть все','Collapse all')}</button>
-<span>{L('Строк','Rows')} <output aria-live="polite">{total}</output></span></nav>"""]
+<button id="expand">{L(RU["expand_all"],'Expand all')}</button><button id="close">{L(RU["collapse_all"],'Collapse all')}</button>
+<span>{L(RU["rows"],'Rows')} <output aria-live="polite">{total}</output></span></nav>"""]
     for i, (pages, title, note, paths, size, rows) in enumerate(sections):
-        prefix = (L("Стр. ","Page " if "," not in pages else "Pages ")+pages
-                  +L(" · Холм "," · Holm ")+str(size)+L(" · показано "," · shown "))
+        prefix = (L(RU["page_prefix"],"Page " if "," not in pages else "Pages ")+pages
+                  +L(RU["holm"]," · Holm ")+str(size)+L(RU["shown"]," · shown "))
         html.append(f'<details data-pages="{pages}"{" open" if i==0 else ""}><summary><span>{escape(title)}</span>'
                     f'<small data-prefix="{prefix}">{prefix}{len(rows)}</small></summary><p class="note">{escape(note)}</p>'
                     f'<div class="scroll" tabindex="0"><table aria-label="{escape(title)}"><thead><tr>{head}</tr></thead><tbody>')
         for r in rows:
             digits = 3 if r.unit=="%" else 5
-            unit = {"%":"%", "pp":L(" п.п."," pp"), "bp":L(" б.п."," bp")}[r.unit]
+            unit = {"%":"%", "pp":L(RU["pp"]," pp"), "bp":L(RU["bp"]," bp")}[r.unit]
             name = r.label
             if not en and "D=" in name:
-                name = name.replace(".",",").replace("фикс,", "фикс.")
-            decision = L("Отвергаем H₀","Reject H₀") if r.holm<.05 else L("Не отвергаем H₀","Do not reject H₀")
+                name = name.replace(".",",").replace(RU["fixed_prefix"], RU["fixed"])
+            decision = L(RU["reject_h"],"Reject H₀") if r.holm<.05 else L(RU["do_not_reject_h"],"Do not reject H₀")
             if r.holm < .05:
                 if r.test.startswith("K"):
                     assert r.estimate != 50
-                    direction = (L("преобладают снижения", "declines predominate") if r.estimate > 50
-                                 else L("преобладают повышения", "increases predominate"))
+                    direction = (L(RU["declines_predominate"], "declines predominate") if r.estimate > 50
+                                 else L(RU["increases_predominate"], "increases predominate"))
                 else:
-                    direction = (L("средняя разность положительна", "positive mean difference") if r.estimate > 0
-                                 else L("средняя разность отрицательна", "negative mean difference"))
+                    direction = (L(RU["positive_mean_difference"], "positive mean difference") if r.estimate > 0
+                                 else L(RU["negative_mean_difference"], "negative mean difference"))
                 decision += f'<span class="direction">{direction}</span>'
             statistic = str(r.stat) if r.test.startswith("K") else value(r.stat, 5 if r.test=="B≠" else 3)
             html.append(f'<tr><td>{escape(name)}</td><td>{r.test}</td><td>{r.n}</td>'
@@ -500,9 +504,9 @@ def render(en):
                         f'<td class="{"yes" if r.holm<.05 else "no"}">{decision}</td></tr>')
         files = [paths] if isinstance(paths,str) else paths
         refs = "<br>".join(f"<code>{escape(path)}</code>" for path in files)
-        html.append(f'</tbody></table></div><p class="source">{L("Данные","Data")} · {refs}</p></details>')
-    html.append(f"""<footer>{L('Расчёты из сохранённых таблиц проекта. Если статистика t не была записана, её восстановили по среднему и границам t-интервала. Исходные p для t-тестов и тестов знаков сверили со статистиками. Поправки Холма проверили до округления.','Results come from the archived project tables. Where t was unavailable, we recovered it from the mean and t-interval limits. We verified raw p-values for the t and sign tests and checked each Holm adjustment before rounding.')}<br>
-{L('Сборка','Build')} · <code>report/supplementary_tests.py</code> · <a href="https://openai.com/codex/">OpenAI Codex</a></footer>
+        html.append(f'</tbody></table></div><p class="source">{L(RU["data"],"Data")} · {refs}</p></details>')
+    html.append(f"""<footer>{L(RU["results_come_from_the_archived_project_tables_where"],'Results come from the archived project tables. Where t was unavailable, we recovered it from the mean and t-interval limits. We verified raw p-values for the t and sign tests and checked each Holm adjustment before rounding.')}<br>
+{L(RU["build"],'Build')} · <code>report/supplementary_tests.py</code> · <a href="https://openai.com/codex/">OpenAI Codex</a></footer>
 </main><script>{JS}</script></body></html>""")
     return "\n".join(html)
 

@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """Replay a version with per-minute audit output. Generated with OpenAI Codex, 2026-11-22."""
 import argparse
 import csv

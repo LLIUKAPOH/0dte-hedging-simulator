@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """Held-out SPY and option-free simulation, after freezing. Original code: OpenAI Codex."""
 from pathlib import Path
 import sys

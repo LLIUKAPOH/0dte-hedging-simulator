@@ -19,7 +19,7 @@ for j,(hedge,rv,color) in enumerate([(1,1,"#126863"),(3,5,"#735190")]):
         return np.array([float(r[name]) for r in rows])
     d = values("depth")
     ax = axes[0,j]
-    ax.set_title(f"Хедж {hedge} мин · измерение RV {rv} мин",loc="left")
+    ax.set_title(f"Hedge every {hedge} min · RV every {rv} min",loc="left")
     ax.fill_between(d,100*values("exact_low"),100*values("exact_high"),color=color,alpha=.18)
     ax.plot(d,100*values("probability"),color=color,marker=".",ms=4)
     ax.axhline(50,color="#666666",ls="--",lw=1)
@@ -29,7 +29,7 @@ for j,(hedge,rv,color) in enumerate([(1,1,"#126863"),(3,5,"#735190")]):
     ax.axhspan(-.01,.01,color="#e7e9ed")
     ax.axhline(0,color="#666666",lw=.8)
     ax.plot(d,values("delta_mean_pp"),color=color,marker=".",ms=4)
-    ax.set_xlabel("Глубина, ×")
+    ax.set_xlabel("Market depth (×)")
     for ax in axes[:,j]:
         ax.set_xscale("log")
         ax.set_xticks([.5,1,2,3,4,6,8,12])
@@ -37,7 +37,7 @@ for j,(hedge,rv,color) in enumerate([(1,1,"#126863"),(3,5,"#735190")]):
         ax.minorticks_off()
         ax.grid(axis="y",alpha=.15)
         ax.spines[["top","right"]].set_visible(False)
-axes[0,0].set_ylabel("Сценарии со снижением RV, %")
-axes[1,0].set_ylabel("Средняя разность RV, п.п.")
-fig.suptitle("Положительная гамма · 512 парных сценариев",fontsize=14,weight="bold")
+axes[0,0].set_ylabel("Scenarios with lower RV (%)")
+axes[1,0].set_ylabel("Mean RV difference (pp)")
+fig.suptitle("Positive gamma · 512 paired scenarios",fontsize=14,weight="bold")
 fig.savefig(HERE/"depth-bands.png",dpi=170)

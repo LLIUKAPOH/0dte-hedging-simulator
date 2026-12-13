@@ -1,33 +1,33 @@
-# Откуда взялся сдвиг порога H3
+# Where did the H3 threshold shift come from?
 
-На 14 прежних глубинах и 64 парных seed выполнено 7 168 прогонов: четыре сочетания параметров × два способа хеджирования для каждого уровня и seed. Положительная гамма, контракты, начальный хедж и правила ребалансировки одинаковы. Глубина в единицах D=1 базового аукциона. Граничные варианты воспроизвели парные результаты v4 и v5 по всей сетке; промежуточные при D=1 сверены с прежним разложением. Параметры прочитаны из замороженных релизов.
+At 14 previous depths and 64 paired seed, 7,168 runs were performed: four combinations of parameters × two hedging methods for each level and seed. Positive gamma, contracts, initial hedge and rebalancing rules are the same. Depth in units D = 1 of the basic auction. Boundary variants reproduced the paired results v4 and v5 throughout the grid; intermediate at D=1 are checked with the previous decomposition. Parameters are read from frozen releases.
 
-| Вариант | Первое большинство | Первый значимый уровень H3 | Стабилизаций при 1,75× | При 6× |
+| Option | First majority | First significant H3 level | Stabilizations 1.75× | Primary 6× |
 |---|---:|---:|---:|---:|
 | v4 | 1,5× (34/64) | 1,75× | 45 | 64 |
-| Только ускорение реакции | 4× (38/64) | 6× | 16 | 45 |
-| Только снижение амплитуды | 1,75× (38/64) | 2× | 38 | 64 |
+| Just speeding up the reaction | 4× (38/64) | 6× | 16 | 45 |
+| Just a reduction in amplitude | 1,75× (38/64) | 2× | 38 | 64 |
 | v5 | 4× (36/64) | 6× | 11 | 45 |
 
-Статистический критерий — односторонний точный биномиальный тест по знаку парной разности «динамический минус фиксированный хедж», Holm по 56 тестам, α=0,05. При 45/64 на отмеченных порогах p после коррекции ≈0,028, при 46/64 для варианта только с уменьшенной амплитудой при 2× p≈0,012. Расширение семейства с 28 до 56 тестов изменило скорректированные p, но первые поддержанные уровни v4 и v5 сохранились. Во всех четырёх случаях на последующих проверенных глубинах H3 также проходит поправку. Сетка заканчивается на 12×. Порог в непрерывной шкале может находиться между исследованными точками.
+Statistical criterion is a one-way accurate binomial test according to the sign of the pair difference "dynamic minus fixed hedge", Holm on 56 tests, α = 0.05. At 45/64 on the marked thresholds p after correction ≈0.028, at 46/64 for the variant with only a reduced amplitude at 2×p≈0.012. Expansion of the family from 28 to 56 tests changed the adjusted p, but the first supported levels of v4 and v5 remained. In all four cases, H3 has also undergone correction at subsequent depths. The grid ends at 12×. The threshold in a continuous scale can be between the points studied.
 
-## Парные изменения классификации
+## Coupled classification changes
 
-После просмотра результатов проведена дополнительная проверка того, меняет ли новостной параметр вероятность строгой стабилизации (E < 0). Для каждого seed сравнили исход до и после изменения. В парном двустороннем точном тесте Мак-Немара участвуют случаи, в которых классификация изменилась. Поправка Холма применяется к 56 сравнениям влияния параметров (четыре изменения по 14 глубинам). Это отдельная семья от 56 исходных тестов H3, проверяющих вероятность стабилизации против 1/2. Оба исследования используют одни и те же 64 seed.
+After reviewing the results, an additional check was made to see if the news parameter changed the probability of strict stabilization (E < 0). For each seed, the outcome was compared before and after the change. The paired double-sided McNemar precision test involves cases in which the classification has changed. The Holm correction applies to 56 comparisons of the effect of parameters (four changes at 14 depths). This is a separate family from the 56 initial H3 tests, which test the probability of stabilization against 1/2. Both studies use the same 64 seed.
 
-При 1,75× одно ускорение относительно v4 привело к 29 потерям стабилизации и нулю приобретений. Разность долей составляет −45,31 п.п., индивидуальный 95% ДИ от −59,96 до −24,61 п.п., p Холма = 0,000000179. Для одного снижения амплитуды наблюдались семь потерь без приобретений, разность −10,94 п.п., ДИ от −22,80 до +2,70 п.п., p Холма = 0,484. В последнем случае данных недостаточно, чтобы отделить изменение вероятности от вариации между выборками.
+Primary 1.75× one-acceleration relative to v4 led 29 Stabilization losses and zero acquisitions. The difference in shares is −45.31 pp, individual 95% CI from −59.96 to −24.61 pp, Holm-adjusted p = 0.000000179. For one decrease in amplitude, seven losses were observed without acquisitions, a difference of −10.94 pp, CI from −22.80 to +2.70 pp, Holm-adjusted p = 0.484. In the latter case, there is not enough data to separate the probability change from the variation between the samples.
 
-При 6× снижение амплитуды при каждой скорости реакции дало ноль изменений классификации в 64 парах. Точный тест даёт p = 1, консервативный индивидуальный 95% ДИ разности долей составляет от −6,62 до +6,62 п.п. Нулевая ширина исходного бутстрэп-интервала возникает потому, что все наблюдаемые парные контрасты равны нулю. В исходной таблице такие строки отмечены `descriptive_seed_bootstrap_constant_in_sample`. Для расчёта консервативного интервала разности использованы совместные по поправке Бонферрони интервалы Клоппера–Пирсона для двух долей смены исхода. [Точные парные сравнения](exact_pairs.csv) · [Метод и проверка при D = 1](../h3-factorial/README.md)
+Primary 6× The decrease in amplitude at each reaction rate resulted in zero changes in the classification of 64 Couples. The exact test gives p = 1, a conservative individual 95% CI of the difference in shares is from −6.62 to +6.62 pp The zero width of the initial bootstrap interval arises because all observed pair contrasts are zero. In the original table, such lines are marked `descriptive_seed_bootstrap_constant_in_sample`. To calculate the conservative difference interval, the Bonferroni-adjusted Klopper–Pearson intervals for two portions of the change in outcome were used. [Accurate pair comparisons](exact_pairs.csv) · [Method and test for D = 1](../h3-factorial/README.md)
 
-## Механизм внутри модели
+## Mechanism within the model
 
-В контроле при D=1,75 ускорение реакции на новость (ценой сразу усваивается 91,94% вместо 77,10%) снижает минутную автокорреляцию с 0,214 до 0,071. Старая новость меньше продолжается в следующую минуту, когда на аукцион выходит хедж дилеров, рассчитанный по предшествующей цене. Для отдельной проверки этого объяснения сохраняем ценовой вклад хеджирующих заявок и остальных заявок в том же аукционе.
+In the control at D=1.75, the acceleration of the reaction to the news (the price immediately absorbs 91.94% instead of 77.10%) reduces the minute autocorrelation from 0.214 to 0.071. The old news continues less the next minute, when the dealers’ hedge, calculated at the previous price, goes to auction. To verify this explanation separately, we keep the price contribution of the hedging bids and the remaining bids in the same auction.
 
-Совместный член в точном разложении разницы дневной RV имеет знак минус при компенсации движений. При 1,75× в среднем он равен −0,01177 п.п. в v4, −0,00290 при одном ускорении, −0,01038 при одном уменьшении амплитуды и −0,00215 в v5. Сам квадрат ценового воздействия хеджирующих заявок остаётся положительным. При увеличении глубины одна и та же заявка слабее двигает цену (наклон предложения ликвидности пропорционален D). В v5 при переходе от 1,75× к 6× положительный вклад квадрата уменьшается с +0,00599 до +0,00042 п.п.; при 6× совместный член составляет −0,00153, а косвенное изменение траектории +0,00076 п.п. Итоговый средний эффект хеджирования равен −0,00035 п.п., медианный −0,00053 п.п. Разложение объясняет средний эффект; принадлежность конкретной пары к H3 определяется по её собственной разнице дневной RV.
+The joint member in the exact decomposition of the daily RV difference has a minus sign when compensating for movements. At 1.75×, it averages −0.01177 pp in v4, −0.00290 at one acceleration, −0.01038 at one decrease in amplitude, and −0.00215 at v5. The square of the price impact of hedging bids remains positive. As the depth increases, the same order moves the price weaker (the slope of the liquidity supply is proportional to D). In v5, when transitioning from 1.75× to 6×, the positive contribution of the square decreases from +0.00599 to +0.00042pp; at 6×, the joint member is −0.00153, and the indirect change in the trajectory is +0.00076pp. The average hedging effect is equal to −0.00035 pp, median −0.00053 pp Decomposition explains the average effect; a particular pair’s belonging to H3 is determined by its own difference in daily RV.
 
-[График](h3_depth_factorial.png) · [Сводка по всем точкам](summary.csv) · [Парные контрасты и интервалы](contrasts.csv) · [План](PLAN.md).
+[Schedule](h3_depth_factorial.png) · [Summary of all points](summary.csv) · [Paired contrasts and intervals](contrasts.csv) · [Plan](PLAN.md).
 
-Повтор из корня репозитория:
+Repeat from the root of the repository:
 
 ~~~sh
 for case in v4 reaction_only amplitude_only v5; do

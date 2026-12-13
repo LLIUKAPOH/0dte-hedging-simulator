@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ORIGINAL = HERE.parent / "h3-rv-depth"
 NEW = HERE.parent / "h3-schedule-grid-replication"
-OUTPUT = ORIGINAL / "Глубина и хедж.html"
+OUTPUT = ORIGINAL / "Depth and hedging.html"
 STEPS = (1, 3, 5, 15)
 
 

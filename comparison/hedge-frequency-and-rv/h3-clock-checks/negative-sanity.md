@@ -1,33 +1,33 @@
-# Короткий колл дилеров, отрицательная гамма
+# Short call dealers, negative gamma
 
-В v5 на глубине 1× усреднение по возможным началам блоков наблюдения даёт преимущественно повышение измеренной RV при трёх исследованных расписаниях. Результат для одного начала блока иногда имеет противоположный знак. Во всех сравнениях удержание начального хеджа служит контролем. В таблице 256 пар на прежних seed, по три дня в паре. Фаза 0 означает отсчёт от открытия, все фазы усреднены внутри каждого seed при сохранении полного дня с короткими крайними блоками. Для 1/1 возможна единственная фаза.
+In v5, at a depth of 1×, the average of the possible beginnings of the observation blocks gives predominantly an increase in the measured RV at the three timetables studied. The result for one beginning of a block sometimes has the opposite sign. In all comparisons, holding the initial hedge serves as control. In the table, 256 pairs on the previous seed, three days in a pair. Phase 0 means countdown from the opening, all phases are averaged within each seed while maintaining a full day with short end blocks. A single phase is possible for 1/1.
 
-| Хедж / RV, мин | Повышений при фазе 0 | Средняя разность, п.п. | Повышений после усреднения фаз | Средняя разность, п.п. | Выше +0,01 п.п. после усреднения |
+| hedge/RV, min | Phase 0 elevations | Average difference, pp | Increases after phase averaging | Average difference, pp | Above +0.01 pp after average |
 |---|---:|---:|---:|---:|---:|
 | 5 / 15 | 0 | −0,000161 | 256 | +0,012336 | 182 |
 | 3 / 3 | 155 | +0,000103 | 256 | +0,038437 | 256 |
 | 1 / 1 | 255 | +0,024049 | 255 | +0,024049 | 222 |
 
-Для 5/15 в фазах 0, 5, 10 снижение происходит во всех 256 парах, на каждой из этих фаз все снижения меньше 0,01 п.п. При сдвиге на одну минуту относительно открытия во всех 256 парах RV выше контрольной. Вторая схема с одинаковым числом полных блоков в каждой фазе тоже даёт рост в 256/256 пар после усреднения, средняя разность +0,011986 п.п. Зависимость от фазы сохраняется при отрицательной гамме.
+For 5/15 in phases 0, 5, 10, the decrease occurs in all 256 pairs, each of these phases decreases less than 0.01 pp. When shifted by one minute relative to the opening in all 256 pairs, the RV is above the control. The second scheme with the same number of complete blocks in each phase also gives an increase of 256/256 pairs after averaging, the average difference is +0.011986 pp. Phase dependence is maintained with negative gamma.
 
-## Размер минутных движений на краях сетки
+## Size of minute movements at the edges of the grid
 
-По 299 520 доходностей и 768 дневных значений в строке. Минутные величины представлены в процентах лог-доходности. Сравнение с контрольным режимом на той же глубине учитывает изменение базовой волатильности самой модели.
+At 299,520 returns and 768 daily values per line. Minute values are represented as a percentage of log-yield. Comparison with the control mode at the same depth takes into account the change in the underlying volatility of the model itself.
 
-| Глубина | Хедж | Медиана дневной RV, % | 99,9-й процентиль модуля минутного движения, % | Максимум модуля, % | Минут с модулем выше 1% |
+| Depth | hedge | Median daily RV, % | 99.9th percentile of minute motion module, % | Module maximum, % | Minute with module above 1% |
 |---|---|---:|---:|---:|---:|
-| 0,5× | Фиксированный | 1,14014 | 0,32859 | 1,05153 | 1 |
-| 0,5× | Каждую минуту | 1,21152 | 0,34255 | 1,04003 | 2 |
-| 12× | Фиксированный | 0,84806 | 0,29111 | 1,02978 | 1 |
-| 12× | Каждую минуту | 0,84863 | 0,29125 | 1,03055 | 1 |
+| 0,5× | fixed | 1,14014 | 0,32859 | 1,05153 | 1 |
+| 0,5× | Every minute | 1,21152 | 0,34255 | 1,04003 | 2 |
+| 12× | fixed | 0,84806 | 0,29111 | 1,02978 | 1 |
+| 12× | Every minute | 0,84863 | 0,29125 | 1,03055 | 1 |
 
-Изменение заметно и в медиане дневной RV на малой глубине. Самая большая сделка группы дилеров в измеряемых сессиях составила 478,01 единицы базового актива при 0,5× и 463,02 при 12×. Из диапазона дельты колла [0,1] следует предел 650 для одной внутридневной заявки группы с заданной общей экспозицией. При всех обработанных сделках выполнялись проверки конечности цены и доходностей, сохранения денег и акций, корректности расписания.
+The change is noticeable in the median daily RV at shallow depth. The largest deal of the group of dealers in the measured sessions was 478.01 units of the underlying asset at 0.5× and 463.02 at 12×. From the delta call range [0,1] a limit of 650 for one intraday group application with a given total exposure. With all processed transactions, checks were carried out on the finiteness of price and returns, the preservation of money and shares, and the correctness of the schedule.
 
-Проверки характеризуют численное поведение этой выборки. Объём позиции, линейная реакция цены на заявку и одновременность дилеров заданы в модели. Клиринг допускает произвольный ценовой сдвиг при достаточно крупном потоке, кредит и короткие продажи доступны без лимита. Для переноса выводов на рынок нужны отдельные наблюдения глубины и опционных позиций.
+Tests characterize the numerical behavior of this sample. The volume of the position, linear reaction of the price to the application and the simultaneity of dealers are set in the model. Clearing allows for an arbitrary price shift with a sufficiently large flow, credit and short sales are available without a limit. In order to transfer conclusions to the market, separate observations of depth and option positions are needed.
 
-[План диагностики](PLAN-negative.md) · [Результаты по фазам](negative_phases.csv) · [Распределения и проверки баланса](negative_tails.csv) · [Воспроизводимый скрипт](negative_sanity.py)
+[Diagnostic plan](PLAN-negative.md) · [Phase results](negative_phases.csv) · [Allocations and balance checks](negative_tails.csv) · [Reproduceable script](negative_sanity.py)
 
-Из корня проекта
+From the root of the project
 
 ```sh
 v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-clock-checks/negative_sanity.py

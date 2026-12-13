@@ -48,16 +48,16 @@ def detail_indices(data):
 
 
 def ru_number(x, _=None):
-    return f"{x:g}".replace(".", ",").replace("-", "−")
+    return f"{x:g}".replace("-", "−")
 
 
 def draw(data, output):
     fig, axes = plt.subplots(2, 2, figsize=(11,7.1), layout="constrained")
-    fig.suptitle("Влияние дельта-хеджирования при положительной гамме", fontsize=16, fontweight="bold")
+    fig.suptitle("Delta hedging with positive gamma", fontsize=16, fontweight="bold")
     main, detail = np.arange(len(DEPTHS)), detail_indices(data)
     for r, indices in enumerate((main, detail)):
-        for col, title in enumerate(("Доля прогонов со снижением волатильности",
-                                     "Медиана изменения дневной волатильности")):
+        for col, title in enumerate(("Share of runs with lower volatility",
+                                     "Median change in daily volatility")):
             ax = axes[r,col]
             x = DEPTHS[indices]
             if r == 0:
@@ -68,9 +68,9 @@ def draw(data, output):
                 ticks = list(x) if len(x) <= 8 else [t for t in x if t*2 == int(t*2)]
             ax.set_xticks(ticks, [ru_number(t) for t in ticks])
             ax.xaxis.set_minor_locator(NullLocator())
-            ax.set_xlabel("Глубина, × базовая" if r==0 else "Глубина, × базовая · крупный план")
+            ax.set_xlabel("Depth (× baseline)" if r==0 else "Depth (× baseline), detail")
             ax.yaxis.set_major_formatter(FuncFormatter(ru_number))
-            ax.set_ylabel("% прогонов" if col==0 else "Изменение, п.п.")
+            ax.set_ylabel("% of runs" if col==0 else "Change (pp)")
             ax.grid(axis="y", color="#d6d9da", lw=.7)
             ax.axhline(50 if col==0 else 0, color="#45494b", ls=":", lw=1.2)
             if col==0:
@@ -86,7 +86,7 @@ def draw(data, output):
             ax.spines[["top","right"]].set_visible(False)
     axes[0,1].legend(loc="best", frameon=False)
     sig_key = Line2D([],[], ls="", marker="o", ms=5, color="#4a4a4a")
-    axes[0,0].legend(handles=[sig_key], labels=["Закрашено: p Холма < 0,05"], loc="best", frameon=False, fontsize=8)
+    axes[0,0].legend(handles=[sig_key], labels=["Filled markers indicate Holm-adjusted p < 0.05"], loc="best", frameon=False, fontsize=8)
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=175, facecolor="white")
     plt.close(fig)

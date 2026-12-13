@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """Train-only calibration of the v4 public-news process.
 
 Written with OpenAI Codex, 2026-11-22. Model selection, diagnostics and seed

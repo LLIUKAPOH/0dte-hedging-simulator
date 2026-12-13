@@ -1,12 +1,12 @@
-# Часы хеджа и измерения RV в модели v5
+# Hedge watches and RV measurements in model v5
 
-Основная [таблица глубин](../h3-rv-depth/Глубина%20и%20хедж.html) показывает результат при синхронных сделках дилеров и наблюдении цен от открытия. Этот каталог проверяет два отдельных решения. В первом опыте исследователь сдвигает минуты измерения на уже построенной траектории. Во втором меняются минуты сделок дилеров, поэтому меняются и цены.
+Basic [depth-sheet](../h3-rv-depth/Depth%20and%20hedging.html) shows the result in synchronous dealer transactions and observing prices from the opening. This directory examines two separate solutions. In the first experiment, the researcher shifts the minutes of measurement on an already constructed trajectory. In the second, the minutes of dealer transactions change, so prices also change.
 
-| Эксперимент | Условия | Описание, данные и команды запуска |
+| Experiment | Conditions | Description, data and launch commands |
 |---|---|---|
-| Сдвиг сетки наблюдений | Положительная гамма, глубина 1×, 256 прежних сценариев, 1/3/5/15 минут | [Все фазы, два способа обработки границ сессии](README-phase.md) |
-| Независимая репликация | Положительная гамма, глубины 1× и 6×, 256 новых сценариев | [Шесть заранее выбранных направлений, пороги 0 и 0,01 п.п.](README-phase.md#независимые-случайные-траектории) |
-| Разнесение расписаний дилеров | Положительная гамма, 1×, 256 прежних сценариев, интервалы сделок 3/5/15 минут | [Синхронные и разнесённые расписания, разложение изменения дисперсии](README-mechanism.md) |
-| Проверка отрицательной гаммы | Выбранные фазы при 1×, крайние движения цены при 0,5× и 12× | [Выводы, обе таблицы и команда запуска](negative-sanity.md) |
+| Shifting the observation grid | Positive gamma, depth 1×, 256 previous scenarios, 1/3/5/15 minutes | [All phases, two ways of processing session boundaries](README-phase.md) |
+| Independent replication | Positive gamma, depths 1× and 6×, 256 new scenarios | [Six pre-selected destinations, thresholds 0 and 0.01 pp](README-phase.md#independent-random-trajectories) |
+| Separation of dealer schedules | Positive gamma, 1×, 256 Previous scenarios, transaction intervals 3/5/15 minute | [Synchronous and spaced schedules, decomposition of variance change](README-mechanism.md) |
+| Checking negative gamma | Selected phases at 1×, extreme price movements at 0.5× and 12× | [Conclusions, both tables and start command](negative-sanity.md) |
 
-У 256 прежних сценариев одинаковые номера во всех проверках. Три дня агрегируются внутри одного сценария. Процентные пункты относятся к дневной реализованной волатильности. Разложение минутных квадратов и произведений выражено в процентах в квадрате.
+256 previous scenarios have the same numbers in all tests. Three days are aggregated within a single scenario. Percentage points refer to daily realized volatility. The decomposition of minute squares and products is expressed as a percentage in the square.

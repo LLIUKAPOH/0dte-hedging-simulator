@@ -1,28 +1,28 @@
-# 1. Какую часть H1 воспроизводит одна и та же лента заявок
+# 1. Which part of H1 reproduces the same application tape
 
-**На минутной RV обычная H1 составила +0,06354 п.п., с одной и той же лентой заявок +0,06399 п.п.** Средняя парная разность «обычная H1 минус H1 с повтором» равна −0,00045 п.п., с индивидуальным 95%-ным t-интервалом от −0,00292 до +0,00201. Интервал целиком укладывается в рабочий масштаб ±0,01 п.п. Размер расхождений внутри отдельных сценариев больше. В 62 парах обычная H1 оказалась ниже результата с лентой более чем на 0,01 п.п., в 46 парах выше более чем на 0,01 п.п.
+**On the minute RV, the usual H1 was +0.06354 pp, with the same application tape +0.06399 pp** The average pair difference of “normal H1 minus H1 with repeat” is −0.00045 pp, with an individual 95% t-interval from −0.00292 to +0.00201. The entire interval fits into the working scale ±0.01 pp. The size of the discrepancies within the individual scenarios is greater. In 62 pairs, the usual H1 was lower than the result with the tape by more than 0.01 pp, in 46 pairs higher than 0.01 pp.
 
-## Эксперимент
+## Experiment
 
-Для каждого из 256 seed снимаем подписанные заявки всех дилеров на рынке глубины 1× при отрицательной гамме и ежеминутном хедже. При глубинах 0,5× и 2× сравниваем три режима на одних новостях и заявках клиентов. В фиксированном контроле дилеры держат начальный хедж каждой сессии. При обычном правиле они пересчитывают дельту по своей прошлой цене. В третьей ветви в каждый аукцион поступает заранее записанный объём с 1×. Фундаменталисты и чартисты реагируют на действительно сложившиеся состояния своего рынка. На открытии и после последней минуты базовые блоковые трансферы продолжают действовать по правилам данной ветви.
+For each of them 256 seed withdraws signed applications from all dealers in the depth market 1× Negative gamma and minute-by-minute hedges. In the depths 0.5× and 2× We compare three modes on the same news and customer requests. In fixed control, dealers hold the initial hedge of each session. Under the usual rule, they recalculate the delta at their past price. In the third branch, each auction receives a pre-recorded volume with 1×. Fundamentalists and chartists react to the current state of their market. At the opening and after the last minute, basic block transfers continue to operate according to the rules of this branch.
 
-Лента включает день разогрева. Для вывода сначала усредняем дневные RV следующих трёх сессий внутри seed. При каждой глубине вычитаем RV фиксированного контроля. H1 вычитает из полученной прибавки на мелком рынке прибавку на глубоком. Источник ленты, основной минутный контраст и единица статистического анализа зафиксированы в [общем плане](../PLAN.md). Первичный тест вместе с пятью другими входит в общую поправку Холма. Интервалы ниже индивидуальны.
+The tape includes a warm-up day. For output, first average the daily RVs of the next three sessions inside seed. At each depth, subtract the RV of fixed control. H1 subtracts from the increase received in the small market the increase in the deep market. The source of the tape, the main minute contrast and the unit of statistical analysis are recorded in [generally](../PLAN.md). The primary test, along with five others, is included in the Holm General Amendment. The intervals below are individual.
 
-| Шаг RV | H1, обычное правило | H1, повтор ленты | Обычная минус повтор, п.п. [95% ДИ] | Ниже / выше, из 256 |
+| Step RV | H1, normal rule | H1, re-tape | Normal minus repeat, pp [95% DI] | Below/above, of 256 |
 |---|---:|---:|---:|---:|
-| 1 минута, основной | +0,06354 | +0,06399 | −0,00045 [−0,00292; +0,00201] | 155 / 101 |
-| 5 минут, описательно | +0,09510 | +0,08124 | +0,01385 [+0,01103; +0,01667] | 27 / 229 |
+| 1 minute, basic | +0,06354 | +0,06399 | −0,00045 [−0,00292; +0,00201] | 155 / 101 |
+| 5 minutes, descriptively | +0,09510 | +0,08124 | +0,01385 [+0,01103; +0,01667] | 27 / 229 |
 
-В минутном измерении контраст глубин в среднем воспроизводится при переносе заявок с 1×. Это свойство конкретной ленты и ответных действий остальных агентов. Лента сама возникла из динамического хеджа на 1×. В пятиминутном измерении обычное обновление позиций добавило к H1 около 0,014 п.п. Все пять фаз RV включают укороченные крайние интервалы.
+In the minute measurement, the depth contrast is reproduced on average when transferring applications from 1×. This is the property of a particular tape and the response of other agents. The tape itself originated from a dynamic hedge of 1×. In a five-minute measurement, the usual position update added to H1 near 0.014 pp All five phases of RV include shortened extreme intervals.
 
-## Файлы и воспроизведение
+## Files and reproduction
 
-- [donor_orders.npz](donor_orders.npz) содержит seed и массив чистых заявок в акциях, индексы — 256 seed × 4 дня × 390 аукционов.
-- [pairs.csv](pairs.csv) содержит исходные парные оценки RV по двум шагам на трёх глубинах, [contrasts_by_seed.csv](contrasts_by_seed.csv) — контрасты H1. [primary_seed.csv](primary_seed.csv) — вход в общую статистическую семью. [summary.csv](summary.csv) содержит средние, интервалы, знаки и счётчики относительно порога.
-- [market_observation.py](market_observation.py) использует исходные параметры v5, прежний генератор лент и функцию фазовой RV. Состояние включает все переменные, от которых зависит цена и следующая заявка. [run.py](run.py) реализует три ветви. Повтор ленты на 1× должен побитно восстановить исходную цену в форме последовательности доходностей, заявки и расхождение с фундаменталом во всех четырёх сессиях.
-- [verify.py](verify.py) подаёт те же заявки в клиринг штатного 100-агентного движка, сверяет минутную дневную RV с сохранёнными данными, проверяет балансы и собирает первичный контраст из исходных строк. На четырёх seed максимальная ошибка RV по трём глубинам меньше 3 × 10⁻¹⁴ п.п. Проверки по независимому коду и выгрузкам сохранены в [audit.json](audit.json) и [verify.json](verify.json).
+- [donor_orders.npz](donor_orders.npz) It contains seed and an array of net bids in stocks, indices - 256 seed × 4 days × 390 auctions.
+- [pairs.csv](pairs.csv) contains initial paired estimates of RVs in two steps at three depths, [contrasts_by_seed.csv](contrasts_by_seed.csv) - H1 contrasts. [primary_seed.csv](primary_seed.csv) Entrance to the general statistical family. [summary.csv](summary.csv) contains averages, intervals, signs and counters relative to the threshold.
+- [market_observation.py](market_observation.py) It uses the original parameters v5, the former tape generator and the phase RV function. The state includes all the variables on which the price and the next bid depend. [run.py](run.py) It implements three branches. Repeating the tape at 1× should restore the original price in the form of a sequence of returns, applications and divergence from the fundamental in all four sessions.
+- [verify.py](verify.py) submits the same requests to the clearing of the full-time 100-agent engine, compares the minute daily RV with the stored data, checks the balances and collects the primary contrast from the source lines. At four seed, the maximum error RV at three depths is less 3 × 10⁻¹⁴ pp Checks for independent code and unloading are saved in [audit.json](audit.json) and [verify.json](verify.json).
 
-Команды из корня репозитория:
+Commands from the root repository:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python comparison/hypothesis-checks/six-defense-checks/01-replay/run.py

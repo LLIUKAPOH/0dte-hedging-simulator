@@ -1,50 +1,50 @@
-# Воспроизводимость трёхминутных побед после усреднения фаз
+# Reproducibility of three-minute wins after phase averaging
 
-Четыре из пяти побед трёхминутного хеджа, найденных на новой выборке, повторились на прежней. Во всех четырёх случаях у дилеров положительная гамма, RV измерена по пятиминутным доходностям, а глубины составляют 0,5×, 0,75×, 1× и 1,25×. При отрицательной гамме ни в одной выборке трёхминутный режим не обошёл одновременно все три альтернативы по усреднённой по фазам RV.
+Four of the five wins of the three-minute hedge found in the new sample were repeated on the previous one. In all four cases, dealers have positive gamma, RV is measured at five-minute returns, and depths are 0.5×, 0.75×, 1× and 1.25×. With a negative gamma in no sample, the three-minute mode did not simultaneously bypass all three alternatives in phase-averaged RV.
 
-В каждой выборке 256 сценариев. Под победой понимаем значимое большинство пар со снижением RV при прямом сравнении интервала 3 минуты с каждым из интервалов 1, 5 и 15 минут. В этой проверке поправку Холма применяем отдельно по каждой выборке к 1920 сравнениям, охватывающим оба способа отсчёта. «Другое» означает, что хотя бы одна альтернатива значимо обошла трёхминутный хедж. «Открыто» означает, что данных для выбора не хватило. В столбцах ниже 45 млн и 48 млн обозначают начало диапазона seed соответствующей выборки.
+Each sample has 256 scenarios. By victory we mean the significant majority of pairs with a decrease in RV with a direct comparison of the interval of 3 minutes with each of the intervals of 1, 5 and 15 minutes. In this test, we apply the Holm correction separately for each sample to 1920 comparisons covering both frames. "The other" means that at least one alternative significantly bypassed the three-minute hedge. "Open" means that there was not enough data to select. Columns below 45 million and 48 million indicate the beginning of the seed range of the corresponding sample.
 
-## Пять известных побед и одна дополнительная на прежней выборке
+## Five known victories and one additional in the previous sample
 
-Во всех строках таблицы гамма положительная. Приведено прямое сравнение с ежеминутным хеджем. Оно определило расхождение результатов в двух пограничных точках. Записаны число снижений из 256 и средняя разница «трёхминутный минус ежеминутный» в п.п. дневной RV. В каждой из шести строк хедж раз в 3 минуты значимо обошёл интервалы 5 и 15 минут в обеих выборках.
+In all rows of the table, gamma is positive. This is a direct comparison to the minute-by-minute hedge. It determined the discrepancy between the results at the two border points. The number of decreases from 256 and the average difference of "three-minute minus every minute" in pp daily RV were recorded. In each of the six rows of hedges, 3 minutes significantly bypassed the intervals 5 and 15 minutes in both samples.
 
-| Глубина | Шаг RV | 45 млн, снижение и средняя | 48 млн, снижение и средняя | Победа над всеми |
+| Depth | Step RV | 45 million, decline and average | 48 million, decline and average | Victory over all |
 |---:|---:|---|---|---|
-| 0,5× | 5 мин | 236, −0,05831 | 242, −0,05797 | Обе выборки |
-| 0,75× | 5 мин | 214, −0,01981 | 219, −0,01899 | Обе выборки |
-| 1× | 5 мин | 198, −0,00891 | 193, −0,00788 | Обе выборки |
-| 1,25× | 5 мин | 177, −0,00392 | 176, −0,00343 | Обе выборки |
-| 0,5× | 3 мин | 152, −0,04927 | 163, −0,04671 | Только 48 млн |
-| 1,5× | 5 мин | 167, −0,00209 | 159, −0,00158 | Только 45 млн |
+| 0,5× | 5 minutes | 236, −0,05831 | 242, −0,05797 | Both samples |
+| 0,75× | 5 minutes | 214, −0,01981 | 219, −0,01899 | Both samples |
+| 1× | 5 minutes | 198, −0,00891 | 193, −0,00788 | Both samples |
+| 1,25× | 5 minutes | 177, −0,00392 | 176, −0,00343 | Both samples |
+| 0,5× | 3 minutes | 152, −0,04927 | 163, −0,04671 | Only 48 million |
+| 1,5× | 5 minutes | 167, −0,00209 | 159, −0,00158 | Only 45 million |
 
-При 1,25× и шаге RV 5 минут переход от отсчёта с открытия к усреднению фаз дал победу в обеих выборках. У сравнения с ежеминутным хеджем скорректированное p равно 0,00000075 и 0,00000155 соответственно. Величина среднего преимущества над ним меньше 0,01 п.п. в обеих.
+At 1.25× and a 5-minute RV step, the transition from opening to phase averaging gave victory in both samples. In comparison with the minute-by-minute hedge, the adjusted p is 0.00000075 and 0.00000155, respectively. The average advantage over him is less than 0.01 pp in both.
 
-Вторая добавленная победа при 0,5× и трёхминутной RV чувствительна к составу сценариев. Среднее снижение против минутного режима превышает 0,04 п.п. в обеих выборках, но p Холма для большинства равно 1 при 152/256 снижениях и 0,00823 при 163/256 снижениях. На 1,5× с пятиминутной RV первую выборку отличало меньшее p Холма (0,000910 против 0,07045). В обоих случаях направления наблюдаемого большинства и среднего сохранились.
+The second added victory in the 0.5× The three-minute RV is sensitive to the composition of scenarios. The average decrease versus minute is greater than 0.04 pp in both samples, but Holm-adjusted p for most is 1 at 152/256 decreases and 0.00823 at 163/256 decreases. At 1.5× with a five-minute RV, the first sample was distinguished by a smaller Holm-adjusted p (0.000910 vs. 0.07045). In both cases, the direction of the observed majority and the middle remained.
 
-Среднее снижение относительно **каждой** альтернативы превысило 0,01 п.п. в обеих выборках при измерении RV каждые 5 минут на 0,5× и 0,75×, а также каждые 3 минуты на 0,5×. Одновременно условие размера и статистический критерий во всех трёх сравнениях в обеих выборках выполнены на первых двух сочетаниях. 0,01 п.п. — описательный порог проекта.
+Average decline relative **each** alternatively exceeded 0.01 pp in both samples when measuring RV every 5 minutes at 0.5× and 0.75×, and every 3 minutes at 0.5×. Simultaneously, the size condition and the statistical criterion in all three comparisons in both samples were met on the first two combinations. 0.01 pp is the descriptive threshold of the project.
 
-## Все 320 итогов при усреднении фаз
+## All 320 Phase Averaging Results
 
-| 45 млн ↓ / 48 млн → | 3 мин обошли всех | Другое | Открыто | Всего |
+| 45 million ↓ / 48 million | 3 minutes bypassed everyone | Other | Open | Totally |
 |---|---:|---:|---:|---:|
-| 3 мин обошли всех | 4 | 0 | 1 | 5 |
-| Другое | 0 | 190 | 0 | 190 |
-| Открыто | 1 | 43 | 81 | 125 |
-| Всего | 5 | 233 | 82 | 320 |
+| 3 minutes bypassed everyone | 4 | 0 | 1 | 5 |
+| Other | 0 | 190 | 0 | 190 |
+| Open | 1 | 43 | 81 | 125 |
+| Totally | 5 | 233 | 82 | 320 |
 
-Совпали 275 из 320 трёхсторонних решений. В 43 сочетаниях прежняя выборка оставляла выбор открытым, а новая выявила лучшее альтернативное расписание. Это все 40 глубин при отрицательной гамме и минутной RV (преимущество у интервала 15 минут), а также три глубины при положительной гамме и минутной RV (преимущество у интервала 1 минута). Для минутной RV существует только одна фаза, поэтому эти 43 расхождения связаны с выборкой сценариев. Выводы для соседних глубин зависимы, поскольку им заданы одни и те же внешние шоки. В 960 прямых сравнениях после усреднения фаз не было смены статистически значимого большинства на значимое большинство в противоположную сторону.
+275 of the 320 tripartite decisions were matched. In 43 combinations, the previous sample left the selection open, and the new one revealed the best alternative schedule. These are all 40 depths with negative gamma and minute RV (advantage at the interval of 15 minutes), as well as three depths with positive gamma and minute RV (advantage at the interval of 1 minute). There is only one phase for a minute RV, so these 43 discrepancies are associated with a sample of scenarios. Conclusions for neighboring depths are dependent, as they are given the same external shocks. In 960 direct comparisons, after phase averaging, there was no change in the statistically significant majority to a significant majority in the opposite direction.
 
-От открытия при семействах по 1920 совпали 273/320 итогов. В [отдельной проверке только от открытия](../../hypothesis-checks/h3-rv-report-check/README.md) совпало 255/320 при поправке по 960 тестам. Включение второй сетки в семейство изменяет скорректированные p и итоговые категории.
+From the discovery of families in 1920 coincided 273/320 results. In [separate inspection only from the opening](../../hypothesis-checks/h3-rv-report-check/README.md) It was 255/320 when corrected for 960 tests. The inclusion of the second grid in the family changes the adjusted p and the final categories.
 
-## Данные, протокол и воспроизведение
+## Data, protocol and reproduction
 
-- [План](PLAN.md) отмечает результаты, уже известные до анализа.
-- [Парные значения прежней выборки, сжатый CSV](data/pairs_45m.csv.gz) и [источник новой выборки](../h3-schedule-grid-replication/pairs.csv) содержат по 163 840 строк и пять RV на строку. Все сравнения расписаний парные внутри seed, после первых суток разогрева по трём полным сессиям.
-- [Прежняя выборка, прямые сравнения](results/direct_45m.csv), [сравнения с фиксированным хеджем](results/summary_45m.csv) и [решения по расписаниям](results/winners_45m.csv) включают оба способа отсчёта. Семья из 2560 сравнений с фиксированным режимом обработана отдельно.
-- [Сопоставление 320 итоговых решений](results/pooled_decisions.csv) и [960 пар прямых сравнений между выборками](results/pooled_direct.csv) показывают числа снижений, p Холма, средние разности и их индивидуальные 95%-ные интервалы, а также числа изменений больше 0,01 п.п. в обе стороны. Идентификаторы двух выборок используются раздельно.
-- [Моделирование](run.py) вызывает исходный движок и прежнее измерение open/pooled. [Обработка](compare.py) повторно применяет исходный алгоритм к обеим выборкам. [Независимая сверка](verify.py) восстанавливает счётчики, средние, точные двусторонние p, поправку Холма и решения напрямую из парных CSV, используя биномиальные коэффициенты.
+- [Plan](PLAN.md) The results are already known prior to the analysis.
+- [Paired values of the previous sample, compressed CSV](data/pairs_45m.csv.gz) and [source](../h3-schedule-grid-replication/pairs.csv) It contains 163,840 lines and five RVs per line. All schedule comparisons are paired inside the seed, after the first day of warming up for three full sessions.
+- [Previous sample, direct comparisons](results/direct_45m.csv), [Comparison with fixed hedge](results/summary_45m.csv) and [schedule-decision](results/winners_45m.csv) They include both ways of counting. Family from 2560 Fixed-mode comparisons are processed separately.
+- [Comparison of 320 final decisions](results/pooled_decisions.csv) and [960 pairs of direct comparisons between samples](results/pooled_direct.csv) They show drop numbers, Holm-adjusted p, average differences and their individual 95% intervals, as well as the number of changes greater than 0.01 pp in both directions. The identifiers of the two samples are used separately.
+- [Modelling](run.py) Calls the original engine and the previous open/pooled measurement. [Processing](compare.py) Reapply the original algorithm to both samples. [Independent reconciliation](verify.py) Reduces counters, average, accurate bilateral p, Holm correction, and solutions directly from paired CSVs using binomial coefficients.
 
-Команды из корня в среде Python 3.12 с зависимостями v5
+Root commands in Python 3.12 with v5 dependencies
 
 ```sh
 v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-phase-cohort-check/run.py --workers 3
@@ -52,4 +52,4 @@ v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-phase-cohort-check/comp
 v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-phase-cohort-check/verify.py
 ```
 
-С прежними файлами от открытия сверены все 409 600 значений RV по отдельным seed и режимам. Максимальное расхождение 6,66×10⁻¹⁶ п.п. С фазовой панелью при 1× и положительной гамме совпали все 10 240 значений для двух способов отсчёта; при отрицательной гамме совпали все шесть доступных проверочных строк по средним и числу снижений. В новой выборке сверены все 1920 прямых, 2560 контрольных и 640 итоговых строк со сводками источника. Отдельно проверены 3840 прямых тестов и 1280 решений двух выборок. У каждой ячейки полный набор из 256 уникальных seed.
+All 409,600 RV values for individual seed and modes are checked with the previous files from the opening. Maximum discrepancy 6.66×10⁻¹⁶ pp With a phase panel at 1× and a positive gamma, all 10,240 values for the two reference methods matched; with a negative gamma, all six available test lines for the average and number of decreases matched. In the new sample, all 1920 straight, 2560 control and 640 final lines with source summaries were checked. Separately checked 3840 direct tests and 1280 two-sample solutions. Each cell has a complete set of 256 unique seed.

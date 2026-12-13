@@ -1,41 +1,41 @@
-# Как оценка волатильности для дельты меняет эффект хеджа
+# How Valuation of Volatility for Delta Changes the Hedge Effect
 
-Собственная оценка волатильности в v5 сдерживала минутное воздействие хеджа. Когда дилеру дали волатильность из парного рынка с фиксированным хеджем, положительная прибавка к последнему часу при отрицательной гамме выросла почти вдвое. При положительной гамме на пятиминутном шаге поменялся знак среднего эффекта, хотя волатильность по-прежнему снижалась в большинстве пар.
+Own valuation of volatility in v5 restrained the minute exposure of hedge. When the dealer was given volatility from the fixed hedge pair market, the positive gain to the last hour with negative gamma nearly doubled. With a positive gamma, the average effect sign changed at a five-minute step, although volatility still decreased in most pairs.
 
-## Сравнение на одних шоках
+## Comparison on shocks alone
 
-Дилеры пересчитывают объём заявки каждую минуту по цене предыдущего аукциона своей ветви. Вход в дельту — оценка дисперсии, известная к началу этой минуты. Собственная EWMA v5 обновляется после сделки как 0,97 × прежняя дисперсия + 0,03 × квадрат фактического движения с исходным нижним ограничением. Измеряемая RV затем считается по реализованным движениям самой ветви.
+Dealers recalculate the volume of the bid every minute at the price of the previous auction of their branch. Entrance to delta is a variance estimate known by the beginning of this minute. The proprietary EWMA v5 is updated after the trade as 0.97 × former variance + 0.03 × square of actual motion with the original lower limit. The measured RV is then counted from the realized motions of the branch itself.
 
-- **Своя EWMA** воспроизводит v5.
-- **EWMA контроля** берётся до каждого аукциона из фиксированной парной ветви той же глубины, включая оценку при открытии контракта. Лента формируется на тех же внешних шоках. Это контрфактическое вмешательство для оценки обратной связи.
-- **На открытии** дилер весь торговый день использует собственную EWMA, известную к его открытию. Фактические доходности продолжают обновлять EWMA для следующего открытия.
+- **Your EWMA** It reproduces v5.
+- **EWMA monitoring** Taken before each auction from a fixed pair of branches of the same depth, including the valuation at the opening of the contract. The tape is formed on the same external shocks. This is a counterfactual intervention to assess feedback.
+- **At the opening** The dealer uses his own EWMA throughout the trading day, which is known to him by his opening. Actual yields continue to update the EWMA for the next opening.
 
-Один фиксированный контроль на каждую глубину подходит ко всем вариантам, поскольку граничные переносы акций не меняют цену, а внутри дня фиксированный дилер не торгует. H2 — разность между 0,5× и 2× по усилению эффекта хеджа в последнем часу относительно предыдущего, гамма отрицательная. H3 рассматривает долю снижений дневной RV на глубине 1× при положительной гамме. Для сопоставления величин дополнительно считаем средний эффект активного хеджа против фиксированного. 256 парных сценариев, 1 сессия прогрева, 3 сессии оценки. Для RV5 усредняем все пять фаз внутри сценария, сохраняя края каждого окна.
+One fixed control at each depth fits all options, as boundary share transfers do not change price and intra-day fixed dealers do not trade. H2 is the difference between 0.5× and 2× in the strengthening of the hedge effect in the last hour relative to the previous one, gamma is negative. H3 considers the fraction of daily RV decreases at a depth of 1× with positive gamma. To compare the values, we additionally consider the average effect of active hedge against fixed. 256 paired scenarios, 1 warm-up session, 3 evaluation sessions. For RV5, average all five phases within scenarios, keeping the edges of each window.
 
-| Показатель | Своя EWMA | EWMA контроля | На открытии |
+| Indicator | Your EWMA | EWMA monitoring | At the opening |
 |---|---:|---:|---:|
-| H2, минутная RV, п.п. | +0,04067 | +0,07985 | +0,06402 |
-| H2, пятиминутная RV, п.п. | +0,03386 | +0,06045 | +0,05045 |
-| Средний эффект хеджа при +γ, минутная RV, п.п. | +0,04636 | +0,14346 | +0,10368 |
-| Число снижений минутной RV из 256 | 2 | 1 | 3 |
-| Средний эффект хеджа при +γ, пятиминутная RV, п.п. | −0,01851 | +0,01209 | −0,00170 |
-| Число снижений пятиминутной RV из 256 | 224 | 182 | 189 |
+| H2, minute RV, pp | +0,04067 | +0,07985 | +0,06402 |
+| H2, five-minute RV, pp | +0,03386 | +0,06045 | +0,05045 |
+| Average hedge effect at +γ, minute RV, pp | +0,04636 | +0,14346 | +0,10368 |
+| Number of minute RV decreases out of 256 | 2 | 1 | 3 |
+| Average hedge effect at +γ, five-minute RV, pp | −0,01851 | +0,01209 | −0,00170 |
+| Number of decreases of five-minute RV out of 256 | 224 | 182 | 189 |
 
-## Величина и неопределённость
+## Quantity and uncertainty
 
-Для двух заранее названных средних берём разность «EWMA контроля минус своя EWMA». Минутная H2 выросла на 0,03918 п.п. (95% ДИ 0,03003…0,04834, p Холма 7,83 × 10⁻¹⁵). У 118 пар рост превысил 0,01 п.п., у 22 снижение превысило 0,01 п.п. Средний минутный эффект при +γ вырос на 0,09710 п.п. (0,07156…0,12264, p Холма 2,31 × 10⁻¹²). Рост превысил 0,01 п.п. в 97 парах, снижение — в 4. Медианная разность во втором случае +0,00437 п.п. Крупные изменения в части сценариев заметно влияют на среднее. Интервалы и дополнительный бутстреп по независимым seed приведены в [общей семье первичных проверок](../primary_family.csv).
+For the two pre-named averages, take the difference "EWMA control minus its EWMA". Minute H2 grew up 0.03918 n. (95% Dee 0.03003…0.04834, Holm-adjusted p 7.83 × 10⁻¹⁵). In 118 pairs, the growth exceeded 0.01 pp, in 22 the decrease exceeded 0.01 pp The average minute effect of the +γ grew up 0.09710 n. (0.07156…0.12264, Holm-adjusted p 2.31 × 10⁻¹²). Growth exceeded 0.01 pp in 97 pairs, decrease in 4. Median difference in the second case +0.00437 pp Major changes in scenarios have a significant impact on the average. Intervals and an additional bootstrap by independent seed are given in [family of primary inspections](../primary_family.csv).
 
-При +γ и EWMA контроля пятиминутная RV снизилась в 182 парах, из которых в 173 снижение больше 0,01 п.п. При этом у 74 пар RV выросла, из них у 65 рост больше 0,01 п.п. Суммарные повышения перевесили суммарные снижения. Точечный 95%-ный биномиальный интервал для доли снижений 65,1–76,6%. В этой проверке оценка доли и средняя величина отвечают на разные вопросы. Значения при заморозке сигнала на открытии и разрезы по RV5 описательные.
+At +γ and EWMA control, the five-minute RV decreased in 182 pairs, of which 173 decreased more than 0.01 pp. At the same time, 74 pairs of RV increased, of which 65 grew more than 0.01 pp. The total increases outweighed the total decreases. Point 95% binomial interval for the share of decreases of 65.1-76.6%. In this test, the share estimate and the average answer different questions. Values when the signal is frozen at the opening and incisions by RV5 are descriptive.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта:
+From the root of the project:
 
 ~~~sh
 .venv/bin/python comparison/hypothesis-checks/six-defense-checks/04-volatility/run.py
 .venv/bin/python comparison/hypothesis-checks/six-defense-checks/04-volatility/verify.py
 ~~~
 
-Для второй команды нужны сохранённые пороги из проверки 6. [Общий план](../PLAN.md), [парные RV по окнам и seed](pairs.csv.gz), [эффекты активного хеджа и доли снижений](levels.csv), [прямые сравнения правил](changes.csv), [первичные контрасты по seed](primary_seed.csv). Все величины RV выражены в процентах за соответствующее окно, их разности в п.п. Столбцы lower и higher считают строгие изменения в каждую сторону, lower_001 и higher_001 — за порогом ±0,01 п.п.
+For the second command, you need the saved thresholds from Check 6. [General plan](../PLAN.md), [paired RV on windows and seed](pairs.csv.gz), [Effects of active hedge and share of decreases](levels.csv), [direct comparison of rules](changes.csv), [Primary contrasts according to seed](primary_seed.csv). All RV values are expressed as a percentage for the corresponding window, their difference in pp. Lower and higher columns count strict changes in each direction, lower_001 and higher_001 - beyond ±0.01 pp.
 
-Реализация использует проектную ленту внешних шоков и агрегированную форму клиринга v5. [Сверка базы](audit.json) проверяет доходности и заявки по штатному 100-агентному движку. [Независимая проверка изменённых правил](full_agent_audit.csv) воспроизводит их в полной функции v5 в памяти для пяти seed с учётом балансов агентов. Максимальная разность доходностей составила 2,24 × 10⁻¹³ или меньше в абсолютном выражении. Совпали также решения о торговле, ленты дисперсии, размеры сделок и остаточная дельта в пределах допусков из verify.py.
+The implementation uses a design feed of external shocks and an aggregated form of v5 clearing. [Reconciling the base](audit.json) Verifies the returns and applications for a full-time 100-agent engine. [Independent verification of amended rules](full_agent_audit.csv) play them in full function v5 in memory for five seed, taking into account the balances of agents. The maximum difference in returns was 2.24 × 10⁻¹³ or less in absolute terms. Trading decisions, variance tapes, trade sizes and residual delta within the tolerances from check.py also matched.

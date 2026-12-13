@@ -25,16 +25,16 @@ def charts(rows, output):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig,axes=plt.subplots(1,2,figsize=(11,4.7),layout="constrained")
-    for ax,window,title in zip(axes,("day","hour_change"),("За весь день","Последний час минус предыдущий")):
-        for sign,color,label in [(-1,"#b74732","Отрицательная гамма"),(1,"#21649b","Положительная гамма")]:
+    for ax,window,title in zip(axes,("day","hour_change"),("Full day","Final hour minus preceding hour")):
+        for sign,color,label in [(-1,"#b74732","Negative gamma"),(1,"#21649b","Positive gamma")]:
             points=[r for r in rows if r["gamma"]==sign and r["window"]==window]
             ax.plot(DEPTHS,[r["mean_pp"] for r in points],color=color,marker="o",label=label)
             ax.fill_between(DEPTHS,[r["ci95_low"] for r in points],[r["ci95_high"] for r in points],alpha=.16,color=color)
         ax.axhline(0,color="black",lw=.8)
-        ax.set(title=title,xlabel="Глубина рынка (× базовая)",ylabel="Эффект ребалансировки, п.п.")
+        ax.set(title=title,xlabel="Market depth (× baseline)",ylabel="Rebalancing effect (pp)")
         ax.set_xticks(DEPTHS)
         ax.legend(fontsize=8)
-    fig.suptitle("Разность волатильности в парных прогонах · 95% интервалы")
+    fig.suptitle("Paired differences in realized volatility · 95% confidence intervals")
     fig.savefig(output/"effects.png",dpi=170)
     plt.close(fig)
 

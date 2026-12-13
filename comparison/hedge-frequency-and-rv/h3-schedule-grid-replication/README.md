@@ -1,27 +1,27 @@
-# Как трёхминутный хедж сравнивается с другими расписаниями v5
+# How a three-minute hedge compares to other v5 schedules
 
-Независимая выборка из 256 сценариев (48000000–48000255), 40 глубин и оба знака гаммы. Для каждой пары сравниваются режимы при одних и тех же внешних шоках. Каждый дилер пересчитывает хедж от открытия с периодом 1, 3, 5 или 15 минут; в контрольном режиме дилер удерживает начальную позицию. Внутри каждого сценария RV усреднена за три сессии после дня разогрева. Обе сетки наблюдений покрывают всю сессию.
+Independent sample from 256 scenarios (48000000–48000255), 40 depths and both gamma signs. For each pair, the regimes for the same external shocks are compared. Each dealer recalculates the hedge from opening with a period of 1, 3, 5 or 15 minutes; in control mode, the dealer holds the initial position. Within each scenario, the RV is averaged over the three sessions following the day of warm-up. Both observation grids cover the entire session.
 
-## Результат
+## The result
 
-Трёхминутный хедж обошёл все три альтернативы только при положительной гамме. Для пятиминутной RV от открытия это произошло на глубинах 0,5×, 0,75× и 1×. При усреднении фаз добавилась глубина 1,25×, а для трёхминутной RV появилась выигрышная точка 0,5×. В каждом из этих сочетаний трёхминутный режим дал и меньшую среднюю RV относительно фиксированного хеджа. При отрицательной гамме ни при одних часах он не обошёл все три альтернативы.
+The three-minute hedge outperformed all three alternatives only with a positive gamma. For the five-minute RV from the opening, this happened at depths of 0.5×, 0.75× and 1×. When averaging phases, a depth of 1.25× was added, and for a three-minute RV, a winning point of 0.5× appeared. In each of these combinations, the three-minute mode yielded a lower average RV relative to the fixed hedge. With a negative gamma, it did not bypass all three alternatives at any time.
 
-При 1×, положительной гамме и пятиминутной RV от открытия хедж раз в 3 минуты выиграл у расписаний 1, 5 и 15 минут в 171, 256 и 256 парах соответственно. Средние преимущества равны 0,00829, 0,02804 и 0,02806 п.п. После усреднения фаз — 193, 254 и 256 выигрышей, средние преимущества 0,00788, 0,00777 и 0,02478 п.п. По всей сетке в 1732 из 1920 прямых сравнений абсолютная средняя разница меньше 0,01 п.п. Среднее преимущество трёхминутного режима над каждой из трёх альтернатив превысило 0,01 п.п. для пятиминутной RV на глубинах 0,5× и 0,75× при обоих способах измерения, а также для трёхминутной RV на глубине 0,5× при усреднении фаз (везде положительная гамма).
+Primary 1×, positive gamma and five-minute RV from opening hedge times 3 minutes off schedules 1, 5 and 15 minutely 171, 256 and 256 pairs, respectively. Average benefits are 0.00829, 0.02804 and 0.02806 pp. After phase averaging, 193, 254 and 256 wins, average benefits 0.00788, 0.00777 and 0.02478 pp All over the grid in 1732 of 1920 Direct comparisons absolute average difference is less 0.01 pp The average advantage of the three-minute mode over each of the three alternatives exceeded 0.01 pp for the five-minute RV at depths of 0.5× and 0.75× for both measurement methods, and for the three-minute RV at depth of 0.5× for phase averaging (everywhere positive gamma).
 
-Решение после усреднения фаз изменилось в 79 из 320 сочетаний. Из 320 решений от открытия 3 отдают преимущество трём минутам, 237 — хотя бы одной альтернативе, 80 остаются открытыми. После усреднения фаз соответствующие числа равны 5, 233 и 82. Эти доли относятся к составу исследованной сетки. В независимой проверке 4×4 от открытия знак среднего эффекта относительно фиксированного хеджа совпал с прежней таблицей в 1266 из 1280 ячеек.
+The solution after phase averaging changed in 79 out of 320 combinations. Of the 320 solutions from the opening, 3 give the advantage of three minutes, 237 - at least one alternative, 80 remain open. After phase averaging, the corresponding numbers are 5, 233 and 82. These shares belong to the composition of the studied grid. In an independent audit 4×4 from the opening, the sign of the average effect relative to the fixed hedge coincided with the previous table 1266 of 1280 Cells.
 
-## Как читать результаты
+## How to read the results
 
-[Таблицы по глубинам](DEPTHS.md) показывают, где 3 минуты обошли все три расписания, какие альтернативы дали меньшую RV и где данных для решения недостаточно. Значимое большинство определяется по знакам парной разницы, поэтому рядом с числом побед стоит читать её средний размер.
+[Tables by depth](DEPTHS.md) It shows where 3 minutes bypassed all three schedules, which alternatives yielded less RV, and where data for a solution is scarce. A significant majority is determined by the signs of the pair difference, so next to the number of victories it is worth reading its average size.
 
-- [План](PLAN.md) фиксирует новую выборку, 1920 основных прямых тестов и правило выбора. Для 2560 сравнений с фиксированным хеджем применяется отдельная поправка Холма.
-- [Парные данные](pairs.csv) содержат пять RV для каждого сочетания глубины, знака гаммы, seed, шага и часов измерения. В строках open наблюдения отсчитываются от открытия, в pooled все допустимые смещения усредняются внутри одного seed на том же ценовом пути.
-- [Прямые сравнения](direct.csv) показывают частоту и величину разности «RV при хедже раз в 3 минуты минус RV при альтернативном расписании». Столбцы lower_001 и higher_001 считают соответственно разницы строго ниже −0,01 и выше +0,01 п.п. дневной RV. Средняя может быть мала даже при устойчивом большинстве.
-- [Решение для каждого сочетания](winners.csv) указывает все интервалы, обошедшие 3 минуты, и средний эффект трёхминутного хеджа против фиксированного. [Полная матрица против фиксированного контроля](summary.csv) служит источником для [HTML по глубинам](../h3-rv-depth/Глубина%20и%20хедж.html).
+- [Plan](PLAN.md) The new sample, 1920 basic direct tests, and the selection rule are recorded. For 2560 For comparisons with fixed hedges, a separate Holm correction applies.
+- [Paired data](pairs.csv) It contains five RVs for each combination of depth, gamma, seed, step, and measurement hours. In open lines, observations are counted from the opening, in pooled, all allowable biases are averaged within one seed on the same price path.
+- [Direct comparisons](direct.csv) Frequency and magnitude of the difference: RV in a hedge every 3 minutes minus RV in an alternative schedule. The lower_001 and higher_001 columns are considered, respectively, the differences strictly below −0.01 and above +0.01 pp of the daily RV. The average may be small, even with a steady majority.
+- [The solution for each combination](winners.csv) This indicates all intervals that have bypassed 3 minutes and the average effect of a three-minute hedge versus a fixed one. [Complete Matrix vs Fixed Control](summary.csv) serves as a source for [HTML in depth](../h3-rv-depth/Depth%20and%20hedging.html).
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта в окружении Python 3.12 с зависимостями v5 выполните
+From the root of the project in Python 3.12 environment with v5 dependencies
 
 ~~~sh
 v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-schedule-grid-replication/run.py --workers 4
@@ -30,4 +30,4 @@ v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-schedule-grid-replicati
 v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-signed-rv-depth/build_view.py
 ~~~
 
-Если парные данные уже сохранены, для пересборки сводок и HTML достаточно последних трёх команд.
+If the paired data is already saved, the last three commands are enough to reassemble summary and HTML.

@@ -22,14 +22,11 @@ def main():
     with (HERE / "winners.csv").open(newline="") as src:
         rows = list(csv.DictReader(src))
     depths = sorted({float(r["depth"]) for r in rows})
-    lines = ["# Результаты прямых сравнений по глубинам", "",
-             "Диапазон объединяет соседние проверенные точки сетки. Глубина дана в кратных базовой. "
-             "Числа в столбцах альтернатив обозначают глубины, на которых соответствующее расписание "
-             "дало значимо меньшую RV, чем хедж раз в 3 минуты. Эти столбцы могут пересекаться. "
-             "В последнем столбце выбор между 3 минутами и альтернативами остался открытым.", ""]
-    for clock, title in [("open", "От открытия"), ("pooled", "После усреднения фаз внутри сценария")]:
+    lines = ["# Direct comparisons by depth", "",
+             "Each range groups adjacent tested depths in baseline units. Each alternative column lists depths where that schedule produced significantly lower RV than three-minute hedging. Columns may overlap. The last column lists unresolved comparisons.", ""]
+    for clock, title in [("open", "From the open"), ("pooled", "After averaging offsets within each scenario")]:
         lines += [f"## {title}", "",
-                  "| Гамма | Шаг RV, мин | 3 мин обходят всех | 1 мин лучше 3 | 5 мин лучше 3 | 15 мин лучше 3 | Выбор открыт |",
+                  "| Gamma | RV interval (min) | 3 min beats all | 1 min beats 3 | 5 min beats 3 | 15 min beats 3 | Unresolved |",
                   "|---|---:|---|---|---|---|---|"]
         for sign in (1, -1):
             for k in STEPS:

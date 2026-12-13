@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """SPY/model comparison on the same intraday sampling grid. Code: OpenAI Codex, 2026-11-22."""
 import numpy as np
 from scipy.stats import kurtosis

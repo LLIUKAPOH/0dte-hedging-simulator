@@ -142,7 +142,7 @@ The published [English PDF][report-en] (`output/pdf/0DTE Hedging Report.pdf`) in
 | 40–45 | What changes across trading rules and portfolios? | [Depth and frequency][grid] · [Mixed dealer positions][mixed] · [Price paths][prices] · [Agent P&L][pnl] |
 | 46–51 | Where are the additional statistical tests? | [Five sizes for H1][size5] · [Six sizes for H1–H3][size6] · [Market conditions][conditions] · [Paired checks][paired] |
 
-Pages 47–48 report 36 position-size tests. Pages 49–50 report another 36 comparisons of RV sampling, delta timing, hour boundaries, news profiles, strikes and execution. The [experiment index](comparison/README.md) links to the plans, scripts and paired data. Individual study notes are primarily in Russian.
+Pages 47–48 report 36 position-size tests. Pages 49–50 report another 36 comparisons of RV sampling, delta timing, hour boundaries, news profiles, strikes and execution. The [experiment index](comparison/README.md) links to the plans, scripts and paired data. The study notes are in English.
 
 <details>
 <summary>Scenario IDs and source tables</summary>
@@ -267,7 +267,9 @@ python v5/support/compare_releases.py --output reproduction/v4-v5.csv
 
 The team defined the market rules, the order of events in each auction and the hypotheses. At each stage, team members gave [OpenAI Codex](https://openai.com/codex/) specific implementation tasks, ran the resulting code, compared its behavior with the formulas and refined the instructions while debugging. The team checked the paired observations and interpreted the results. Codex also assisted with figures, drafting and translation.
 
-Page 10 of the report describes this process. The source files credit Codex where used. The [market engine](v5/market.py), [parameter loader](v5/settings.py) and [depth explorer generator](comparison/hedge-frequency-and-rv/h3-signed-rv-depth/build_view.py) retain their attribution. The parameter loader validates the saved calibration files by SHA-256. The [tests](v5/tests/) check hedge direction, execution order and portfolio accounting.
+For this English edition, a local [Argos Translate](https://www.argosopentech.com/) model produced an initial translation of the study notes. Codex assisted with editing. The Russian report uses the labels in `report/Report.ru.json`.
+
+Page 10 of the report describes the original development process. The source files credit Codex where used. The [market engine](v5/market.py), [parameter loader](v5/settings.py) and [depth explorer generator](comparison/hedge-frequency-and-rv/h3-signed-rv-depth/build_view.py) retain their attribution. The parameter loader validates the saved calibration files by SHA-256. The [tests](v5/tests/) check hedge direction, execution order and portfolio accounting.
 
 [mini]: output/pdf/%D0%9C%D0%B8%D0%BD%D0%B8-%D0%BE%D1%82%D1%87%D1%91%D1%82%200DTE.pdf
 [latest]: output/H3-depth.html
@@ -280,7 +282,7 @@ Page 10 of the report describes this process. The source files credit Codex wher
 [pdf-ru]: output/pdf/%D0%9E%D1%82%D1%87%D1%91%D1%82%20%E2%80%94%20%D1%85%D0%B5%D0%B4%D0%B6%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BE%D0%BF%D1%86%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%200DTE.pdf
 [notes]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9%20v5.md
 [snapshot]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/tree/74123711f074bb8bb34822b93cec875a5f30027a
-[depth-ru]: comparison/hedge-frequency-and-rv/h3-rv-depth/%D0%93%D0%BB%D1%83%D0%B1%D0%B8%D0%BD%D0%B0%20%D0%B8%20%D1%85%D0%B5%D0%B4%D0%B6.html
+[depth-ru]: output/H3-depth.html
 [replay]: comparison/hypothesis-checks/six-defense-checks/01-replay/README.md
 [intermediate]: comparison/hypothesis-checks/six-defense-checks/01-replay/intermediate-depths/README.md
 [execution]: comparison/hypothesis-checks/four-market-checks/03-execution/README.md

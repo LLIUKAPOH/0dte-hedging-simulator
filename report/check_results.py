@@ -13,13 +13,17 @@ import re
 import numpy as np
 from scipy import stats
 
+# Localized text for the Russian edition of the report.
+import json as _json
+RU = _json.loads((Path(__file__).resolve().parents[0] / "Report.ru.json").read_text(encoding="utf-8"))
+
 REPORT = Path(__file__).resolve().parent
 ROOT = REPORT.parent
 COURSE = ROOT / "comparison/SPY-market-data/course-validation"
 SIZE = ROOT / "comparison/hypothesis-checks/h1-position-size"
 V5 = ROOT / "v5/results"
-FULL = (REPORT / "Отчёт.html").read_text()
-SHORT_PATH = REPORT / "Краткий отчёт v5.html"
+FULL = (REPORT / RU["full_manuscript"]).read_text()
+SHORT_PATH = REPORT / RU["short_manuscript"]
 DAY = ["annual_vol_pct", "kurtosis", "acf_r_1", "acf_abs_1", "acf_abs_5", "acf_abs_20", "leverage"]
 MINUTE = ["minute_k", "acf_r_1min", "acf_abs_1min", "reversal_pct", "over_3sd_pct", "rv1_pct", "rv5_pct"]
 
@@ -51,7 +55,7 @@ def test_cells(row):
         return fmt(100*x, 2) + "%" if is_share else fmt(x, 4)
 
     ci = "[" + "; ".join(map(value, row["ci95"])) + "]"
-    statistic = (f'{row["statistic"]} из {row["n"]}' if is_share
+    statistic = (f'{row["statistic"]}{RU["count_separator"]}{row["n"]}' if is_share
                  else "t = " + fmt(row["statistic"], 2))
     return [value(row["effect"]), ci, statistic, probability(row["p"]), probability(row["p_holm"])]
 
@@ -286,7 +290,7 @@ def check_position_appendices():
                     if en:
                         wanted = [s.replace(",", ".").replace("; ", ", ") for s in wanted]
                         wanted[0] = wanted[0].replace("1300", "1,300")
-                    wanted.append(("Yes" if reject else "No") if en else ("Да" if reject else "Нет"))
+                    wanted.append(("Yes" if reject else "No") if en else (RU["yes"] if reject else RU["no"]))
                     assert cells == wanted, (name, cells, wanted)
 
 

@@ -1,38 +1,38 @@
-# Насколько отличаются минутные цены активного и фиксированного хеджа
+# What are the differences between fixed and active hedge prices
 
-На каждой минуте сравниваются две цены после одного и того же по номеру аукциона. В первом сценарии дилеры обновляют хедж по расписанию, во втором держат начальную позицию до закрытия. Обоим рынкам задают одни и те же новости и внешние заявки; последующие цены и решения участников зависят от их траекторий.
+Each minute, two prices are compared after the same auction number. In the first scenarios, dealers update the hedge according to the schedule, in the second they hold the initial position until closing. Both markets are asked the same news and external bids; subsequent prices and participants’ decisions depend on their trajectories.
 
-Основная величина равна 100 × |цена активного режима − контрольная цена| / контрольная цена. Например, 0,02% означает, что цены двух режимов в среднем отличались на две базисные точки от уровня контроля. Величину считают по каждой минуте и затем усредняют по 390 минутам, трём дням и 256 сценариям. Рядом указана средняя разность со знаком: положительное значение означает, что активный путь в среднем находился выше контрольного. Небольшое среднее со знаком может скрывать отклонения в обе стороны.
+The basic value is 100 × |active-price − check price| / check price. For example, 0.02% means that the prices of the two regimes differed by two basis points on average from the control level. The value is calculated for each minute and then averaged by 390 minutes, three days and 256 scenarios. Nearby is the average difference with the sign: a positive value means that the active path was on average higher than the control path. A small average with a sign can hide deviations in both directions.
 
-Волатильность характеризует изменения цены по времени, а данный показатель измеряет расстояние между двумя ценами в одну минуту. Его значение одинаково для всех вариантов шага и фазы измерения RV. Цена в знаменателе свойственна конкретному сценарию и минуте. Режимы могут уже различаться при открытии второго дня после общего исходного старта и дня разогрева.
+Volatility characterizes price changes over time, and this indicator measures the distance between two prices per minute. Its value is the same for all step and phase measurements of RV. The price in the denominator is characteristic of specific scenarios and minutes. Modes may already vary when opening the second day after the general starting day and the warm-up day.
 
-## Результаты на проверенной сетке
+## Results on a tested grid
 
-Для любой из двух гамм и любого расписания среднее абсолютное расхождение последовательно уменьшалось при переходе к каждой следующей проверенной глубине. На каждой из 40 глубин расхождение упорядочивалось по расписанию: наибольшее при ежеминутном обновлении, затем при обновлении раз в 3 и 5 минут, наименьшее при обновлении раз в 15 минут. Так ведут себя наблюдаемые средние; проверка монотонности в статистический план не входила.
+For either of the two gammas and any timetable, the mean absolute divergence decreased sequentially as you progressed to each next verified depth. At each of the 40 depths, the discrepancy was arranged according to a schedule: the largest with a minute-by-minute update, then with an update every 3 and 5 minutes, the smallest with an update every 15 minutes. This is how the observed averages behave; the monotony test was not included in the statistical plan.
 
-| Интервал хеджа | Гамма | 0,5× | 1× | 12× |
+| Hedge interval | Gamma | 0,5× | 1× | 12× |
 |---|---|---:|---:|---:|
-| 1 мин | Положительная | 0,011848% | 0,005159% | 0,000401% |
-| 3 мин | Положительная | 0,008000% | 0,003822% | 0,000308% |
-| 5 мин | Положительная | 0,006111% | 0,003016% | 0,000247% |
-| 15 мин | Положительная | 0,003411% | 0,001741% | 0,000144% |
-| 1 мин | Отрицательная | 0,013107% | 0,005544% | 0,000405% |
-| 3 мин | Отрицательная | 0,008002% | 0,003816% | 0,000308% |
-| 5 мин | Отрицательная | 0,006125% | 0,003017% | 0,000247% |
-| 15 мин | Отрицательная | 0,003404% | 0,001741% | 0,000144% |
+| 1 minute | Positive | 0,011848% | 0,005159% | 0,000401% |
+| 3 minutes | Positive | 0,008000% | 0,003822% | 0,000308% |
+| 5 minutes | Positive | 0,006111% | 0,003016% | 0,000247% |
+| 15 minutes | Positive | 0,003411% | 0,001741% | 0,000144% |
+| 1 minute | Negative | 0,013107% | 0,005544% | 0,000405% |
+| 3 minutes | Negative | 0,008002% | 0,003816% | 0,000308% |
+| 5 minutes | Negative | 0,006125% | 0,003017% | 0,000247% |
+| 15 minutes | Negative | 0,003404% | 0,001741% | 0,000144% |
 
-При глубине 1× и хедже раз в 3 минуты для положительной гаммы среднее абсолютное отклонение равно 0,003822% (индивидуальный 95%-ный ДИ от 0,003712% до 0,003934%). Средняя разность со знаком равна +0,000021%. При отрицательной гамме соответствующие средние равны 0,003816% и −0,000021%. Для цены около 100 денежных единиц расстояние 0,003822% соответствует приблизительно 0,0038 денежной единицы.
+At a depth of 1× and a hedge every 3 minutes for a positive gamma, the mean absolute deviation is 0.003822% (individual 95% CI from 0.003712% to 0.003934%). The average difference with the sign is +0.000021%. For negative gamma, the corresponding averages are equal 0.003816% and −0.000021%. For a price of about 100 monetary units, the distance of 0.003822% corresponds to approximately 0.0038 monetary units.
 
-Проверены все 819 200 ранее сохранённых значений RV, 81 920 парных строк с оценками расхождения и 320 строк сводки. При повторном расчёте на тех же траекториях все значения RV совпали с прежними.
+All 819,200 previously stored RV values, 81,920 paired rows with estimates of discrepancy and 320 lines of summary were checked. When recalculated on the same trajectories, all RV values coincided with the previous ones.
 
-## Файлы и проверки
+## Files and checks
 
-- [План до расчёта](PLAN-path.md).
-- [Парные значения](path_raw.csv) включают три отдельных дневных средних и одно среднее за три дня для каждого показателя. В каждой строке ровно один seed, глубина, расписание и знак гаммы.
-- [Сводка](path_summary.csv) содержит средние и отдельные 95%-ные процентильные интервалы по 20 000 перевыборок целых seed. Столбцы mean_abs_pct и mean_signed_pct выражены в процентах цены. При сравнении разных расписаний их оценки на одном seed зависимы.
-- [Скрипт эксперимента](path_measure.py) использует движок, ранее применённый для [сравнения расписаний](../../hedge-frequency-and-rv/h3-schedule-grid-replication/README.md). Для каждого пути он восстанавливает прежние RV и требует точного совпадения с исходным файлом pairs.csv. Движок контролирует сохранение денег и акций, конечность доходностей и соблюдение расписаний. Отдельно проверяются совпадение контрольных цен для двух знаков, положительность цен и формулы на заранее заданных путях.
+- [Plan before calculation](PLAN-path.md).
+- [Paired values](path_raw.csv) These include three separate daily averages and one three-day average for each indicator. Each line has exactly one seed, depth, schedule and gamma sign.
+- [Summary](path_summary.csv) contains average and separate 95% percentile intervals of 20,000 resamples of whole seed. The columns mean_abs_pct and mean_signed_pct are expressed as percentages of the price. When comparing different schedules, their scores on one seed are dependent.
+- [Script of the experiment](path_measure.py) It uses an engine previously used for [schedule comparison](../../hedge-frequency-and-rv/h3-schedule-grid-replication/README.md). For each path, it restores the previous RVs and requires a precise match to the original pairs.csv file. The engine controls the preservation of money and shares, the finiteness of returns and the observance of schedules. Separately, the matching of control prices for two signs, the positivity of prices and formulas on predetermined paths are checked.
 
-Команда для Python 3.12 с зависимостями v5 из корня проекта
+Python 3.12 command with v5 dependencies from the root of the project
 
 ```sh
 v5/.venv/bin/python comparison/dealer-hedging/h3-price-paths/path_measure.py --workers 3

@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """Read the previously frozen inputs; no calibration at runtime. Code: OpenAI Codex."""
 import hashlib
 import json

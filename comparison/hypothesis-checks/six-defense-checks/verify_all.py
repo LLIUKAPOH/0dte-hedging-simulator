@@ -37,7 +37,7 @@ def main():
     # Pin the full submission snapshots separately. The archived manifest
     # must continue to identify the original experiment without modification.
     submission = published | {
-        "../../hedge-frequency-and-rv/h3-rv-depth/Глубина и хедж.html":
+        "../../hedge-frequency-and-rv/h3-rv-depth/Depth and hedging.html":
             "a92151a6c7eb21df7ddd8ae0c93055ebc5ca36b5b97fc10da55fdb517898d63b",
     }
     # The local copy uses attribution comments instead of module docstrings.
@@ -45,8 +45,15 @@ def main():
         "../../../v5/market.py": "54c89225676ccbe5207d16e51fa9b40a9578757b167a91d7165d370bab3403b2",
         "../../../v5/settings.py": "37170e3767ed91019d5dc597eb4d41fa56781cb70d149e28e5aff5cce26bcab1",
     }
+    # English documentation, source credits and translated labels. Keep all archived digests.
+    english_snapshot = recorded | {
+        "PLAN.md": "1257f693d850b52e23b2b3f6e61cfd1231ff416c03084ddb8dc24b67e8321d86",
+        "../../../v5/market.py": "fb1933215fcba3ee4bf3dd81799c5432d685255a5f01daa3daf9e7f7be364674",
+        "../../../v5/settings.py": "8a87468147bd89bf52728d0fd763beadba45cce99d877b9096c16d40e3bade6e",
+        "../../hedge-frequency-and-rv/h3-rv-depth/Depth and hedging.html": "c9f3b1e84936b5af788eeb124f2b6ee67a7186a8260203ddfc5eade0f2513244",
+    }
     observed = {name: hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in recorded}
-    if observed not in (recorded, published, submission, local_submission):
+    if observed not in (recorded, published, submission, local_submission, english_snapshot):
         changed = [name for name in observed if observed[name] != recorded[name]]
         raise ValueError(f"Unrecognized baseline snapshot. Differences from the study: {changed}")
     one = frame("01-replay","pairs.csv")

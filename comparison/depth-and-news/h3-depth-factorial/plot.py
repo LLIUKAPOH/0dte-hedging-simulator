@@ -15,8 +15,8 @@ HERE = Path(__file__).resolve().parent
 GRID = (.5,.75,1.,1.25,1.5,1.75,2.,2.25,2.5,3.,4.,6.,8.,12.)
 STYLE = {
     "v4": ("v4", "#21678a", "o", "-"),
-    "reaction_only": ("Только реакция", "#006e53", "^", "--"),
-    "amplitude_only": ("Только амплитуда", "#77528f", "D", "-."),
+    "reaction_only": ("Response only", "#006e53", "^", "--"),
+    "amplitude_only": ("Amplitude only", "#77528f", "D", "-."),
     "v5": ("v5", "#b34a23", "s", ":"),
 }
 
@@ -43,9 +43,9 @@ def draw(rows,n,output):
     grid = fig.add_gridspec(2,1,height_ratios=(3.45,1.45))
     ax = fig.add_subplot(grid[0])
     table = fig.add_subplot(grid[1],sharex=ax)
-    fig.suptitle("В скольких прогонах хеджирование снизило дневную волатильность?",
+    fig.suptitle("In how many runs did hedging reduce daily volatility?",
                  x=.5,fontsize=16,fontweight="bold")
-    ax.set_title("Положительная гамма дилеров · {} парных прогонов на каждую глубину".format(n),
+    ax.set_title("Positive dealer gamma · {} paired runs per depth".format(n),
                  fontsize=11, color="#3e4852",pad=7)
     x = np.array(GRID)
     ax.set_xscale("log")
@@ -56,7 +56,7 @@ def draw(rows,n,output):
     ax.axhline(n/2,ls="--",lw=1.3,color="#48545d")
     ax.annotate("50%",(GRID[-1],n/2),xytext=(-1,4),textcoords="offset points",
                 ha="right",fontsize=9,color="#38434c",bbox=dict(fc="white",ec="none",pad=.45))
-    ax.set_ylabel("Число прогонов")
+    ax.set_ylabel("Number of runs")
     ax.tick_params(axis="x",labelbottom=False)
     handles = []
     for i,(case,(label,color,marker,ls)) in enumerate(STYLE.items()):
@@ -73,16 +73,16 @@ def draw(rows,n,output):
     ax.legend(handles=handles,loc="upper left",ncols=2,frameon=True,facecolor="white",
               framealpha=.95,edgecolor="none",fontsize=9)
     ax.spines[["right","top","bottom"]].set_visible(False)
-    table.set_title("Число стабилизаций · цветная заливка при p < 0,05 после поправки Холма",
+    table.set_title("Runs with lower RV. Shading indicates Holm-adjusted p < 0.05",
                     loc="left",fontsize=10,pad=5)
     table.set_ylim(3.55,-.55)
     table.set_yticks(range(4),[a[0] for a in STYLE.values()])
     for tick,(_,color,_,_) in zip(table.get_yticklabels(),STYLE.values()):
         tick.set_color(color)
         tick.set_fontweight("bold")
-    table.set_xticks(x,[f"{d:g}".replace(".",",") for d in GRID])
+    table.set_xticks(x,[f"{d:g}" for d in GRID])
     table.xaxis.set_minor_locator(NullLocator())
-    table.set_xlabel("Глубина рынка, × базовая (логарифмическая шкала)",labelpad=6)
+    table.set_xlabel("Market depth (× baseline, log scale)",labelpad=6)
     table.tick_params(axis="both",length=0,pad=4,labelsize=9)
     table.spines[:].set_visible(False)
     output.parent.mkdir(parents=True,exist_ok=True)

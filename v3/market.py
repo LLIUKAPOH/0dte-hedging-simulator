@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """Intraday call-auction research simulator. No network or global random state.
 
 Original implementation generated with OpenAI Codex for this project. Mathematical

@@ -1,10 +1,10 @@
-# v5 — ускоренная реакция на публичные новости
+# v5 · Faster response to public news
 
-Самостоятельный повтор экспериментов H1–H3 на ранее выбранном варианте рынка. Параметры перенесены из исследования автокорреляции без переоценки. Цена сразу учитывает около 91,94% публичной новости против 77,10% в v4. Для старого разрыва между фундаментальной стоимостью и ценой коэффициент остаётся 77,10%. Зафиксированная амплитуда новости 0,987480 против 1,093945 в v4. Межверсионный контраст отражает оба изменения вместе. Дневная волатильность, t(5), поведение дилеров и правила клиринга из v4 сохранены.
+The final model repeats H1–H3 with the calibration from the separate autocorrelation study. The immediate response to a new public signal rises from 77.10% in v4 to 91.94% in v5. The response to the existing gap between fundamental value and price stays at 77.10%. The news amplitude falls from 1.093945 to 0.987480. The comparison measures the joint effect of these changes. Both versions share the daily volatility process, Student t innovations with five degrees of freedom, dealer rules and auction mechanism.
 
-## Что воспроизводится
+## Run the model
 
-Из папки v5 (Python 3.12):
+Run these commands from the v5 directory with Python 3.12.
 
 ~~~sh
 python3.12 -m venv .venv
@@ -15,18 +15,20 @@ python experiment.py
 python support/compare_releases.py
 ~~~
 
-Для наблюдения за одним прогоном: `python support/stage.py --seed 20261122 --depth 0.5 --gamma -1 --output trace.csv`. На уровне API experiment.py и stage.py передают в движок ускоренную реакцию из settings.fitted(). Запуск не требует загрузки котировок или наличия соседних папок. [Файл параметров](data/news_response.json) и его родительская калибровка проверяются по хешам. Контроль правильности переноса: автокорреляция базового рынка воспроизводит значение 0,0289214461 из [проверки кандидата](data/option_free_validation.csv).
+Trace a single scenario with `python support/stage.py --seed 20261122 --depth 0.5 --gamma -1 --output trace.csv`.
 
-## Сравнение
+Both entry points load the news response from `settings.fitted()`. The model runs offline and checks the hashes of the [parameter file](data/news_response.json) and its calibration inputs. The baseline autocorrelation matches the [saved validation result](data/option_free_validation.csv) of 0.0289214461.
 
-Пять глубин, два знака гаммы, два режима ребалансировки и 64 независимых seed 20261122–20261185. Каждый прогон охватывает четыре торговых дня, первый из которых полностью исключён из статистики. Внутри seed режимы и версии используют одну и ту же исходную последовательность случайных шоков. Сопоставление ведётся по ключам seed × глубина × гамма × режим, независимо от порядка строк. Эталонные таблицы v4 сохранены в reference_v4/. Статистические решения внутри версий следуют [исходному протоколу](docs/PROTOCOL.md) с поправкой Холма (α=0,05). Межверсионные 95%-ные интервалы описательные: 20 000 парных повторных выборок целых seed при фиксированных параметрах.
+## Comparing v4 and v5
 
-| Проверка | v4 | v5 | Разность v5 − v4, 95% ДИ |
-|---|---:|---:|---:|
-| H1. Дневной эффект ребалансировки при отрицательной гамме: малая глубина минус большая, п.п. волатильности | 0,06672 | 0,06207 | −0,00465 [−0,00658; −0,00317] |
-| H2. Та же разность глубин для усиления эффекта в последний час относительно предыдущего, п.п. волатильности | 0,03651 | 0,03670 | +0,00019 [−0,00189; +0,00196] |
-| H3. Доля пар со снижением дневной волатильности при положительной гамме на базовой глубине | 13/64 (20,31%) | 1/64 (1,56%) | −18,75 п.п. доли [−28,13; −9,38] |
+We match the two versions on seed, depth, gamma sign and hedge rule. Within each of 64 seeds (20261122–20261185), all 20 configurations use the same external shocks. Each run has one warm-up session and three measured sessions. The frozen v4 results are in `reference_v4/`. We test the three hypotheses within each version using the [original protocol](docs/PROTOCOL.md) and the Holm correction at 5%. For the differences between versions we report descriptive 95% intervals from 20,000 paired bootstrap resamples of whole seeds.
 
-В v5 дневной контраст H1 примерно на 7,0% меньше, H2 близок к значению v4. Внутри v5 обе гипотезы по-прежнему получили поддержку (p Холма 2,16×10⁻¹⁸ и 1,13×10⁻⁶). Для H3 гипотеза о стабилизации в большинстве пар не получила поддержки ни в одной версии. Из 13 ранее стабилизированных пар 12 сменили знак и одна сохранила его; ни одна из остальных 51 не перешла к стабилизации. Медианное изменение дневной волатильности от хеджа при положительной гамме выросло с +0,0104 до +0,0260 п.п.
+| Outcome | v4 | v5 | Difference (v5 − v4), 95% CI |
+| :--- | ---: | ---: | ---: |
+| H1 · Daily hedging effect at 0.5× minus 2× depth, negative gamma (pp) | 0.06672 | 0.06207 | −0.00465 [−0.00658, −0.00317] |
+| H2 · Change in that gap from the preceding to the final hour (pp) | 0.03651 | 0.03670 | +0.00019 [−0.00189, +0.00196] |
+| H3 · Share of pairs with lower RV at 1× depth, positive gamma | 13/64 (20.31%) | 1/64 (1.56%) | −18.75 pp [−28.13, −9.38] |
 
-[Парное сравнение](results/comparison.csv) · [Все статистики v5](results/tests.json) · [Наблюдения по каждому прогону](results/replications.csv) · [Чувствительность по пяти уровням глубины](results/sensitivity.csv) · [График](results/effects.png).
+The H1 estimate fell by about 7%. H2 changed little. Both remained significant in v5, with Holm-adjusted p-values of 2.16 × 10⁻¹⁸ and 1.13 × 10⁻⁶. Neither version supported H3. Of the 13 pairs with lower RV in v4, one retained that direction in v5. None of the other 51 switched to lower RV. Under positive gamma at baseline depth, the median effect rose from +0.0104 to +0.0260 percentage points.
+
+[Paired comparisons](results/comparison.csv) · [Tests](results/tests.json) · [Scenario data](results/replications.csv) · [Five depths](results/sensitivity.csv) · [Figure](results/effects.png)

@@ -1,15 +1,15 @@
-# H2 и внутридневная сезонность публичных новостей
+# H2 and intraday seasonality of public news
 
-План до запуска. Повторяем H2 в замороженной v5 на тех же 256 seed 48000000–48000255: отрицательная гамма, ежеминутный хедж против фиксированного, глубины 0,5× и 2×. Четыре сессии, первая — разогрев. В каждом сценарии все условия получают одни и те же исходные случайные числа. Вмешательство действует с открытия первого дня; модель не перекалибровываем. Масштаб дневных шоков, распределение t(5), доля немедленной реакции и клиентский поток исходные.
+Plan before launch. Repeat H2 in frozen v5 at the same 256 seed 48000000–48000255: negative gamma, minutely hedge against fixed, depth 0.5× and 2×. Four sessions, the first one is warming up. In each scenario, all conditions receive the same initial random numbers. The intervention is effective from the opening of the first day; the model is not recalibrated. The scale of daytime shocks, the distribution of t(5), the proportion of immediate response and the customer flow are initial.
 
-Четыре профиля амплитуды по 13 получасам:
-- spy — замороженный профиль SPY;
-- flat — 13 единиц;
-- flat_close — первые девять блоков сохранены, последние четыре заменены общим среднеквадратичным множителем этих четырёх;
-- swap_hours — пары получасов 14:00–15:00 и 15:00–16:00 поменяны местами, порядок внутри часа прежний.
+Four amplitude profiles of 13 half-hours:
+- Spy – frozen SPY profile;
+- flat: 13 units;
+- flat_close – the first nine blocks are saved, the last four are replaced by a common square multiplier of these four;
+- swap_hours - pairs of half hours 14:00-15:00 and 15:00-16:00 are reversed, the order inside the hour is the same.
 
-Во всех условиях средний квадрат нормированных множителей равен единице. Это уравнивает ожидаемую суммарную дисперсию внешних новостей за сессию при данном дневном масштабе; фактическая энергия конкретной ленты и RV цены могут различаться.
+Under all conditions, the average square of normalized multipliers is equal to one. This equates the expected total variance of external news per session at a given daily scale; the actual energy of a particular tape and RV prices may vary.
 
-В полном часовом окне считаем RV по доходностям с шагом 1, 3, 5, 15 минут со всеми фазами и укороченными крайними блоками. Сначала среднее по дням и фазам внутри seed. E — активная RV минус фиксированная. H2 — разность (E последнего часа минус E предпоследнего) при глубине 0,5× минус та же разность при 2×. Положительное значение означает более сильное усиление эффекта хеджа к закрытию на мелком рынке.
+In the full hour window, we consider RV in terms of returns with increments of 1, 3, 5, 15 minutes with all phases and shortened extreme blocks. First, the average of the days and phases inside the seed. E is active RV minus fixed. H2 is the difference (E of the last hour minus E of the penultimate) at a depth of 0.5×minus the same difference at 2×. A positive value means a stronger strengthening of the hedge effect to close in the small market.
 
-Две основные проверки при минутной RV: H2(flat)>0 и парный контраст H2(flat)−H2(spy) отличен от нуля. Одновыборочные t-тесты по seed, поправка Холма на две проверки, семейный уровень 5%. Двусторонние 95% интервалы индивидуальные. Прочие профили и шаги описательные. До интерпретации сверяем все 1024 исходные H2 по seed с архивной таблицей (допуск 1e−13 п.п.). Сохраняем профили, парные часовые RV, H2 по seed и сводки.
+The two main checks at minute RV are H2(flat)>0 and the pair contrast H2(flat)−H2(spy) is different from zero. Single-sample t-tests on seed, Holm correction on two checks, family level 5%. Double-sided 95% intervals are individual. Other profiles and steps are descriptive. Prior to interpretation, all 1024 source H2s are compared by seed to the archive table (tolerance 1e−13 pp). Save profiles, paired RV, H2 by seed and summaries.

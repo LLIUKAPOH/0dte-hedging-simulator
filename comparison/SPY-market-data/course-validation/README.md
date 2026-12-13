@@ -1,40 +1,40 @@
-# Проверка рынка v5 по материалам занятий 11–12
+# Verification of the v5 market on materials of classes 11–12
 
-[План и дополнения до отдельных запусков](PLAN.md) · [дневные данные](summary.csv) · [минутные данные](minute_summary.csv) · [длина ряда](length_summary.csv) · [повтор H1–H3](hedge_tests.json)
+[Plan and additions prior to individual launches](PLAN.md) · [daytime](summary.csv) · [minutely](minute_summary.csv) · [length](length_summary.csv) · [repeat H1-H3](hedge_tests.json)
 
-Расчёты используют неизменённую v5. Новые показатели не участвовали в настройке. Источники определений — D. A. Bashminova, Financial Mathematics, конспект 11, §§ 11.6–11.8, таблицы 5 и 7, лекции и семинары 11–12. В каждой модельной ячейке даны среднее и выборочное стандартное отклонение оценки по 64 независимым путям. На каждый путь приходится один день разогрева и 252 сохранённые сессии по 390 минут. Глубина равна 1×, в торгах участвуют 100 агентов.
+Calculations use unchanged v5. The new indicators were not involved in the setup. Sources of definitions — D. A. Bashminova, Financial Mathematics, Summary 11, §§ 11.6–11.8, tables 5 and 7, lectures and seminars 11–12. In each model cell, the average and sample standard deviation of the estimate for 64 independent paths are given. For each trip, there is one warm-up day and 252 saved sessions of 390 minutes. The depth is 1×, 100 agents participate in the auction.
 
-| Дневной показатель | SPY | Фиксированный хедж | −γ, хедж каждую минуту | +γ, хедж каждую минуту |
+| Daily indicator | SPY | Fixed hedge | −γ, pounding | +γ, hedge every minute |
 |---|---:|---:|---:|---:|
-| Годовая волатильность, % | 11,83 | 16,07 ± 1,05 | 16,10 ± 1,05 | 16,11 ± 1,06 |
-| Куртозис | 5,47 | 4,26 ± 0,91 | 4,25 ± 0,91 | 4,23 ± 0,92 |
-| Доходности, лаг 1 | −0,018 | −0,011 ± 0,073 | −0,013 ± 0,073 | −0,013 ± 0,073 |
-| Модули, лаг 1 | 0,130 | 0,065 ± 0,065 | 0,065 ± 0,066 | 0,062 ± 0,067 |
-| Модули, лаг 5 | 0,108 | −0,003 ± 0,069 | −0,001 ± 0,070 | −0,003 ± 0,068 |
-| Модули, лаг 20 | 0,097 | −0,011 ± 0,055 | −0,010 ± 0,055 | −0,013 ± 0,054 |
-| Эффект рычага | −0,095 | −0,006 ± 0,067 | −0,006 ± 0,066 | −0,006 ± 0,066 |
-| Объём, лаг 1 | 0,596 | 0,580 ± 0,050 | 0,561 ± 0,056 | 0,555 ± 0,058 |
-| Объём и дневная RV | 0,775 | 0,977 ± 0,006 | 0,969 ± 0,007 | 0,965 ± 0,007 |
-| Средняя дневная RV, % | 0,642 | 0,985 ± 0,035 | 1,009 ± 0,035 | 1,029 ± 0,033 |
+| Annual volatility, % | 11,83 | 16,07 ± 1,05 | 16,10 ± 1,05 | 16,11 ± 1,06 |
+| Kurtosis | 5,47 | 4,26 ± 0,91 | 4,25 ± 0,91 | 4,23 ± 0,92 |
+| Yields, lag 1 | −0,018 | −0,011 ± 0,073 | −0,013 ± 0,073 | −0,013 ± 0,073 |
+| Modules, lag 1 | 0,130 | 0,065 ± 0,065 | 0,065 ± 0,066 | 0,062 ± 0,067 |
+| Modules, lag 5 | 0,108 | −0,003 ± 0,069 | −0,001 ± 0,070 | −0,003 ± 0,068 |
+| Modules, lag 20 | 0,097 | −0,011 ± 0,055 | −0,010 ± 0,055 | −0,013 ± 0,054 |
+| Lever effect | −0,095 | −0,006 ± 0,067 | −0,006 ± 0,066 | −0,006 ± 0,066 |
+| Volume, lag 1 | 0,596 | 0,580 ± 0,050 | 0,561 ± 0,056 | 0,555 ± 0,058 |
+| Volume and daily RV | 0,775 | 0,977 ± 0,006 | 0,969 ± 0,007 | 0,965 ± 0,007 |
+| Average daily RV, % | 0,642 | 0,985 ± 0,035 | 1,009 ± 0,035 | 1,029 ± 0,033 |
 
-## Единицы и границы сравнения
+## Units and Limits of Comparison
 
-- Дневные доходности измерены от открытия до закрытия. Куртозис равен центральному моменту четвёртого порядка, делённому на квадрат дисперсии. Нормальный ориентир равен 3. Годовая волатильность равна 100 × √252 × стандартное отклонение доходности с делителем T. Дневная RV считается отдельно по внутридневным лог-доходностям.
-- Лаг измеряется в полных сессиях. Используем корреляции Пирсона. Эффект рычага — корреляция доходности сегодня с модулем доходности завтра. В семинаре 12 используется модуль исходной доходности. Вариант с центрированием из семинара 11 сохранён в полях `seminar11_centered_*`. На графике автокорреляций полоса охватывает интервал от 10-го до 90-го процентиля модельных оценок. [Код построения графиков](figures_validation.py). Интервалы по объединённым моментам находятся в [годовом архиве](../daily-stylized-facts/summary.csv).
-- [SPY, минутные бары](https://github.com/Ascensao/Intraday-momentum-strategy/blob/5a9e956994d1ca9ef16e5e0ae6af4ce4e04e87eb/spy_intra_data.csv) с 1 апреля 2024 по 4 апреля 2025 года. Из 255 дат исключены три с неполными наборами минут. Период следует за кварталом выбора времени затухания активности. [Состав выборки и SHA-256](coverage.json) фиксируют исходные данные. По одному году нельзя оценить межгодовой разброс SPY.
-- Учебный S&P 500 получен из столбца GSPC файла `stockdata.csv` из семинара 11. С 3 января 2007 по 1 марта 2016 года имеется 2 306 цен закрытия. Эти доходности включают ночь. [Сохранены только агрегаты и SHA-256](course_reference.json). В [таблице для 2 305 сессий](length_summary.csv) показатели GSPC рассчитаны по этим ценам по формулам семинара 12. В самом ноутбуке семинара 12 используется другой файл с другим числом наблюдений, поэтому числа из его вывода могут отличаться.
-- В фиксированном режиме дилеры набирают хедж на открытии и закрывают его после сессии. Эти сделки проходят вне аукциона. Доходности, объёмы аукционов и RV сверены с архивным вариантом без опционов по каждому дню. Балансы и вклады в изменение цены проверены для всех трёх годовых режимов в [журнале сверки](integrity.json).
-- Для проверки длины ряда взяты 32 новых пути с 2 305 сессиями. Первые 252 дня сопоставляются с тем же непрерывным путём целиком. Автокорреляции модулей на лагах 5 и 20 по длинным путям равны 0,007 и −0,002. Для нормальных рядов в годовой таблице взят масштаб SPY, в длинной — масштаб учебного ряда.
+- Daily yields are measured from opening to closing. Kurtosis is equal to the central moment of the fourth order, divided by the square of dispersion. Normal reference point equals 3. The annual volatility is 100 × √252 × standard deviation of the yield with the T divisor. The daily RV is considered separately for intraday log returns.
+- Lag is measured in full sessions. Use Pearson correlations. The leverage effect is the correlation of the yield today with the yield modulus tomorrow. Seminar 12 uses the initial return module. Option centered from seminar 11 saved in the fields `seminar11_centered_*`. On the autocorrelation chart, the band covers the interval from the 10th to the 90th percentile of model estimates. [Scheduling code](figures_validation.py). Intervals for combined moments are in [year-end](../daily-stylized-facts/summary.csv).
+- [SPY, minute bars](https://github.com/Ascensao/Intraday-momentum-strategy/blob/5a9e956994d1ca9ef16e5e0ae6af4ce4e04e87eb/spy_intra_data.csv) from April 1, 2024 to April 4, 2025. Of the 255 dates, three with incomplete sets of minutes are excluded. The period follows the quarter of selection of the time of attenuation of activity. [Sample composition and SHA-256](coverage.json) They record the input data. For one year, the interannual SPY spread cannot be estimated.
+- S&P 500 Learning Retrieved from GSPC Column File `stockdata.csv` seminary 11. From January 3, 2007 to March 1, 2016, there are 2,306 closing prices. Those returns include the night. [Only aggregates and SHA-256 are saved](course_reference.json). In [table for 2,305 sessions](length_summary.csv) GSPC indicators are calculated at these prices according to seminar formulas 12. Seminar 12 itself uses a different file with a different number of observations, so the numbers from its output may differ.
+- In fixed mode, dealers score a hedge at the opening and close it after the session. These deals take place outside the auction. Yields, auction volumes and RVs are checked against the archival option without options for each day. Balances and contributions to price changes are checked for all three annual regimes in the [reconciliation journal](integrity.json).
+- 32 new paths with 2,305 sessions were taken to test the length of the series. The first 252 days are compared to the same continuous path. The autocorrelations of the modules on the lags 5 and 20 along the long paths are 0.007 and −0.002. For normal series in the annual table, the SPY scale is taken, in the long - the scale of the training series.
 
-## Что меняется при отключении механизмов
+## What Changes When Mechanisms Are Disabled
 
-Нормальные новости вместо шоков Стьюдента снизили средний минутный куртозис с 11,73 до 4,88. Исключение разброса дневного масштаба уменьшило дневной куртозис с 4,26 до 3,02. Если сохранить разброс, но убрать авторегрессию, автокорреляция модулей соседних дней падает с 0,065 до −0,001. Частично эти свойства определяет внешний поток новостей и заявок.
+Normal news, instead of the Student shocks, lowered the average minute kurtosis from 11.73 to 4.88. Eliminating the day-scale scatter reduced daytime urtosis from 4.26 to 3.02. If you keep the scatter, but remove the autoregression, the autocorrelation of the modules of the neighboring days drops from 0.065 to −0.001. These properties are partly determined by the outward flow of news and applications.
 
-В 64 новых сценариях тесты H1 и H2 сохранили поддержку и в v5, и при нормальных новостях с постоянным дневным масштабом. Для H3 получено по два снижения в каждой серии. Одна поправка Холма охватывает шесть односторонних проверок. До этого воспроизведены исходные три результата на сценариях 20 261 122–20 261 185.
+In 64 new scenarios, the H1 and H2 tests maintained support in both v5 and normal news with a constant daily scale. For the H3, there are two reductions in each series. One Holm correction covers six one-sided checks. Prior to this, the initial three results were reproduced in scenarios 20 261 122–20 261 185.
 
-## Воспроизведение
+## Reproduction
 
-Запуск из корня репозитория с зависимостями [v5](../../../v5/requirements.txt). Для пересчёта SPY нужен доступ к источнику либо кэш исходного CSV с проверяемой контрольной суммой. Для просмотра готовых таблиц и проверки результатов сеть не требуется. [Скрипт сверки](check_results.py) заново вычисляет дневные показатели, связь объёма с RV, куртозис 21-дневных сумм и границы полосы автокорреляций по сохранённым траекториям.
+Starting from the root of a repository with dependencies [v5](../../../v5/requirements.txt). To recalculate SPY, you need access to the source or cache of the original CSV with the checksum. A network is not required to view the finished tables and check the results. [Reconciliation script](check_results.py) Recalculates daily values, volume-to-RV relationship, 21-day sums kurtosis, and autocorrelation band boundaries along stored trajectories.
 
 ```sh
 v5/.venv/bin/python comparison/SPY-market-data/course-validation/run.py
@@ -45,15 +45,15 @@ v5/.venv/bin/python comparison/SPY-market-data/course-validation/figures_validat
 v5/.venv/bin/python comparison/SPY-market-data/course-validation/check_results.py
 ```
 
-Скрипт `figures_validation.py` создаёт в этой папке два файла, `market-acf.svg` и `hedge-timing.svg`. Для второго графика нужны [результаты сравнения расписаний](../../hedge-frequency-and-rv/h3-current-schedule-phases/summary.csv).
+Script `figures_validation.py` creates two files in this folder, `market-acf.svg` and `hedge-timing.svg`. We need a second timetable [schedule comparison](../../hedge-frequency-and-rv/h3-current-schedule-phases/summary.csv).
 
-Для повторного чтения учебных данных добавьте к команде `summarize.py` аргумент `--stockdata /путь/к/stockdata.csv`. Без аргумента используется сохранённый агрегат. Скрипт сверки читает также [результаты по пяти позициям](../../hypothesis-checks/h1-position-size/).
+To re-read the training data, add to the command `summarize.py` argument `-stockdata /path/k/stockdata.csv`. Without an argument, a saved aggregate is used. The script of reconciliation reads as well [results in five positions](../../hypothesis-checks/h1-position-size/).
 
-| Файлы | Содержание |
+| Files | Contents |
 |---|---|
-| [run.py](run.py), [controls.npz](controls.npz) | Пять вариантов по 64 годовых пути. Поля по дням — лог-доходность, RV в долях единицы, объём. |
-| [summarize.py](summarize.py), [by_seed.csv](by_seed.csv) | Оценки отдельных прогонов, включая два активных хеджа из [архива](../daily-stylized-facts/daily.npz). |
-| [autocorrelation.csv](autocorrelation.csv), [pooled.json](pooled.json), [paired_changes.csv](paired_changes.csv) | Лаги 1–20, объединённый куртозис, изменения против v5. |
-| [intraday.py](intraday.py), [minute_by_seed.csv](minute_by_seed.csv) | Минутные корреляции, куртозис, доля крупных движений, смена знака и RV с двумя шагами наблюдения. |
-| [length_check.py](length_check.py), [long_paths.npz](long_paths.npz), [length_by_seed.csv](length_by_seed.csv) | 32 последовательности дневных доходностей и их оценки. |
-| [hedge_pairs.csv](hedge_pairs.csv), [hedge_tests.json](hedge_tests.json) | H1, H2 и разность H3 по каждому сценарию, статистики, интервалы и поправка Холма. |
+| [run.py](run.py), [controls.npz](controls.npz) | Five options on 64 yearly paths. Fields by day - log-yield, RV in units, volume. |
+| [summarize.py](summarize.py), [by_seed.csv](by_seed.csv) | Estimates of individual runs, including two active hedges from [archive](../daily-stylized-facts/daily.npz). |
+| [autocorrelation.csv](autocorrelation.csv), [pooled.json](pooled.json), [paired_changes.csv](paired_changes.csv) | Lags 1-20, combined turtosis, changes v5. |
+| [intraday.py](intraday.py), [minute_by_seed.csv](minute_by_seed.csv) | Minute correlations, kurtosis, proportion of large movements, sign change and RV with two steps of observation. |
+| [length_check.py](length_check.py), [long_paths.npz](long_paths.npz), [length_by_seed.csv](length_by_seed.csv) | 32 sequencings of daily returns and their estimates. |
+| [hedge_pairs.csv](hedge_pairs.csv), [hedge_tests.json](hedge_tests.json) | H1, H2 and the difference H3 for each scenario, statistic, interval and Holm correction. |

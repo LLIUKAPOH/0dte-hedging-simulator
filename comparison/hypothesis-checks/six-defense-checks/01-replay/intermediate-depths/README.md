@@ -1,12 +1,12 @@
-# Одна лента заявок на глубинах 0,75× и 1,5×
+# One application tape at depths of 0.75× and 1.5×
 
-Промежуточная проверка H1 на тех же 256 сценариях, что в [исходном опыте](../README.md). Дилеры с отрицательной гаммой хеджируются каждую минуту. На каждом рынке обычный хедж и повтор заявок с 1× сравниваются с фиксированной позицией. Контраст H1 — разница между этими прибавками RV на меньшей и большей глубине. При шаге 5 минут все пять сдвигов измерения усредняются внутри дня.
+Interim H1 test for the same 256 scenarios as in [starting-up](../README.md). Dealers with negative gamma are hedged every minute. In each market, a regular hedge and repeat orders with 1× are compared to a fixed position. The contrast H1 is the difference between these RV increases at lower and higher depths. At a 5 minute step, all five measurement shifts are averaged within a day.
 
-| Шаг RV | H1 при обычном хедже, п.п. | H1 при повторе, п.п. | Обычный минус повтор, п.п. [индивидуальный 95% ДИ] |
+| Step RV | H1 in a conventional hedge, pp | H1 when repeated, pp | Normal minus repeat, pp [individual 95% CI] |
 |---|---:|---:|---:|
-| 1 мин | +0,02516 | +0,02651 | −0,00136 [−0,00199; −0,00072] |
-| 5 мин | +0,03674 | +0,03453 | +0,00221 [+0,00146; +0,00296] |
+| 1 minute | +0,02516 | +0,02651 | −0,00136 [−0,00199; −0,00072] |
+| 5 minutes | +0,03674 | +0,03453 | +0,00221 [+0,00146; +0,00296] |
 
-На промежуточной паре глубин обычный хедж сильнее повышал RV на мелком рынке в 255 из 256 сценариев на минутном шаге и во всех 256 на пятиминутном. При повторе ленты числа те же. Обе средние разницы между правилами и их интервалы укладываются в ±0,01 п.п. При исходных глубинах 0,5× и 2× пятиминутная разница была больше (+0,01385 п.п.). Оценки относятся к двум выбранным парам и одной выборке.
+At the intermediate depth pair, a conventional hedge boosted RV more strongly in the small market at 255 out of 256 scenarios in the minute step and in all 256 in the five minute step. When repeating the tape, the numbers are the same. The average difference between the rules and their intervals is ±0.01 pp. At initial depths of 0.5× and 2×, the five-minute difference was greater (+0.01385pp). The scores refer to two selected pairs and one sample.
 
-[План](PLAN.md), [парные RV](pairs.csv), [сводка](summary.csv). Из корня проекта запустить `.venv/bin/python comparison/hypothesis-checks/six-defense-checks/01-replay/intermediate-depths/run.py`. Скрипт сверяет ленту с сохранёнными заявками и проверяет обычную и фиксированную ветви на четырёх сценариях с помощью штатного движка v5.
+[Plan](PLAN.md), [paired](pairs.csv), [summary](summary.csv). From the root of the project run `.venv/bin/python comparison/hypothesis-checks/six-defense-checks/01-replay/intermediate-depths/run.py`. The script compares the tape with the saved applications and checks the regular and fixed branches on four scenarios using the regular v5 engine.

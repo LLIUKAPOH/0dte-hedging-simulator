@@ -11,14 +11,15 @@ const { chromium } = require('playwright');
 const { PDFDocument, PDFDict, PDFHexString, PDFName } = require('pdf-lib');
 
 const report = __dirname;
+const RU = require('./Report.ru.json');
 const project = path.dirname(report);
 const experiments = path.join(project, 'comparison/hedge-frequency-and-rv');
 const english = process.argv[2] === '--english';
-const source = path.join(report, english ? 'Report.html' : 'Отчёт.html');
-const output = path.join(project, 'output/pdf', english ? '0DTE Hedging Report.pdf' : 'Отчёт — хеджирование опционов 0DTE.pdf');
-const shortSource = path.join(report, 'Краткий отчёт v5.html');
-const shortOutput = path.join(project, 'output/pdf/Краткий отчёт v5.pdf');
-const fullTable = english ? path.join(report, 'H3-depth.html') : path.join(experiments, 'h3-rv-depth/Глубина и хедж.html');
+const source = path.join(report, english ? 'Report.html' : RU.full_manuscript);
+const output = path.join(project, 'output/pdf', english ? '0DTE Hedging Report.pdf' : RU.full_pdf);
+const shortSource = path.join(report, RU.short_manuscript);
+const shortOutput = path.join(project, RU.short_pdf_path);
+const fullTable = english ? path.join(report, 'H3-depth.html') : path.join(project, 'output/H3-depth.html');
 const testTables = english ? 'Tests-en.html' : 'Tests-ru.html';
 
 function depthData() {
@@ -157,9 +158,9 @@ async function printReport(html, input, isShort) {
     doc.setAuthor('Kondratev Makar, Charikov Nikita, Velikih Igor');
     doc.setLanguage(english ? 'en-US' : 'ru-RU');
     doc.setSubject(english ? '0DTE options, delta hedging and market depth in an agent-based market (v5)'
-                           : 'Опционы 0DTE, дельта-хеджирование и глубина рынка в агентной модели v5');
+                           : RU.title);
     doc.setKeywords(english ? ['0DTE', 'SPY', 'agent-based model', 'hedging', 'volatility']
-                            : ['0DTE', 'SPY', 'агентная модель', 'хеджирование', 'волатильность']);
+                            : ['0DTE', 'SPY', RU.agent_based_model, RU.hedging, RU.volatility]);
     if (isShort) return await doc.save();
     // Preview resolves explicit page destinations more reliably than Chromium's named links.
     const named = doc.catalog.lookup(PDFName.of('Dests'), PDFDict);
@@ -176,10 +177,10 @@ async function printReport(html, input, isShort) {
     }
     await doc.attach(fs.readFileSync(fullTable), 'H3-depth.html', {
       mimeType: 'text/html', description: english ? 'Interactive H3 tables and market depth charts'
-                                                 : 'Полная интерактивная таблица H3 и графики по глубине рынка',
+                                                 : RU.explorer_description,
     });
     await doc.attach(fs.readFileSync(path.join(report, testTables)), testTables, {
-      mimeType: 'text/html', description: english ? 'Supplementary statistical tests' : 'Статистика дополнительных проверок',
+      mimeType: 'text/html', description: english ? 'Supplementary statistical tests' : RU.tests_description,
     });
     return doc.save();
   } finally {

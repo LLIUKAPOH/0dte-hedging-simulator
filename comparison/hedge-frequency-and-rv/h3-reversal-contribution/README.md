@@ -1,19 +1,19 @@
-# Вклад запаздывающих сделок на разворотах
+# Contribution of lagging trades on reversals
 
-На глубине 1× при положительной гамме и ежеминутном хедже выделенному механизму соответствует 51,1% среднего разрыва минутной RV между прошлой и текущей дельтой (парный бутстреп по сценариям, 95% ДИ 49,5–52,8%). Эффект относится к заданному правилу классификации и способу распределить взаимодействие между типами минут.
+At a depth of 1× with a positive gamma and a minute-by-minute hedge, the allocated mechanism corresponds to 51.1% of the average minute rV gap between the past and the current delta (pair bootstrap according to scenarios, 95% CI 49.5-52.8%). The effect refers to a given classification rule and a way of distributing interactions between minute types.
 
-Разворот определяется до учёта новой сделки дилера. Сравниваем знак фактического движения предыдущего аукциона со знаком движения, которое в текущем состоянии вызвали бы одни остальные заявки. В лаговой ветви в 89,0% таких разворотов лаговая заявка дилера совпадала по знаку с новым движением. Это 45,3% всех внутренних минут. Разворот здесь определяется для минутного клиринга, а последовательность сделок внутри минуты не моделируется.
+The reversal is determined before taking into account the new transaction of the dealer. We compare the sign of the actual movement of the previous auction with the sign of movement, which in the current state would cause some other bids. In the lag branch in 89.0% of such turns, the dealer’s lag application coincided with the new movement. This 45.3% all the internal minutes. A reversal here is defined for minute clearing, and the sequence of trades within a minute is not modeled.
 
-| Цена для расчёта дельты | Средняя дневная RV по минутам, % | По пятиминутным интервалам, % |
+| Price to calculate delta | Average daily RV in minutes, % | At five-minute intervals, % |
 |---|---:|---:|
-| Фиксированный хедж | 1,00440 | 1,01130 |
-| Всегда предыдущая | 1,05021 | 0,99262 |
-| Текущая только при усиливаемом развороте | 0,96940 | 0,98197 |
-| Текущая только в остальные минуты | 0,97276 | 0,98752 |
-| Всегда текущая | 0,90071 | 0,98070 |
+| Fixed hedge | 1,00440 | 1,01130 |
+| Always preceding | 1,05021 | 0,99262 |
+| Current only with an amplified reversal | 0,96940 | 0,98197 |
+| It's only in the other minutes | 0,97276 | 0,98752 |
+| Always current | 0,90071 | 0,98070 |
 
-В каждом гибридном режиме факт события вычисляется заново по собственному состоянию и гипотетической заявке по прошлой цене. Вклад смены правила на усиливаемых разворотах равен 0,08081 п.п., когда меняем сначала эти минуты, и 0,07205 п.п., когда остальные минуты уже переведены на текущую цену. Среднее двух порядков равно 0,07643 п.п. из общего разрыва 0,14950 п.п. Для шага RV 5 мин описательная оценка 0,00874 из 0,01193 п.п. (73,2%). Сигнал использует условное движение всех встречных заявок до клиринга. Это диагностика внутри симулятора.
+In each hybrid mode, the fact of the event is calculated anew from its own state and a hypothetical claim at the past price. The contribution of the rule change on amplified reversals is 0.08081 pp when we change these minutes first, and 0.07205 pp when the remaining minutes are already transferred to the current price. The average of two orders of magnitude is 0.07643 pp of a total gap of 0.14950 pp. For the 5 min RV step, the descriptive score is 0.00874 out of 0.01193 pp (73.2%). The signal uses the conditional movement of all counter applications prior to clearing. It's a diagnostic inside the simulator.
 
-Отдельное арифметическое разложение минутной RV лаговой ветви относительно фиксированной даёт +0,06342 п.п. прямого вклада сделок на выделенных минутах (из них +0,04765 от совпадения направлений, +0,01577 от квадрата воздействия), −0,02789 прямого вклада остальных минут и +0,01028 косвенного расхождения траекторий. Сумма +0,04581 п.п. Это другой контроль и другой показатель, чем доля от разрыва при смене правила дельты.
+A separate arithmetic decomposition of the minute RV lag branch relative to the fixed gives +0.06342 pp of the direct contribution of transactions on the allocated minutes (of which +0.04765 from the coincidence of directions, +0.01577 from the square of the impact), −0.02789 of the direct contribution of the remaining minutes and +0.01028 of the indirect divergence of trajectories. Sum +0.04581 pp This is a different control and a different indicator than the share of the gap when changing the delta rule.
 
-[План и формулы](PLAN.md) · [код](run.py) · [парные оценки на 256 seed](pairs.csv) · [средние и 95% интервалы](summary.csv). Для запуска из корня: `.venv/bin/python comparison/hedge-frequency-and-rv/h3-reversal-contribution/run.py`. Соблюдены обе точные аддитивные сверки по всем сценариям, а поминутные цены в форме лог-доходностей для трёх крайних режимов сверены на четырёх сценариях с прежней реализацией. В таблице summary столбцы lo и hi — индивидуальные процентильные интервалы (10 000 повторов).
+[Plan and formulae](PLAN.md) · [code](run.py) · [paired scores at 256 seed](pairs.csv) · [Average and 95% intervals](summary.csv). To launch from the root: `.venv/bin/python comparison/hedge-frequency-and-rv/h3-reversal-contribution/run.py`. Both exact additive reconciliations for all scenarios are observed, and minutely prices in the form of log returns for the three extreme modes are reconciled to four scenarios with the previous implementation. In the summary table, the columns lo and hi are individual percentile intervals (10,000 repetitions).

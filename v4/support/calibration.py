@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """Calibrate and independently benchmark a minute-scale S&P 500 proxy market.
 
 Original project implementation prepared with OpenAI Codex, 2026-11-22.

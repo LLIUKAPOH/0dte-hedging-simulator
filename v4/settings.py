@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """Immutable release selector; every path is local. Original code: OpenAI Codex."""
 from pathlib import Path
 import hashlib

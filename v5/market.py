@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """Original implementation generated with OpenAI Codex for this project.
 
 Intraday call-auction research simulator

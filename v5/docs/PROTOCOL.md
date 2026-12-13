@@ -1,23 +1,35 @@
-> Повтор исходного эксперимента в v5. Дизайн H1–H3 и правила дилеров сохранены. v5 использует уже замороженные значения из отдельного исследования автокорреляции (news_pass и амплитуда публичной новости). Подбор при создании v5 отсутствует.
+# Pre-analysis protocol for v5
 
-# Протокол до просмотра результатов
+This replication preserves the original hypotheses and dealer rules. We fix the news response and amplitude at the values selected in the earlier autocorrelation study before examining the final seeds.
 
-Согласованная тема: в какой мере глубина рынка меняет обратное влияние дельта-хеджирования в день экспирации? Два главных вопроса имеют одинаковый приоритет. Это контролируемый эксперимент внутри модели. Реальный инструмент для калибровки — SPY, биржевой фонд на S&P 500. Позиции дилеров и множители глубины сценарные. Калибровка задаёт масштаб внешних минутных изменений и сезонный профиль новостей по 13 получасовым интервалам до тестов.
+## Research question
 
-## План прогонов
+How does market depth change the feedback from delta hedging on expiration day? H1 and H2 have equal priority. H3 asks how often hedging stabilizes the market. SPY, an ETF tracking the S&P 500, supplies calibration data. Dealer exposures and depth multipliers are experimental inputs.
 
-Один шаг — минута. 390 минут в сессии. В каждом прогоне четыре сессии: первая полностью отбрасывается, затем усредняем показатели трёх дней. 64 независимых seed (20261122–20261185). Внутри каждого seed повторно используем одни и те же внешние шоки для всех сценариев и сравниваем их попарно. Разные минуты, дни одного прогона и уровни глубины внутри seed не считаем независимыми наблюдениями. Пять множителей встречной глубины: 0.50, 0.75, 1, 1.50, 2. Полная схема: два противоположных знака позиции дилера × пять глубин × два режима. Контроль держит первоначальный хедж в течение сессии, эксперимент обновляет его. В начале эксперимента позиции совпадают. На следующих открытиях совпадает число опционов, но страйк, премия и начальный хедж рассчитываются по уже разошедшимся состояниям рынка. Каждый день серия опционов истекает. Отдельный технический режим без опционов служит базовой проверкой рынка.
+## Paired design
 
-Для окна W считаем V(W)=100 sqrt(sum(r_t²)), где r_t — минутные лог-доходности. Единица V и абсолютных разностей — процентные пункты волатильности за соответствующее окно, без годового пересчёта. Для каждого seed и уровня D вычисляем E(D,W)=V(dynamic)−V(frozen), затем усредняем по дням. Окна: весь день, предыдущий час [270,330), последний час [330,390). Часовые окна имеют равную длину. Уровни глубины — входные параметры модели, а не историческая оценка стакана.
+Each auction represents one minute. We run four 390-minute sessions, discard the first and average each outcome across the remaining three. We use 64 independent seeds from 20261122 through 20261185. Within each seed, the same external shocks drive both gamma signs, five depths (0.5×, 0.75×, 1×, 1.5× and 2×) and two hedging rules. Each seed contributes one observation per test.
 
-## Гипотезы и вывод
+Dealers either rebalance every minute or hold their opening hedge until the close. Initial positions match. Each call expires at the end of its trading day. Subsequent days retain equal option quantities across the pair, but the opening strike, premium and hedge reflect the price path in each market. We use a separate market without options for validation.
 
-1. H1 (основная, весь день). При отрицательной гамме среднее A=E(0.5,день)−E(2,день) положительно.
-2. H2 (равнозначная, экспирация). При отрицательной гамме среднее B=[E(0.5,последний час)−E(0.5,предыдущий час)]−[E(2,последний час)−E(2,предыдущий час)] положительно.
-3. H3 (дополнительная). При положительной гамме и D=1 вероятность получить E(1,день)<0 превышает 1/2 среди ненулевых пар. Это проверка частоты стабилизации по прогонам.
+For a window W, define `RV(W) = 100 × sqrt(sum(r_t²))` using one-minute log returns. We report volatility in percent without annualization and differences in percentage points. At depth D, compute `E(D,W) = RV(dynamic) − RV(fixed)` within each seed and session, then average across measured sessions. The windows cover the entire session, the preceding hour [270, 330) and the final hour [330, 390).
 
-Нулевая гипотеза в каждом случае — параметр меньше либо равен границе, альтернатива — строго больше. Семейный уровень 0.05, поправка Holm по трём вопросам. Для A и B — односторонний t-тест по независимым парным контрастам; сообщаем среднее, стандартную ошибку, двусторонний 95% t-интервал и диагностику асимметрии/выбросов. Как проверку чувствительности показываем процентильный bootstrap-интервал среднего по seed. Для H3 — точный односторонний биномиальный тест знаков (нулевые пары исключаем); доля с точным двусторонним интервалом и медианная разница в п.п. Интервалы индивидуальные, решения по скорректированным p. Показываем E и часовой контраст при ВСЕХ пяти глубинах с 95% интервалами. Отсутствие подтверждения допустимо. Финальные seed не используются для подбора настроек.
+## Hypotheses
 
-## Проверка типичности
+1. **H1 · Daily effect.** For negative dealer gamma, the mean of `E(0.5, day) − E(2, day)` exceeds zero.
+2. **H2 · Change near the close.** For negative gamma, let `G(W) = E(0.5, W) − E(2, W)`. The mean of `G(final hour) − G(preceding hour)` exceeds zero.
+3. **H3 · Frequency of stabilization.** For positive gamma at baseline depth, the probability of `E(1, day) < 0` exceeds one half among pairs with a nonzero difference.
 
-На хронологически отложенном отрезке данных по SPY и модельном рынке сравним дневную реализованную волатильность, избыточный эксцесс минутных доходностей, частоту крупных движений и зависимость модулей соседних доходностей. При доступности данных — профиль волатильности по часам. Корреляции только внутри сессий. Модельный объект для валидации фиксируем заранее: D=1 без опционов, плюс оба режима гаммы с динамическим хеджем для контекста. Риск обратного влияния, знак гаммы и ограничения ликвидности мотивированы Buis et al. (2024), Kawakubo et al. (2014), Barbon & Buraschi (Gamma Fragility); сравнение для 0DTE — Amaya et al. (2025). Последний час — гипотеза проекта, а не автоматически доказанное следствие приближения экспирации: цена может уйти далеко от страйка.
+## Inference
+
+The null in each test includes equality and all smaller values. Apply Holm’s correction across the three one-sided tests at a familywise level of 5%.
+
+For H1 and H2 use one-sample t-tests on paired seed contrasts. Report the mean, standard error, two-sided 95% t interval, skewness and outlier diagnostics. Check sensitivity using percentile bootstrap intervals with whole seeds as the resampling unit.
+
+For H3 exclude ties and use the exact binomial sign test. Report the share, its two-sided exact interval and the median paired difference in percentage points. Show the daily and hourly effects at all five depths with individual 95% intervals. Base decisions on adjusted p-values. Retain unsupported hypotheses and exclude the final seeds from calibration.
+
+## Market validation
+
+Compare the option-free market at baseline depth with a chronological SPY holdout. Examine daily RV, excess kurtosis of minute returns, large moves and autocorrelation of adjacent absolute returns. Compute correlations within sessions and compare hourly volatility profiles when available. Include both gamma signs with dynamic hedging for context.
+
+Buis et al. (2024), Kawakubo et al. (2014) and Barbon and Buraschi motivate the feedback and liquidity channels. Amaya et al. (2025) provide the 0DTE comparison. H2 remains an empirical question within the model because the stock can move far from the strike before expiration.

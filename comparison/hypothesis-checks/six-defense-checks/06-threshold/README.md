@@ -1,38 +1,38 @@
-# Трёхминутный таймер и хедж при превышении порога
+# Three-minute timer and hedge when exceeding the threshold
 
-Когда дилеры реагировали на размер ошибки хеджа, они оставляли в портфеле меньшую остаточную дельту при сопоставимом числе сделок. Они торговали бо́льшими объёмами. При обоих знаках гаммы пятиминутная RV рынка в среднем была немного выше, чем при трёхминутном таймере.
+When dealers reacted to the size of the hedge error, they left a smaller residual delta in the portfolio with a comparable number of trades. They traded more volumes. With both gamma signs, the five-minute RV market averaged slightly higher than the three-minute timer.
 
-## Подбор на отдельной выборке
+## Selection on a separate sample
 
-Глубина 1×, 650 единиц колла, одинаковый знак у всех дилеров. При таймере дилеры обновляют хедж в минуты 0, 3, …, 387. При пороговом правиле перед каждым аукционом вычисляют общую требуемую позицию в акциях по прошлой цене, доступной EWMA и времени до экспирации. Они полностью закрывают отклонение от желаемой позиции, когда его модуль строго больше порога. При однородном знаке и пропорциональных позициях это равнозначно индивидуальным порогам, пропорциональным весу дилера. В сравнениях участвуют оба правила и фиксированный контроль.
+1× depth, 650 call units, the same sign for all dealers. With a timer, dealers update the hedge in minutes 0, 3, ..., 387. Under the threshold rule, before each auction, the total required position in the shares is calculated at the past price available to EWMA and the time to expiry. They completely close the deviation from the desired position when its module is strictly above the threshold. With a uniform sign and proportional positions, this is equivalent to individual thresholds proportional to the weight of the dealer. Both rules and fixed control are involved in comparisons.
 
-На 128 тренировочных seed отдельно по знакам подобрали порог исключительно по числу ненулевых внутридневных обновлений. Ненулевая торговля означает величину совокупной сделки более 10⁻⁹ акции. Начальный и конечный переводы акций вне аукциона исключены. Первая заявка после начального хеджа нулевая. Глубоко в деньгах или вне денег численная дельта может почти перестать меняться, поэтому фактическая частота таймера немного ниже 129 сделок за день. Единица счёта — аукцион с общей заявкой дилеров.
+At 128 training seed, the threshold was selected separately by signs solely by the number of non-zero intraday updates. Non-zero trading means the value of the aggregate transaction more 10⁻⁹ stocks. Initial and final transfers of shares outside the auction are excluded. The first order after the initial hedge is zero. Deep in money or out of money, the numerical delta can almost stop changing, so the actual timer frequency is slightly below 129 trades per day. Unit of account - auction with a general application of dealers.
 
-Начальная сетка в акциях — 0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 650. Далее до десяти раз делим пополам интервал, на границах которого разность частот изменила знак. При нескольких интервалах выбираем ближайшую к целевому числу испытанную границу, при равенстве меньший левый конец. Итог — из испытанных порогов с минимальным отклонением, при равенстве меньший. Монотонность результатов за пределами испытанных точек для выбора не требуется.
+The initial grid in shares is 0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 650. Next, we divide the interval in half up to ten times, at the boundaries of which the frequency difference changed the sign. At several intervals, select the nearest to the target number tested border, with equality, the smaller left end. The result is from the tested thresholds with a minimum deviation, with an equality of less. The monotony of the results outside the tested points is not required for selection.
 
-При −γ зафиксирован порог 11,7890625 акции, средняя частота 127,146 против 127,167 у таймера. При +γ порог 11,6640625 акции, частота 127,169 против 127,159. Пороги и хеш таблицы обучения записаны на диск перед расчётом показателей 256 проверочных seed. На новых сценариях допустимое отклонение частоты составляло 5%.
+At −γ, the threshold of 11.7890625 shares is fixed, the average frequency is 127.146 against 127.167 for the timer. At +γ threshold 11.6640625 shares, frequency 127.169 vs 127.159. The thresholds and hash of the training table are written to the disk before calculating the 256 test seed. In the new scenarios, the permissible frequency deviation was 5%.
 
-## Результаты на проверочной выборке
+## Results from the test sample
 
-| Показатель | −γ, таймер | −γ, порог | +γ, таймер | +γ, порог |
+| Indicator | −γ, timer | −γ, threshold | +γ, timer | +γ, threshold |
 |---|---:|---:|---:|---:|
-| Обновления за день | 127,26 | 124,55 | 127,26 | 126,74 |
-| Абсолютный оборот, акций за день | 2 129 | 2 966 | 2 132 | 3 149 |
-| Средняя абсолютная остаточная дельта, акций | 13,26 | 11,37 | 13,37 | 11,72 |
-| Средняя минутная RV за день, % | 0,99878 | 1,00254 | 0,99765 | 1,02276 |
-| Средняя пятиминутная RV за день, % | 1,02224 | 1,02821 | 0,95833 | 0,96710 |
+| Updates per day | 127,26 | 124,55 | 127,26 | 126,74 |
+| Total turnover, shares per day | 2 129 | 2 966 | 2 132 | 3 149 |
+| Average absolute residual delta, shares | 13,26 | 11,37 | 13,37 | 11,72 |
+| Average minute RV per day, % | 0,99878 | 1,00254 | 0,99765 | 1,02276 |
+| Average five-minute RV per day, % | 1,02224 | 1,02821 | 0,95833 | 0,96710 |
 
-На новых сценариях среднее число торговых аукционов разошлось с таймером на −2,13% при −γ и −0,41% при +γ. В обоих случаях выполнен заданный допуск. Совпадение относится к средней частоте. На отдельных сценариях пороговое правило может заметно менять число сделок.
+In new scenarios, the average number of trade auctions diverged from the timer by −2.13% at −γ and −0.41% at +γ. In both cases, a given permit has been obtained. Coincidence refers to the average frequency. In individual scenarios, the threshold rule can significantly change the number of transactions.
 
-Первичное сравнение — разность пятиминутной RV «порог минус таймер». При −γ средняя разность +0,00596 п.п. за день (индивидуальный 95% ДИ +0,00488…+0,00705, p Холма 5,02 × 10⁻²²). При +γ она равна +0,00877 п.п. (+0,00704…+0,01050, p Холма 1,73 × 10⁻¹⁹). Обе средние меньше проектного ориентира 0,01 п.п. Для +γ интервал включает этот ориентир. Из 256 пар при −γ получено 215 повышений и 41 снижение, при +γ — 206 и 50. Рост больше 0,01 п.п. встретился в 52 и 63 парах соответственно. Снижений больше 0,01 п.п. в этих двух прямых сравнениях не наблюдалось.
+The primary comparison is the difference in the five-minute RV "threshold minus timer." Primary −γ meanness +0.00596 pp per day (individual) 95% Dee +0.00488…+0.00705, Holm-adjusted p 5.02 × 10⁻²²). Primary +γ equal +0.00877 n. (+0.00704…+0.01050, Holm-adjusted p 1.73 × 10⁻¹⁹). Both averages are less than the design benchmark of 0.01 pp For +γ, the interval includes this reference point. Of the 256 pairs, 215 increases and 41 decreases were obtained at −γ, and 206 at +γ 50. Growth of more than 0.01 pp was met in 52 and 63 pairs, respectively. There were no decreases greater than 0.01 pp in these two direct comparisons.
 
-У длинных дилеров относительно фиксированного хеджа пятиминутная RV снижалась в 256/256 пар при таймере и в 223/256 при пороге. У коротких дилеров обе стратегии повысили пятиминутную RV во всех 256 парах. Для минутной RV, оборота и риска оценки описательные. Постаукционная остаточная дельта выражена в акциях. Учитывается фактическая позиция после исполнения плюс дельта опционов, пересчитанная по новой цене, обновлённой EWMA и остатку времени. Измеряем каждую минуту до последнего аукциона, после которого контракт погашен. Проектная RV вычислена с усреднением фаз и обоими краями сессии.
+For long dealers with a relatively fixed hedge, the five-minute RV decreased by 256/256 pairs at the timer and 223/256 at the threshold. At short dealers, both strategies boosted the five-minute RV in all 256 pairs. For minute RV, turnover and risk estimates are descriptive. Post-auction residual delta is expressed in shares. The actual position after the exercise plus delta options is taken into account, recalculated at the new price, the updated EWMA and the remaining time. Measure every minute until the last auction, after which the contract is repaid. Project RV is calculated with phase averaging and both session edges.
 
-В постановке сравниваются два полных правила. Они меняют и минуты торговли, и размеры сделок. Эффект исключительно выбора минуты при одном и том же обороте по этому эксперименту оценить нельзя. Риск измерен локальной чувствительностью к акции. Денежные издержки, прибыльность и оптимальное расписание для реального дилера здесь не оценивались.
+In the production, two complete rules are compared. They change the trading minutes and the size of the trades. The effect of selecting a minute at the same turn cannot be evaluated in this experiment. Risk is measured by local sensitivity to a stock. Cash costs, returns and optimal schedule for a real dealer were not evaluated here.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта последовательно:
+From the root of the project, sequentially:
 
 ~~~sh
 .venv/bin/python comparison/hypothesis-checks/six-defense-checks/06-threshold/run.py fit
@@ -40,6 +40,6 @@
 .venv/bin/python comparison/hypothesis-checks/six-defense-checks/04-volatility/verify.py
 ~~~
 
-[Общий план](../PLAN.md), [все проверенные пороги](calibration.csv), [обучающая панель по seed](calibration_counts.csv.gz), [зафиксированные пороги](locked_bands.json), [тестовая панель](pairs.csv.gz), [уровни](levels.csv), [парные сравнения](changes.csv), [первичные разности по seed](primary_seed.csv), [поправка Холма и бутстреп](../primary_family.csv). Тестовая панель различает три правила в столбце schedule. Поля trades и turnover дают дневное число торговых аукционов и акций в них, residual — абсолютную остаточную дельту по минутам. Все метрики усреднены внутри seed.
+[General plan](../PLAN.md), [check-outs](calibration.csv), [seedboard](calibration_counts.csv.gz), [thresholds](locked_bands.json), [test-panel](pairs.csv.gz), [levels](levels.csv), [pairing](changes.csv), [primary differences in seed](primary_seed.csv), [Holm correction and bootstrap](../primary_family.csv). The test panel distinguishes three rules in the schedule column. The trades and turnover fields give the daily number of trade auctions and shares in them, residual - the absolute residual delta by minutes. All metrics are averaged inside the seed.
 
-[Сверка таймера и фиксированного контроля](audit.json) использует ранее проверенный полный движок, а [сверка пороговой стратегии](full_agent_audit.csv) повторяет её поминутно для пяти seed в полной 100-агентной v5 в памяти. В пороговом правиле совпали все минуты торговли. Максимальное абсолютное расхождение доходностей меньше 1,9 × 10⁻¹⁴.
+[Reconciliation of timer and fixed control](audit.json) It uses a previously tested full engine, and [reconciliation of the threshold strategy](full_agent_audit.csv) It repeats it minute by minute for five seed in full 100-agent v5 memory. In the threshold rule, all minutes of trading coincided. Maximum absolute difference of returns is less 1.9 × 10⁻¹⁴.

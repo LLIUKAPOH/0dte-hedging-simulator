@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """Load the prespecified calendar holdout. Provenance: data/new_period_manifest.json.
 
 Original project implementation with OpenAI Codex. This module checks source

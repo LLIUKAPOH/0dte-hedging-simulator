@@ -1,10 +1,10 @@
-# v4-daily — Переменная дневная волатильность с нормальными новостями
+# v4-daily – Variable daily volatility with normal news
 
-Самостоятельный выпуск симулятора 0DTE. Параметры и данные для запуска, исходный код и результаты находятся внутри этой папки. Размер позиции и параметр глубины заданы сценарно. [Описание аукциона и опционов](docs/BASE_MODEL.md), [гипотезы и статистические тесты](docs/PROTOCOL.md), [источники](docs/SOURCES.md).
+Independent release of the simulator 0DTE. The parameters and data to run, the source code and the results are inside this folder. The size of the position and the depth parameter are given scenarioly. [Description of the auction and options](docs/BASE_MODEL.md), [hypothesis and statistical tests](docs/PROTOCOL.md), [source](docs/SOURCES.md).
 
-## Запуск без доступа к другим версиям
+## Run without access to other versions
 
-Из этой папки, Python 3.12:
+From this folder, Python 3.12:
 
 ~~~sh
 python3.12 -m venv .venv
@@ -16,30 +16,30 @@ python experiment.py
 python support/stage.py --seed 42 --output trace.csv
 ~~~
 
-После установки пакетов эксперимент работает офлайн. Файл release.json задаёт профиль текущего выпуска, settings.py проверяет SHA-256 сохранённых параметров. В движке числовой аргумент version=1/2/3 выбирает правила торговли (база, фиксированный хедж, доступная ребалансировка); спецификация рыночного шума передаётся отдельным параметром. Команда support/stage.py по умолчанию воспроизводит рынок с хеджированием в текущем выпуске.
+After installing the packages, the experiment works offline. The release.json file specifies the current release profile, settings.py checks for SHA-256 saved settings. In the engine, the numerical argument version=1/2/3 selects the trading rules (base, fixed hedge, available rebalancing); the specification of market noise is transmitted by a separate parameter. The support/stage.py command by default reproduces the hedging market in the current release.
 
-## Настройка без опционов
+## Setting up without options
 
-На 64 полных сессиях SPY июля–сентября 2022 года сначала оценён стационарный дневной процесс log-волатильности. Если z — его центрированное состояние, то z[d]=φz[d−1]+η[d], а дневной множитель равен exp(z[d]−s²). Стационарное стандартное отклонение s=0,2952, φ=0,5887. Нормировка даёт E[множитель²]=1. Дневной множитель меняет размер публичных новостей и случайных клиентских заявок. Амплитуда публичной новости 1,09395 подобрана на рынке без опционов. Для расчёта дельты дилер использует только доступную к этому моменту оценку волатильности.
+At 64 full sessions of SPY July–September 2022, the stationary daily log-volatility process was first evaluated. If z is its centered state, then z[d]=φz[d−1]+η[d]and the daily multiplier is exp(z)[d]−s²). Stationary standard deviation s = 0.2952, φ = 0.5887. Normation gives E[multiplier²]=1. The daily multiplier changes the size of public news and random customer orders. The amplitude of the public news 1.09395 is selected in the market without options. To calculate delta, the dealer uses only the volatility estimate available at this point.
 
-Затем из реальных и модельных минутных доходностей удалены внутридневной профиль и дневной масштаб. Выбор семейства публичных новостей проверялся на двух последовательных блоках по 16 сессий внутри обучения. По заранее записанному критерию расхождения частот превышения порогов 2, 3 и 4 нормированных единиц средняя ошибка равнялась 1,639 у Gaussian и 0,129 у Student t(5). Выигрыш в обоих блоках. В этом промежуточном выпуске сохранён гауссовский вариант, чтобы отделить эффект дневного режима и настройки масштаба. Это критерий выбора спецификации, а не p-value или доказательство истинного распределения. [Протокол настройки](docs/FIT_PROTOCOL.md) · [Данные и баллы всех кандидатов](data/v4_fit_diagnostics.json).
+The intraday profile and daily scale were then removed from the real and model minute returns. The selection of the public news family was tested on two consecutive blocks of 16 sessions within the training. According to the pre-recorded criterion for the frequency differences between the thresholds 2, 3 and 4 of the normalized units, the average error was 1.639 for Gaussian and 0.129 for Student t(5). Winning in both blocks. In this intermediate release, the Gaussian version is saved to separate the effect of day mode and scale settings. It is a criterion for selecting a specification, not a p-value or proof of a true distribution. [Protocol of settings](docs/FIT_PROTOCOL.md) · [All candidates' data and scores](data/v4_fit_diagnostics.json).
 
-Для независимого повторения настройки: `python support/calibration.py`, затем `python support/fit_v4.py --output-dir reproduced_fit`. Сверить с data/v4_fit.json. Начальная выборка описана в [data/README.md](data/README.md).
+For independent repetition of settings: `python support/calibration.py`then `python support/fit_v4.py --output-dir reproduced_fit`. Check with data/v4_fit.json. The initial sample is described in [data/README.md](data/README.md).
 
-## Новый период SPY
+## A new period of SPY
 
-Внешняя выборка зафиксирована по доступности до просмотра результатов: 3 января — 31 марта 2023, 62 полные сессии. Минутные цены восстановлены из общественно доступной выгрузки Polygon. Полнота сетки и SHA-256 файла проверяются при загрузке. `python support/external_validation.py --refresh-spy` воспроизводит статистики из исходных баров. [Источник и ограничения](data/new_period.md) · [План проверки](docs/VALIDATION_PLAN.md) · [Результаты без опционов](results/external_validation.csv).
+External sample recorded by availability before viewing the results: January 3 – March 31, 2023, 62 full sessions. Minute prices recovered from Polygon's publicly available unloading. The completeness of the grid and the SHA-256 file are checked when downloaded. `python support/external_validation.py --refresh-spy` It reproduces statistics from the original bars. [Source and limitations](data/new_period.md) · [Plan of verification](docs/VALIDATION_PLAN.md) · [Option-free results](results/external_validation.csv).
 
-## Исходные гипотезы с обновлённым рыночным фоном
+## Initial hypotheses with an updated market background
 
-По 64 независимых seed на конфигурацию, 20 конфигураций, один день разогрева и три дня измерения. Оба режима внутри пары используют одинаковые внешние шоки. H1 — разность дневных эффектов между малой и большой глубиной. H2 — разность между глубинами для изменения эффекта от предпоследнего часа к последнему. Оба выражены в процентных пунктах реализованной волатильности. H3 — доля пар с меньшей дневной волатильностью при положительной гамме и базовой глубине. 95%-ные интервалы индивидуальные; решения по Holm при α=0,05.
+64 independent seed per configuration, 20 configurations, one warm-up day and three days of measurement. Both modes within the pair use the same external shocks. H1 is the difference in daytime effects between shallow and great depth. H2 is the difference between the depths to change the effect from the penultimate hour to the last. Both are expressed as percentage points of realized volatility. H3 is the proportion of pairs with less daily volatility at positive gamma and base depth. 95% intervals are individual; Holm solutions at α=0.05.
 
-| Проверка | Оценка | 95% ДИ | p Холма |
+| Verification | Assessment | 95% DI | Holm-adjusted p |
 |---|---:|---:|---:|
 | H1_day | 0.066476 | [0.056108; 0.076843] | 4.994e-19 |
 | H2_last_hour | 0.036215 | [0.021935; 0.050496] | 3.774e-06 |
 | H3_positive_gamma | 0.171875 | [0.089049; 0.286754] | 1 |
 
-Две основные гипотезы получили поддержку внутри модели. Дополнительная гипотеза о стабилизации в большинстве пар при положительной гамме не подтвердилась. [Все проверки](results/tests.json) · [Результаты по seed](results/replications.csv) · [График чувствительности](results/effects.png).
+Two main hypotheses received support within the model. An additional hypothesis of stabilization in most pairs with positive gamma was not confirmed. [All checks](results/tests.json) · [Results from seed](results/replications.csv) · [Sensitivity graph](results/effects.png).
 
-Профиль новостей и дневной масштаб — статистические приближения. Междневная персистентность оценена по короткой истории, а наблюдаемый квартал характеризует один внешний рыночный режим. У модели остаются ограниченные хвосты клиентских заявок, постоянная глубина в пределах сценария, отсутствие маржинальных ликвидаций. Выводы о позициях реальных дилеров по данным цен SPY получить нельзя.
+News Profile and Daily Scale – Statistical Approximations. Interday persistence is estimated from a short history, and the observed quarter characterizes one external market regime. The model has limited tails of client applications, a constant depth within scenarios, and no margin liquidations. Conclusions about the positions of real dealers according to SPY prices cannot be obtained.

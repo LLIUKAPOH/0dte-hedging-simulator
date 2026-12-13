@@ -40,7 +40,7 @@ def draw():
     fig.subplots_adjust(left=0.078, right=0.99, top=0.85, bottom=0.29, wspace=0.085)
     lags = np.arange(1, 21)
     for ax, metric, title in zip(axes, ("r", "abs_r"),
-                                 ("Дневные доходности", "Модули дневных доходностей")):
+                                 ("Daily returns", "Absolute daily returns")):
         ax.set_title(title, loc="left", fontsize=11, fontweight="bold", color=INK, pad=7)
         ax.set_xlim(0.6, 20.45)
         ax.set_xticks([1, 5, 10, 15, 20])
@@ -60,8 +60,8 @@ def draw():
                 markersize=2.9, markeredgewidth=0, linewidth=1.0)
         ax.plot(lags, data[metric, "v5", "mean"], color=BLUE, marker="o",
                 markersize=3.6, markeredgewidth=0, linewidth=1.6)
-    handles = [Line2D([], [], color=BLUE, marker="o", markersize=4.2, label="v5, среднее"),
-               Patch(facecolor=BAND, label="v5, от 10-го до 90-го процентиля"),
+    handles = [Line2D([], [], color=BLUE, marker="o", markersize=4.2, label="v5 mean"),
+               Patch(facecolor=BAND, label="v5 10th–90th percentiles"),
                Line2D([], [], color=COPPER, marker="s", markersize=3.8, label="SPY")]
     fig.legend(handles=handles, ncol=3, loc="lower center", frameon=False, fontsize=9.7,
                columnspacing=1.6, handletextpad=.52, handlelength=1.8, borderaxespad=.12)
@@ -79,12 +79,12 @@ def draw_schedules():
     assert len(rows) == 12
     fig, axes = plt.subplots(ncols=2, figsize=(7.35, 2.54))
     fig.subplots_adjust(left=.108, right=.963, top=.82, bottom=.3, wspace=.37)
-    for ax, sign, title in zip(axes, (1, -1), ("Положительная гамма", "Отрицательная гамма")):
+    for ax, sign, title in zip(axes, (1, -1), ("Positive gamma", "Negative gamma")):
         ax.set_title(title, loc="left", fontsize=10.5, color=INK, fontweight="bold", pad=9)
         ax.axvline(0, linewidth=1.0, color="#7386a0")
         ax.set_axisbelow(True)
         ax.grid(axis="x", color="#d8e2f4", linewidth=.65)
-        ax.set_yticks([2, 1, 0], ["3 мин", "5 мин", "15 мин"])
+        ax.set_yticks([2, 1, 0], ["3 min", "5 min", "15 min"])
         ax.set_ylim(-.45, 2.45)
         if sign == 1:
             ax.set_xlim(-.045, .011)
@@ -103,8 +103,8 @@ def draw_schedules():
             ax.errorbar(m, np.array([2, 1, 0])+offset, xerr=[m-lo, hi-m], color=color,
                         linewidth=1.5, capsize=3.5, capthick=1.2, fmt=marker, markersize=4.8)
     fig.legend(handles=[Line2D([], [], marker=marker, color=color, markersize=5, linestyle="", label=text)
-                        for marker, color, text in [("o", BLUE, "Все дилеры одновременно"),
-                                                     ("s", COPPER, "Группы в разные минуты")]],
+                        for marker, color, text in [("o", BLUE, "All dealers trade together"),
+                                                     ("s", COPPER, "Dealer groups trade at staggered times")]],
                ncol=2, frameon=False, loc="lower center", fontsize=9.8, columnspacing=2,
                handlelength=.9, handletextpad=.4, borderaxespad=.22)
     fig.savefig(STUDY / "hedge-timing.svg", metadata={"Date": None})

@@ -1,10 +1,10 @@
-# Результаты прямых сравнений по глубинам
+# Results of direct depth comparisons
 
-Диапазон объединяет соседние проверенные точки сетки. Глубина дана в кратных базовой. Числа в столбцах альтернатив обозначают глубины, на которых соответствующее расписание дало значимо меньшую RV, чем хедж раз в 3 минуты. Эти столбцы могут пересекаться. В последнем столбце выбор между 3 минутами и альтернативами остался открытым.
+The range combines the adjacent verified grid points. The depth is given in multiples of the base. The numbers in the columns of alternatives denote depths at which the corresponding schedule gave a significantly lower RV than the hedge once every 3 minutes. These columns can intersect. In the last column, the choice between 3 minutes and alternatives remained open.
 
-## От открытия
+## From the opening
 
-| Гамма | Шаг RV, мин | 3 мин обходят всех | 1 мин лучше 3 | 5 мин лучше 3 | 15 мин лучше 3 | Выбор открыт |
+| Gamma | Step RV, mine | 3 minutes bypasses everyone | 1 min better 3 | 5 minutes better than 3 | 15 minutes better than 3 | Choice open |
 |---|---:|---|---|---|---|---|
 | + | 1 | — | 2,25–12 | — | 0,5–0,75 | 1–2 |
 | + | 3 | — | 0,75–12 | 0,5–12 | 0,5 | — |
@@ -15,9 +15,9 @@
 | − | 5 | — | — | 0,5–12 | 0,5–12 | — |
 | − | 15 | — | — | 0,5–12 | 0,5–12 | — |
 
-## После усреднения фаз внутри сценария
+## After averaging phases within scenarios
 
-| Гамма | Шаг RV, мин | 3 мин обходят всех | 1 мин лучше 3 | 5 мин лучше 3 | 15 мин лучше 3 | Выбор открыт |
+| Gamma | Step RV, mine | 3 minutes bypasses everyone | 1 min better 3 | 5 minutes better than 3 | 15 minutes better than 3 | Choice open |
 |---|---:|---|---|---|---|---|
 | + | 1 | — | 2,25–12 | — | 0,5–0,75 | 1–2 |
 | + | 3 | 0,5 | 1–12 | — | — | 0,75 |

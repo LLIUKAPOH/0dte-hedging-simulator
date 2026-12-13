@@ -1,24 +1,24 @@
-# Одна экспирация и несколько страйков
+# One expiry and several strikes
 
-**Основной результат.** В базовой v5 распределение тех же 650 опционных единиц между пятью страйками уменьшило минутный контраст H2 с +0,03793 до +0,00269 п.п. часовой RV (примерно на 93%). Парная разность «пять страйков минус один» составила −0,03524 п.п. на 256 независимых сценариях, индивидуальный 95% ДИ от −0,04150 до −0,02898; двустороннее p до общей поправки равно 1,46 × 10⁻²³. Направление H2 сохранилось, величина стала меньше рабочего ориентира 0,01 п.п. H2 измеряет усиление воздействия хеджа в последнем часу относительно предыдущего на глубине 0,5× за вычетом того же усиления на 2×.
+**The main result.** In base v5, the allocation of the same 650 option units between five strikes reduced the minute contrast of H2 from +0.03793 to +0.00269 pp hourly RV (by about 93%). The “five strike minus one” pair difference was −0.03524 pp 256 independent scenarios, individual 95% Dee −0.04150 before −0.02898; bilateral p until the general amendment 1.46 × 10⁻²³. The direction H2 remained, the value was less than the operating reference point 0.01 pp. H2 measures the increase in hedge exposure in the last hour relative to the previous one at a depth of 0.5× minus the same gain by 2×.
 
-| Портфель коллов | Единиц | Начальная гамма, доля от гаммы одного страйка при 650 единицах | H1, минутная RV, п.п. | H2, минутная RV, п.п. | H3, число снижений на шагах RV 1 / 3 / 5 / 15, из 256 |
+| Portfolio call | Units | Initial gamma, a fraction of a gamma one strike at 650 units | H1, minute RV, pp | H2, minute RV, pp | H3, number of decreases on steps RV 1/3/5/15, of 256 |
 |---|---:|---:|---:|---:|---|
-| Один страйк по цене открытия | 650 | 1,000 | +0,06288 | +0,03793 | 2 / 234 / 235 / 220 |
-| Три, от −0,5 до +0,5 дневной сигмы | 650 | 0,922 | +0,03007 | +0,00709 | 6 / 256 / 256 / 256 |
-| Пять, от −1 до +1 дневной сигмы | 650 | 0,796 | +0,01695 | +0,00269 | 12 / 256 / 256 / 256 |
-| Те же пять, выравнивание начальной гаммы | в среднем 817 | 1,000 | +0,02973 | +0,00396 | 3 / 256 / 256 / 256 |
+| One strike at the opening price | 650 | 1,000 | +0,06288 | +0,03793 | 2 / 234 / 235 / 220 |
+| Three, −0.5 to +0.5 Day Sigma | 650 | 0,922 | +0,03007 | +0,00709 | 6 / 256 / 256 / 256 |
+| Five, −1 to +1 Day Sigma | 650 | 0,796 | +0,01695 | +0,00269 | 12 / 256 / 256 / 256 |
+| Same five, aligning the initial gamma | 817 on average | 1,000 | +0,02973 | +0,00396 | 3 / 256 / 256 / 256 |
 
-На мелком рынке (0,5×) прибавка к минутной RV от хеджа для одного страйка составила +0,02932 п.п. в предпоследний час и +0,06901 в последний. Для пяти страйков — +0,00966 и +0,01249. При выравнивании начальной гаммы H2 остаётся меньше исходной на 0,03397 п.п. (95% ДИ разности от −0,04017 до −0,02777). Такого выравнивания на открытии недостаточно, чтобы воспроизвести исходное усиление к экспирации. Начальная дельта, стоимость портфеля и последующая внутридневная гамма не выравнивались.
+In the small market (0.5×), the gain to the minute RV from hedge for one strike was +0.02932 pp in the penultimate hour and +0.06901 in the last. For five strikes - +0.00966 and +0.01249. When aligning the initial gamma H2 remains less than the original at 0.03397 pp (95% CI difference from −0.04017 to −0.02777). This opening alignment is not enough to reproduce the original gain to expiry. Initial delta, portfolio value and subsequent intraday gamma did not align.
 
-H1 и H2 подтвердились на всех четырёх шагах RV во всех четырёх портфелях после поправки Холма по 12 тестам каждого портфеля. Для H3 большинство снижений подтвердилось на шагах 3, 5 и 15 минут. В режиме пяти страйков при измерении через 15 минут снижение более 0,01 п.п. дали только 42 из 256 пар. Режимы проверены на симулированных портфелях одного знака при синхронном ежеминутном обновлении по прошлой цене. Количество опционов и ширина страйков здесь сценарные.
+H1 and H2 confirmed on all four RV steps across all four portfolios after Holm's correction on 12 tests of each portfolio. For H3, most of the declines were confirmed at steps 3, 5 and 15 minutes. In the five strike mode, when measured through 15 minutes down 0.01 pp gave only 42 of 256 steam. The modes are tested on simulated single-sign portfolios with synchronous minute-by-minute updates at the past price. The number of options and the width of the strike are scripted here.
 
-## Как устроено сравнение
+## How the comparison works
 
-При открытии каждого дня страйки задаются относительно текущего спота в единицах прогнозной дневной сигмы из известной на открытии EWMA. В течение дня все коллы имеют одну и ту же дату экспирации и фиксированные цены исполнения. Высокий и низкий страйки дают разные дельты при одном споте. Сумма дельт с весами контрактов определяет заявку в акциях. Одна и та же лента исходных шоков проходит через каждый режим, 256 независимых seed, первый день разогревочный, по остальным трём дням и всем фазам RV усреднение внутри seed. В фиксированном режиме начальный хедж оформляется вне аукциона, а внутри дня далее не торгуется. Поэтому цена фиксированной ветви одинакова у всех портфелей при данной глубине. Базовый одно-страйковый режим сверен с индивидуальными агентами v5 на четырёх seed для всех трёх комбинаций глубины и знака, в обеих ветвях. Максимальная абсолютная разность минутных лог-доходностей 2,98 × 10⁻¹⁴.
+At the opening of each day, strikes are set relative to the current spot in units of forecast daily sigma from the known EWMA at the opening. During the day, all calls have the same expiry date and fixed execution prices. High and low strikes give different deltas at the same spot. The sum of the delta with the contract weights determines the bid in the shares. The same tape of initial shocks runs through each mode, 256 independent seed, the first day of the warm-up, the other three days and all phases of the RV averaging within the seed. In a fixed mode, the initial hedge is issued outside the auction, and in the day is not traded. Therefore, the price of a fixed branch is the same for all portfolios at a given depth. The basic single-strike mode is matched to individual v5 agents on four seed for all three depth and sign combinations, in both branches. Maximum absolute difference of minute log-incomes 2.98 × 10⁻¹⁴.
 
-Из корня проекта запустить `.venv/bin/python comparison/hypothesis-checks/four-market-checks/02-strikes/run_strikes.py`.
+From the root of the project run `.venv/bin/python comparison/hypothesis-checks/four-market-checks/02-strikes/run_strikes.py`.
 
-- [План до расчётов](PLAN.md), [код](run_strikes.py) и [сверка с v5](audit.json).
-- [Парные RV в процентах по каждому seed и каждому окну](pairs.csv.gz), [открывающие размеры и гаммы, усреднённые по трём дням активного режима](opening_books.csv.gz).
-- [Оценки и интервалы H1–H3](summary.csv), [прямые парные разности и поправки](direct.csv). Для H3 `estimate` и `change` выражают долю и изменение доли снижений, `mean_pp` — среднюю разность RV или её изменение. Основной p по пяти страйкам входит в семейство головного эксперимента; для 35 вспомогательных парных сравнений применена отдельная поправка.
+- [Plan before calculation](PLAN.md), [code](run_strikes.py) and [v5 reconciliation](audit.json).
+- [Paired RVs as a percentage for each seed and each window](pairs.csv.gz), [Opening dimensions and gamma averaged over three days of active mode](opening_books.csv.gz).
+- [Estimates and intervals H1–H3](summary.csv), [direct pairing differences and corrections](direct.csv). For H3 `estimate` and `change` the share and change of the share of reductions, `mean_pp` Average RV difference or change. The basic p of five strikes is part of the family of the lead experiment; a separate correction is applied for 35 auxiliary pair comparisons.

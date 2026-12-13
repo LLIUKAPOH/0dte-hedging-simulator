@@ -1,32 +1,32 @@
-# Даёт ли секундная сетка преимущество для дневной RV SPY?
+# Does the second grid give an advantage to the daytime RV SPY?
 
-Для основного сравнения расписаний v5 разумно сохранить минутный аукцион и измерять RV на нескольких шагах со всеми доступными минутными сдвигами. Пять эмпирических сессий позволяют оценить чувствительность измерителя на заданном пути цены. Для проверки скорости воздействия и разворота конкретной сделки нужны внутриминутные наблюдения, расписание исполнения и модель контрфактического пути.
+For a basic schedule comparison, v5 makes sense to save the minute auction and measure RV in a few steps with all the minute shifts available. Five empirical sessions allow you to assess the sensitivity of the meter on a given price path. To check the speed of exposure and reversal of a particular transaction, intra-minute observations, a schedule of execution and a model of the counterfactual path are needed.
 
-## Данные
+## Data data
 
-Взяты все пять дат, для которых в публичном образце LEAN одновременно есть секундные котировки и сделки SPY, 7–11 октября 2013 года. Архивы (1 987 198 байт) при запуске сохраняются в пользовательском кеше `finmath-spy/quantconnect/` (базовый каталог задаётся через `XDG_CACHE_HOME`, по умолчанию `~/.cache`). В [sources.csv](sources.csv) зафиксированы имена и SHA-256 десяти архивов. Данные для 2023 года читает ранее проверенный модуль проекта. [Архив источника](https://github.com/QuantConnect/Lean/tree/2b0fd2e6078575fcfd70d4d5b2ff91342f37953c/Data/equity/usa/second/spy) · [Формат](https://github.com/QuantConnect/Lean/blob/master/Data/equity/readme.md) · [Правила построения баров](https://www.quantconnect.com/docs/v2/writing-algorithms/securities/asset-classes/us-equity/data-preparation)
+Taken all five dates for which the public sample LEAN simultaneously have second quotes and trades SPY, 7-11 October 2013. Archives (1,987,198 bytes) are stored in a user cache at startup `finmath-spy/quantconnect/` (Basic directory is defined by `XDG_CACHE_HOME`by default `~/.cache`). In [sources.csv](sources.csv) The names and SHA-256 of the ten archives were recorded. The data for 2023 is read by the previously verified project module. [Source archive](https://github.com/QuantConnect/Lean/tree/2b0fd2e6078575fcfd70d4d5b2ff91342f37953c/Data/equity/usa/second/spy) · [Format](https://github.com/QuantConnect/Lean/blob/master/Data/equity/readme.md) · [Rules for the construction of bars](https://www.quantconnect.com/docs/v2/writing-algorithms/securities/asset-classes/us-equity/data-preparation)
 
-В каждой из 5 сессий анализируем 09:30–16:00 по Нью-Йорку, 23 400 секунд. Для сделок используем open первой секунды и close каждого завершённого бара. Для котировок берём полусумму bid и ask по тому же правилу. В секунды без строки переносим последнюю доступную цену внутри дня. Из 117 000 секунд котировка дана в 113 520, торговый бар — в 86 869. Медианный спред закрытия котировочных баров каждый день равен $0,01. Уровни цен, правила консолидации и торговые условия относятся к тому времени.
+In each of the 5 sessions, analyze 09:30-16:00 New York time, 23,400 seconds. For trades, we use the open first second and the close of each completed bar. For quotes, take the half sum of bid and ask according to the same rule. In seconds without a line, transfer the last available price within the day. Out of 117,000 seconds, the quotation is given at 113,520, the trading bar at 86 869. The median spread of closing quotation bars every day is $0.01. Price levels, consolidation rules, and trading conditions all apply to that time.
 
-## Что измерено
+## What measured
 
-Дневная RV в процентах равна 100 × корень из суммы квадратов внутридневных лог-доходностей. Все сетки включают начало и конец сессии. Первый и последний блоки при сдвиге могут быть короче номинального шага. [daily.csv](daily.csv) содержит RV от открытия, среднюю RV по всем секундным сдвигам, среднюю по фазам, кратным минуте, и крайние значения за день. При шаге меньше минуты из кратных минуте смещений доступен только ноль. [coverage.csv](coverage.csv) содержит покрытие исходных баров и автокорреляцию секундных доходностей. [minute_2023.csv](minute_2023.csv) содержит результаты для 61 полной сессии II квартала 2023 года по минутным данным сделок проекта. Каждый день учтён один раз; дни и фазы не использованы как независимые репликации теста эффективности хеджа.
+The daily RV in percent is equal to 100 × the root of the sum of squares of intraday log returns. All grids include the beginning and end of the session. The first and last blocks may be shorter than the nominal step. [daily.csv](daily.csv) contains the RV from the opening, the average RV for all second shifts, the phase average, multiples of the minute, and the extreme values for the day. With a step of less than a minute from multiples of a minute of displacement, only zero is available. [coverage.csv](coverage.csv) contains the coverage of the initial bars and the autocorrelation of the second returns. [minute_2023.csv](minute_2023.csv) contains the results for the 61 full session of the second quarter of 2023 according to minute data of the project transactions. Each day is counted once; days and phases are not used as independent replications of the hedge performance test.
 
-| Шаг цены | Средняя дневная RV по котировке, % | По сделке, % |
+| Price step | Average daily RV by quotation, % | On the deal, % |
 |---|---:|---:|
-| 1 с | 0,638 | 0,914 |
-| 5 с | 0,625 | 0,696 |
-| 30 с | 0,603 | 0,621 |
-| 1 мин | 0,599 | 0,610 |
-| 3 мин | 0,602 | 0,608 |
-| 5 мин | 0,608 | 0,614 |
+| 1st | 0,638 | 0,914 |
+| 5 | 0,625 | 0,696 |
+| 30 | 0,603 | 0,621 |
+| 1 minute | 0,599 | 0,610 |
+| 3 minutes | 0,602 | 0,608 |
+| 5 minutes | 0,608 | 0,614 |
 
-Для этой таблицы сначала усредняем RV по всем секундным фазам внутри дня, затем по пяти дням. 8 октября в секунду 15:03:04 цена закрытия торгового бара прошла с $165,99 на $167,51 и вернулась на $165,99 в следующую секунду. Котировка оставалась около $165,985. Эти два движения дали около 68% суммы квадратов секундных доходностей сделок за день. В исходном тике запись $167,51 имеет признак сделки по средней цене. За остальные четыре сессии в среднем односекундная RV составила 0,752% по сделкам и 0,612% по котировкам.
+For this table, first average the RV over all the second phases in the day, then five days. on October 8 at 15:03:04, the closing price of the trading bar went from $165.99 to $167.51 and returned to $165.99 the next second. The quote remained about $165,985. These two movements yielded about 68% of the sum of the squares of the second returns of trades per day. In the original tick, the record of $167.51 has the sign of a trade at an average price. Over the remaining four sessions, the average one-second RV was 0.752% on trades and 0.612% on quotes.
 
-Для RV по середине котировок средняя абсолютная разница между усреднением по минутным фазам и по всем секундным фазам составила 0,0069 / 0,0038 / 0,0010 п.п. для шагов 3 / 5 / 15 минут. Максимумы по пяти дням — 0,0128 / 0,0080 / 0,0020 п.п. При шаге 1 минута средняя разница между отсчётом от открытия и всеми 60 секундными фазами составила 0,0111 п.п. На 61 сессии 2023 года абсолютное отличие пятиминутной RV от открытия от её среднего по пяти минутным фазам превысило 0,01 п.п. в 50 сессиях; медиана отличия — 0,0249 п.п.
+For RV mid-quotes, the average absolute difference between the averaging over minute phases and over all second phases was 0.0069 / 0.0038 / 0.0010 pp for steps 3/5 / 15 minutes. Maximums for five days - 0.0128 / 0.0080 / 0.0020 pp At 1 minute, the average difference between the countdown from the opening and all 60 second phases was 0.0111 pp. At the 61 sessions of 2023, the absolute difference between the five-minute RV and its opening average in five-minute phases exceeded 0.01 pp in 50 sessions; the median difference was 0.0249 pp.
 
-Здесь 0,01 п.п. служит ориентиром масштаба. Числа описывают уровень дневной RV на одном ценовом пути. В экспериментах v5 тот же числовой ориентир относится к парной разнице между двумя режимами хеджирования. По данным SPY нельзя определить знак этой парной разницы.
+Here, 0.01 pp serves as a benchmark for scale. Numbers describe the daily RV level on a single price path. In the v5 experiments, the same numerical reference point refers to the pair difference between the two hedging regimes. According to SPY data, it is impossible to determine the sign of this pair difference.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта выполните `v5/.venv/bin/python comparison/SPY-market-data/spy-second-pilot/analyze.py`. Скрипт при необходимости загружает закреплённые архивы и сверяет их SHA-256.
+From the root of the project, execute `v5/.venv/bin/python comparison/SPY-market-data/spy-second-pilot/analyze.py`. If necessary, the script downloads the attached archives and compares them with SHA-256.

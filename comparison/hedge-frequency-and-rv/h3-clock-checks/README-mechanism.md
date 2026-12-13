@@ -1,47 +1,47 @@
-# Одновременные и разнесённые сделки дилеров
+# Simultaneous and Distributed Dealers
 
-При базовой глубине и положительной гамме в v5 результат для хеджа раз в пять минут и RV с шагом 15 минут сильно зависит от того, выходят ли все дилеры на один аукцион. При одновременном обновлении RV выше фиксированного контроля во всех 256 сравнениях. Когда дилеры обновляют те же позиции с той же индивидуальной периодичностью в разные минуты цикла, RV ниже фиксированного контроля в 255 из 256 сравнений. Средняя разность меняется с +0,000156 до −0,010742 п.п. дневной RV.
+With base depth and a positive gamma of v5, the result for hedges every five minutes and RVs in 15 minutes increments is highly dependent on whether all dealers go to one auction. RVs are higher than fixed control in all 256 comparisons. When dealers update the same positions at the same individual frequency at different minutes of the cycle, the RV is below fixed control at 255 out of 256 comparisons. The average difference varies from +0.000156 to −0.010742 pp daily RV.
 
-## Сколько раз из 256 снижалась RV
+## How many times out of 256 RVs have decreased
 
-Каждая ячейка сравнивает соответствующий вариант с фиксированным начальным хеджем при одних и тех же внешних шоках и на одном шаге наблюдения. Числитель считает отдельные прогоны, в которых средняя RV за три дня строго меньше контрольной. Ничьих нет.
+Each cell compares the corresponding variant to a fixed initial hedge at the same external shocks and at the same observation step. The numerator counts individual runs in which the average RV for three days is strictly less than the control one. No one.
 
-| Расписание каждого дилера | Исполнение | RV 1 мин | RV 3 мин | RV 5 мин | RV 15 мин |
+| Schedule of each dealer | Enforcement | RV 1 min | RV 3 min | RV 5 min | RV 15 min |
 |---|---|---:|---:|---:|---:|
-| Раз в 3 мин | Одновременно | 3 | 119 | 256 | 245 |
-| Раз в 3 мин | В разные минуты | 38 | 256 | 256 | 255 |
-| Раз в 5 мин | Одновременно | 1 | 227 | 215 | 0 |
-| Раз в 5 мин | В разные минуты | 77 | 256 | 256 | 255 |
-| Раз в 15 мин | Одновременно | 2 | 116 | 176 | 153 |
-| Раз в 15 мин | В разные минуты | 103 | 256 | 256 | 256 |
+| Once in 3 minutes | simultaneously | 3 | 119 | 256 | 245 |
+| Once in 3 minutes | Different minutes | 38 | 256 | 256 | 255 |
+| 5 minutes | simultaneously | 1 | 227 | 215 | 0 |
+| 5 minutes | Different minutes | 77 | 256 | 256 | 255 |
+| 15 minutes | simultaneously | 2 | 116 | 176 | 153 |
+| 15 minutes | Different minutes | 103 | 256 | 256 | 256 |
 
-При разнесении минутная RV выше фиксированного контроля в большинстве пар для всех трёх расписаний. При этом она ниже минутной RV синхронного режима в 254, 255 и 254 парах соответственно. Два сравнения отвечают на разные вопросы.
+When spaced, the minute RV is above the fixed control in most pairs for all three schedules. At the same time, it is below the minute RV synchronous mode in 254, 255 and 254 pairs, respectively. Two comparisons answer different questions.
 
-## Что складывается внутри 15-минутного блока
+## What happens inside a 15-minute block
 
-Квадрат суммы минутных доходностей равен сумме их квадратов плюс удвоенная сумма попарных произведений. Когда соседние изменения цен направлены в разные стороны, их произведение отрицательно. Поэтому рост суммы минутных квадратов может сопровождаться падением суммы квадратов блочных доходностей. В таблице все величины представляют средние парные изменения сумм в единицах процент², для хеджа раз в пять минут.
+The square of the sum of minute returns is equal to the sum of their squares plus double the sum of pairwise products. When neighboring price changes are directed in different directions, their product is negative. Therefore, an increase in the sum of minute squares may be accompanied by a fall in the sum of squares of block yields. In the table, all values represent the average paired changes in amounts in percentage units², for hedge every five minutes.
 
-| Сравнение с фиксированным хеджем | Минутные квадраты | Произведения внутри блоков | Сумма для блоков по 15 мин |
+| Comparison with a fixed hedge | Minute squares | Works within blocks | Amount for blocks of 15 minutes |
 |---|---:|---:|---:|
-| Одновременные сделки | +0,037233 | −0,036942 | +0,000291 |
-| Разнесённые сделки | +0,001630 | −0,023059 | −0,021428 |
+| Simultaneous transactions | +0,037233 | −0,036942 | +0,000291 |
+| Separated deals | +0,001630 | −0,023059 | −0,021428 |
 
-В синхронном случае два крупных слагаемых почти взаимно компенсируются. При разнесении вклад минутных квадратов резко падает, и сумма становится отрицательной. Произведения включают все пары доходностей внутри блока. Эти числа измеряют изменение относительно контроля, а вывод относится к сумме квадратов до извлечения корня. Средние изменения самой RV приведены в п.п. в отдельной колонке CSV.
+In the synchronous case, the two major terms are almost mutually compensated. During the separation, the contribution of minute squares drops sharply, and the sum becomes negative. Works include all the yield pairs within the block. These numbers measure change relative to control, and the output refers to the sum of squares before root extraction. The average changes in the RV itself are shown in pp in a separate CSV column.
 
-## Дизайн, данные и воспроизведение
+## Design, data and reproduction
 
-Использованы 20 дилеров, замороженные параметры v5, глубина 1×, положительная гамма и те же 256 seed, что в предшествующей полной таблице. Для каждого seed и интервала отдельный поток RNG распределяет дилеров по фазам и выбирает общий циклический сдвиг. Число дилеров в любых двух фазах различается максимум на одного. Назначение постоянно в течение четырёх сессий. У всех дилеров одинаковое количество запланированных обновлений в обоих режимах, позиции и оборот могут разойтись. Вариант меняет как одновременность сделок, так и время обновлений внутри дня, включая последние минуты до экспирации. Фазы блоков наблюдения зафиксированы от открытия. На каждый seed приходится семь рыночных траекторий. Из каждой получены четыре шкалы RV. Глубины и другие способы распределения фаз требуют отдельной проверки. Представленные частоты описательны.
+Used 20 dealers, frozen parameters v5, depth 1×, positive gamma and the same 256 seed as in the previous full table. For each seed and interval, a separate RNG stream distributes dealers in phases and selects an overall cyclical shift. The number of dealers in any two phases differs by a maximum of one. Appointment is permanent for four sessions. All dealers have the same number of scheduled updates in both modes, positions and turnover may diverge. The option changes both the simultaneity of trades and the time of updates within the day, including the last minutes before the expiry. The phases of the observation blocks are recorded from the opening. Each seed has seven market trajectories. Four RV scales are obtained from each. Depths and other methods of phase distribution require separate checks. The frequencies presented are descriptive.
 
-- [План до вычисления новых результатов](PLAN-mechanism.md)
-- [Изменение расписания в движке](mechanism_market.py)
-- [Скрипт моделирования и проверок](mechanism.py)
-- [7 168 строк по режимам, шагам и seed](mechanism_raw.csv)
-- [36 парных сравнений, включая прямые сравнения расписаний](mechanism_summary.csv)
+- [Plan before calculating new results](PLAN-mechanism.md)
+- [Changing the schedule in the engine](mechanism_market.py)
+- [Script of modeling and verification](mechanism.py)
+- [7,168 lines on modes, steps and seed](mechanism_raw.csv)
+- [36 paired comparisons, including direct schedule comparisons](mechanism_summary.csv)
 
-Команда из корня проекта для окружения Python 3.12 с зависимостями v5
+A command from the root of the project for a Python 3.12 environment with v5 dependencies
 
 ```sh
 v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-clock-checks/mechanism.py
 ```
 
-Скрипт сверяет поэлементно все выходы с прежним движком для выбранных контрольных seed. Сохранённые значения RV совпадают точно по 2 304 наблюдениям (256 seed, фиксированный режим и два ранее проверенных расписания, три прежних шага). Встроенные проверки охватывают число обновлений на дилера, равномерность групп, отсутствие внеплановых сделок в контролях, сохранение денег и акций, а также тождество компонентов по каждому дню и парной разности. Искусственный скачок с немедленным возвратом проверяет знак и множитель два в слагаемом произведений.
+The script compares all outputs elementally with the previous engine for the selected control seed. The stored RV values are exactly the same for 2,304 observations (256 seed, fixed mode and two previously verified schedules, the three previous steps). Built-in checks cover the number of updates per dealer, group uniformity, no unscheduled transactions in controls, money and stock retention, and component identity for each day and pair difference. An artificial leap with immediate return checks the sign and the multiplier two in the component of the works.

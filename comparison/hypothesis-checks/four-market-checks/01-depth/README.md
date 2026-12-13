@@ -1,46 +1,46 @@
-# Уход ликвидности после сильного движения
+# Liquidity withdrawal after strong movement
 
-При отрицательной гамме и номинальной глубине 1× ежеминутный хедж добавил к дневной минутной RV **0,0242 п.п.** на рынке с постоянной глубиной. Если глубина падала вдвое на пять минут в случайные моменты, прибавка составила **0,0322 п.п.** После крупных движений при той же продолжительности ухода ликвидности она достигла **0,0420 п.п.** Таким образом, важны и само снижение глубины, и время, когда оно происходит.
+At negative gamma and a nominal depth of 1×, the minute-by-minute hedge added to the daily minute RV **0.0242 pp** In a market of constant depth. If the depth fell by half for five minutes at random moments, the increase was **0.0322 pp** After large movements with the same duration of liquidity withdrawal, it has reached **0.0420 pp** Thus, the depth reduction itself and the time when it occurs are important.
 
-| Глубина внутри сессии | Доля минут с половинной глубиной | Прибавка RV от хеджа, п.п. | Среднее абсолютное расхождение цен хедж / контроль, % цены контроля |
+| Depth within the session | Proportion of minutes with half depth | Addition RV from hedge, pp | Average absolute price divergence hedge/control, % control price |
 |---|---:|---:|---:|
-| Постоянная | 0% | +0,02421 | 0,00550% |
-| Снижена в случайное время | 14,50% | +0,03218 | 0,00661% |
-| Снижена после движения опорной цены | 14,50% | +0,04199 | 0,00703% |
-| Снижена после движения собственной цены | 14,69% у контроля / 15,33% при хедже | +0,05036 | 0,00747% |
+| Permanent | 0% | +0,02421 | 0,00550% |
+| Reduced at random time | 14.50% | +0,03218 | 0,00661% |
+| Reduced after the movement of the reference price | 14.50% | +0,04199 | 0,00703% |
+| Reduced after the movement of its own price | 14.69% control / 15.33% hedge | +0,05036 | 0,00747% |
 
-## Как отделили время ухода от продолжительности
+## How to separate the time of departure from the duration
 
-Использованы 256 общих для всей серии seed на замороженной v5. Дилеры считают дельту по прошлой цене. Внутри каждого сценария четыре сессии с общими новостями и клиентскими заявками, результаты считаются по трём сессиям после разогрева. Уменьшаются наклоны всех заявок поставщиков ликвидности. Тот же объём потока вдвое сильнее сдвигает лог-цену в аукционе эпизода.
+Used 256 common for the whole series seed on frozen v5. Dealers consider delta at the past price. Within each scenarios, there are four general news and client requests sessions, the results counted in three sessions after warming up. The inclinations of all liquidity providers’ applications are reduced. The same volume of flow shifts the log price twice as much in the episode auction.
 
-Событийное расписание строится по независимой от выбора хеджа опорной ветви с постоянной глубиной 1×, фиксированным хеджем и теми же шоками. Глубина падает со следующей минуты после изменения опорной цены по модулю больше двух входных сигм. Каждый эпизод длится пять аукционов, после чего глубина восстанавливается. Событие не переносится через границу получаса, и между эпизодами оставлена минимум одна обычная минута. Случайное расписание в каждом получасе каждого данного дня точно сохраняет число и длительность эпизодов, меняя позиции их начала. Четыре размещения усреднены внутри seed.
+The event schedule is based on a hedge-independent support branch with a constant depth of 1×, a fixed hedge and the same shocks. The depth drops from the next minute after the change in the reference price for the module more than two input sigma. Each episode lasts five auctions, after which the depth is restored. The event is not carried over the half-hour limit, and at least one ordinary minute is left between episodes. The random schedule in each half hour of each given day accurately preserves the number and duration of episodes, changing the position of their beginning. The four locations are averaged inside the seed.
 
-Для дополнительного режима каждой ветви разрешили реагировать на собственную предыдущую доходность. В строке этой проверки рост эффекта уже включает и изменение количества эпизодов вследствие хеджа. Эксперимент идентифицирует эффект заданного снижения глубины внутри v5. Мотивы ухода, очереди, отмены заявок и спуфинг здесь не измерялись.
+For an additional mode, each branch was allowed to respond to its own previous yield. In the line of this test, the increase in effect already includes the change in the number of episodes due to hedge. The experiment identifies the effect of a predetermined depth reduction within v5. Motives for leaving, queuing, cancelling applications and spoofing were not measured here.
 
-## Сила свидетельства
+## The power of testimony
 
-В первичной семье четыре двусторонних парных сравнения при отрицательной гамме, глубине 1× и ежеминутном хедже. Индивидуальные 95%-ные t-интервалы рассчитаны по целым seed; бутстреп целых seed дал близкие границы. Все четыре сравнения прошли поправку Холма. Единица разности расстояний между ценами ниже — процентный пункт величины, выраженной в % цены.
+In the primary family, there are four two-way pair comparisons with negative gamma, depth of 1×, and minute-by-minute hedges. Individual 95% t-intervals are calculated by the whole seed; the bootstrap of whole seed gave close boundaries. All four comparisons passed the Holm Amendment. The unit of distance difference between prices is lower - a percentage point of the value expressed as % of the price.
 
-| Показатель | После движения минус постоянная глубина | После движения минус случайное время |
+| Indicator | After movement minus constant depth | After movement minus random time |
 |---|---:|---:|
-| Прибавка дневной RV, п.п. | +0,01778 [0,01594; 0,01963] | +0,00981 [0,00848; 0,01114] |
-| Абсолютное расстояние траекторий, п.п. | +0,00153 [0,00142; 0,00164] | +0,000423 [0,000386; 0,000459] |
+| Daily RV supplement, pp | +0,01778 [0,01594; 0,01963] | +0,00981 [0,00848; 0,01114] |
+| Absolute distance of trajectories pp | +0,00153 [0,00142; 0,00164] | +0,000423 [0,000386; 0,000459] |
 
-При сравнении с таким же уходом в случайное время эффект на прибавку RV положителен в 240 из 256 пар, на абсолютное расстояние — в 255. Средняя разность прироста RV из-за выбора момента чуть меньше рабочего порога 0,01 п.п., а интервал пересекает этот порог. В сравнении с постоянной глубиной весь интервал разности прироста RV выше порога.
+When compared with the same care in random time, the effect on the increase of RV is positive in 240 out of 256 pairs, at an absolute distance - in the 255. The average difference in RV gain due to the choice of the moment is slightly less than the operating threshold of 0.01 pp, and the interval crosses this threshold. Compared to constant depth, the entire range of RV increment difference is above the threshold.
 
-## Основные гипотезы
+## Basic hypotheses
 
-| Режим | H1 на минутном шаге, п.п. | H2 на минутном шаге, п.п. | H3: снижений из 256, шаги RV 1 / 3 / 5 / 15 |
+| Regime | H1 in minute step, pp | H2 in minute step, pp | H3: decreases from 256, steps RV 1/3/5/15 |
 |---|---:|---:|---:|
-| Постоянный | +0,06288 | +0,03793 | 2 / 234 / 235 / 220 |
-| Случайные эпизоды | +0,08870 | +0,05311 | 0 / 227 / 239 / 215 |
-| Эпизоды по опорной цене | +0,11304 | +0,06273 | 1 / 218 / 235 / 219 |
-| Эпизоды по собственной цене | +0,18754 | +0,11719 | 1 / 170 / 197 / 195 |
+| Permanent | +0,06288 | +0,03793 | 2 / 234 / 235 / 220 |
+| Accidental episodes | +0,08870 | +0,05311 | 0 / 227 / 239 / 215 |
+| Episodes at reference price | +0,11304 | +0,06273 | 1 / 218 / 235 / 219 |
+| Episodes at their own price | +0,18754 | +0,11719 | 1 / 170 / 197 / 195 |
 
-Внутри каждого режима поправка Холма охватывает все 12 вторичных вопросов. Все решения совпали с постоянной глубиной. H1 и H2 поддержаны при каждом шаге измерения. H3 при положительной гамме на 1× поддержана для шагов RV 3, 5, 15 минут; на минутном шаге снижения редки. Эти проверки относятся к исходным гипотезам внутри каждого режима. Межрежимные изменения H1/H2 и частоты снижений в таблице описательные.
+Within each regime, the Holm Amendment covers all 12 secondary issues. All decisions coincided with a constant depth. H1 and H2 are supported at each measurement step. H3 with a positive gamma of 1× is supported for RV steps of 3, 5, 15 minutes; minute step reductions are rare. These tests refer to the initial hypotheses within each regime. Intermode changes H1/H2 and frequency decreases in the table are descriptive.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта выполнить `.venv/bin/python comparison/hypothesis-checks/four-market-checks/01-depth/run.py`. [План до запуска](PLAN.md), [код](run.py), [четыре первичных контраста](primary.csv), [статистика H1–H3](hypotheses.csv), [уровни по рыночным конфигурациям](levels.csv), [численная сверка с полной v5](audit.json).
+From the root of the project `.venv/bin/python comparison/hypothesis-checks/four-market-checks/01-depth/run.py`. [Plan before launch](PLAN.md), [code](run.py), [four primary contrasts](primary.csv), [Statistics H1-H3](hypotheses.csv), [Levels by market configuration](levels.csv), [numerical reconciliation with full v5](audit.json).
 
-В [парных данных](pairs.npz) массив rv имеет оси «режим, (знак гаммы, глубина), шаг RV, окно, фиксированный/ежеминутный хедж, seed». Массив displacement содержит среднее по наблюдаемым минутам 100 × abs(S_active / S_fixed − 1) в % цены. Уровни цен непрерывны от начала разогрева. В thin_pct доля минут пониженной глубины дана отдельно по ветвям; reference_calendar хранит событийное расписание за все четыре дня. Подписи осей и номера seed находятся в том же архиве.
+In [pairing](pairs.npz) The array rv has axes "mode, (sign gamma, depth), step RV, window, fixed / minute hedge, seed". The displacement array contains an average of the observed minutes 100 × abs(S_active / S_fixed − 1) in % prices. Price levels are continuous from the start of heating. In thin_pct, the fraction of minutes of reduced depth is given separately by branch; reference_calendar stores the event schedule for all four days. The axle signatures and seed numbers are in the same archive.

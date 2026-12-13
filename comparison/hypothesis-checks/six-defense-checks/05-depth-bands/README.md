@@ -1,31 +1,31 @@
-# На каких проверенных глубинах у большинства сценариев снижается RV
+# At what proven depths most scenarios have reduced RV
 
-Для основной минутной H3 с ежеминутным хеджем область неопределённости охватывает узлы от 3× до 4,25×. На первой проверенной глубине выше этой области, 4,375×, снижение получили 298 из 512 сценариев. Совместный интервал для доли составляет 50,6–65,6%. При этом средняя экономическая величина снижения всего 0,00018 п.п., и ни в одной из 512 пар снижение не превышает 0,01 п.п.
+For a basic minute H3 with a minute-by-minute hedge, the uncertainty area covers nodes from 3× to 4.25×. At the first depth tested above this area, 4.375×, 298 of the 512 scenarios were reduced. The combined interval for the share is 50.6-65.6%. At the same time, the average economic value of the decline is only 0.00018 pp, and in none of the 512 pairs the decrease does not exceed 0.01 pp.
 
-| Синхронный хедж / измерение RV | Большинство получило рост | Направление большинства не определено | Большинство получило снижение |
+| Synchronous hedge/RV measurement | Most of them have risen | Majority direction undetermined | Most of them got a drop |
 |---|---|---|---|
-| 1 / 1 мин | 0,5–2,5× (9 узлов) | 3–4,25× (11 узлов) | 4,375–12× (20 узлов) |
-| 3 / 5 мин | — | — | 0,5–12× (40 узлов) |
+| 1/1 min | 0.5–2.5× (9 knots) | 3–4.25× (11 knots) | 4.375–12× (20 knots) |
+| 3/5 min | — | — | 0.5-12× (40 knots) |
 
-Здесь и далее диапазоны относятся только к узлам прежней неравномерной сетки. Сравнение всегда с фиксированным хеджем при положительной гамме. Для 3/5 все 512 пар на каждой глубине дали снижение; одновременная точная нижняя граница доли 98,44%. На 1× снижение в среднем 0,02742 п.п., в 511 парах больше 0,01 п.п. На 12× снижение в среднем 0,00264 п.п., превышений рабочего порога нет.
+Hereinafter, the ranges refer only to the nodes of the former uneven grid. Comparison is always with a fixed hedge with a positive gamma. For 3/5, all 512 pairs at each depth yielded a decrease; the simultaneous exact lower bound of the share is 98.44%. Nana 1× decline 0.02742 pp, in 511 pairing 0.01 pp Nana 12× decline 0.00264 pp, there is no excess of the working threshold.
 
-## Откуда берётся диапазон неопределённости
+## Where does the uncertainty range come from?
 
-Объединены два существующих непересекающихся архива по 256 seed, 45 и 48 млн. Правила v5 и измерения в них общие. Анализ ретроспективный, выбор двух кривых зафиксирован перед расчётом полос. Дни и фазы уже усреднены внутри сценария. В каждом узле считаем долю строгих снижений; ничьих в этих двух кривых нет.
+Two existing non-intersecting archives of 256 seed, 45 and 48 million are combined. Rules v5 and measurements are common. The analysis is retrospective, the choice of two curves is fixed before calculating the bands. Days and phases are already averaged within scenarios. In each node, we count the share of strict decreases; no one in these two curves.
 
-Основной вывод использует двусторонние интервалы Клоппера–Пирсона с Бонферрони по 2 × 40 вероятностям. Семейное покрытие не ниже 95% при независимых seed, независимо от связи между глубинами одного пути. Проверочная полоса — 95-й процентиль наибольшего абсолютного отклонения оценки на 80 узлах в 20 000 бутстреп-выборок. Один выбранный seed переносит сразу обе кривые и все глубины; числа из каждой когорты фиксированы. Полосу ограничиваем интервалом [0;1]. Итоговые эквиваленты «рост/снижение у большинства» используют строгие границы относительно 1/2.
+The main conclusion uses bilateral intervals of Klopper-Pearson with Bonferroni on 2 × 40 probabilities. Family coverage is not lower than 95% with independent seed, regardless of the relationship between the depths of the same path. The test strip is the 95th percentile of the highest absolute deviation of the score on 80 nodes in 20,000 bootstrap samples. One selected seed carries both curves and all depths at once; the numbers from each cohort are fixed. Limit the band to the interval [0;1]. The resulting “growth/decrease in the majority” equivalents use strict limits of 1/2.
 
-Менее консервативная бутстреп-полоса называет 3 и 3,125× областью роста, а 4,125 и 4,25× областью снижения для 1/1. Поэтому узкие различия на краю следует читать вместе с выбранным методом. По отдельным когортам уверенное большинство снижений для 1/1 начинается с 5,625× и 4,25× соответственно. Полученные границы относятся к вероятности при параметрах симулятора. Ни одна из этих процедур не оценивает биржевую глубину SPY. Полосы для отдельных когорт диагностические, каждая покрывает свою семью.
+A less conservative bootstrap strip calls 3 and 3.125× the area of growth and 4.125 and 4.25× drop-off 1/1. Therefore, narrow differences at the edge should be read along with the chosen method. For individual cohorts, the strong majority of declines for 1/1 start at 5.625× and 4.25×, respectively. The resulting boundaries refer to the probability of the simulator parameters. None of these procedures assess the depth of the SPY. Stripes for individual cohorts are diagnostic, each covering its own family.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта выполнить `.venv/bin/python comparison/hypothesis-checks/six-defense-checks/05-depth-bands/run.py`. Нужны две исходные панели и соответствующие прежние сводки, пути указаны в коде. Для 160 ячеек отдельных когорт проверены числа снижений, повышений, ничьих и средние против прежних сводок. Границы точных интервалов дополнительно сверены через инверсию биномиального теста.
+From the root of the project `.venv/bin/python comparison/hypothesis-checks/six-defense-checks/05-depth-bands/run.py`. You need two source panels and the corresponding previous reports, the paths are specified in the code. For 160 cells of individual cohorts, the number of decreases, elevations, draws and averages against previous reports was checked. The boundaries of the exact intervals are further verified through the inversion of the binomial test.
 
-- [Все узлы, обе когорты и объединение](bands.csv). Доверительные границы записаны в долях, изменения RV в п.п.
-- [Смежные области на проверенной сетке](ranges.csv).
-- [Парная панель](paired.npz). `delta_rv_pp[seed, curve, depth]`, оси `seed`, `hedge`, `rv`, `depth` сохранены внутри. Знак — активный минус фиксированный.
-- [Код](run.py) и [контроль исходных файлов](audit.json).
+- [All nodes, both cohorts and unification](bands.csv). Confidence boundaries are written in shares, changes in RV to pp
+- [Adjacent areas on the verified grid](ranges.csv).
+- [Pair panel](paired.npz). `delta_rv_pp[seed, curve, depth]`axes `seed`, `hedge`, `rv`, `depth` They're kept inside. The sign is the active minus fixed.
+- [Code](run.py) and [source-file control](audit.json).
 
-![Доля снижений и величина изменения по глубинам](depth-bands.png)
+![Proportion of decreases and magnitude of change by depth](depth-bands.png)
 
-Сверху показаны одновременные точные интервалы для доли снижений. Снизу серая полоса отмечает изменения средней RV от −0,01 до +0,01 п.п. Для перерисовки выполнить [plot.py](plot.py) в том же окружении.
+At the top are the exact simultaneous intervals for the percentage of decreases. At the bottom, the gray stripe indicates changes in the average RV from −0.01 before +0.01 pp For redrawing, perform [plot.py](plot.py) in the same environment.

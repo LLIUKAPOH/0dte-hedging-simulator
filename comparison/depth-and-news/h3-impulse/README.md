@@ -1,40 +1,40 @@
-# Затухание минутных колебаний после одной новости
+# Momentary fluctuations fade after one news
 
-В замороженной v5, при D=1, положительной гамме и ежеминутном хедже, медианное время устойчивого снижения отклика до 5% от первого движения равно **3 минутам** как с обычным правилом дилеров, так и с исключением прямого влияния их предыдущей сделки из сигнала дельты. Разница обнаруживается в части траекторий, где движение сохраняется или возобновляется ближе к экспирации.
+In a frozen v5, with D=1, a positive gamma and a minute-by-minute hedge, the median time of sustained response decline to 5% of the first move is equal to **3 minutes** both with the usual dealership rule and with the exclusion of the direct impact of their previous trade from the delta signal. The difference is found in the part of the trajectories, where the movement is maintained or resumed closer to the expiry.
 
-## Сравнение из одного состояния
+## Comparison from a single state
 
-На тех же 256 seed, что в опыте с частотой, обычный рынок идёт до 14:00 по Нью-Йорку четвёртой сессии. Задаём три варианта публичной новости в первом из оставшихся 120 аукционов: +1, 0 или −1 условное стандартное отклонение новости для этого дня и получасового окна. Дальнейшие публичные новости и случайные заявки клиентов отключены (клиенты не подают случайных заявок уже в самом аукционе импульса). Часы до экспирации, фундаменталисты, трендовые участники и дилеры продолжают работать. Удар сдвигает фундаментальную лог-стоимость один раз; её новый уровень сохраняется. Медианное абсолютное первое движение рыночной лог-цены, вызванное импульсом, равно 4,44 базисного пункта.
+At the same 256 seed as in the experiment with frequency, the normal market runs until 14:00 New York time for the fourth session. We set three options for public news in the first of the remaining ones 120 auction: +1, 0 or −1 The conditional standard deviation of the news for this day and half-hour window. Further public news and occasional customer bids are disabled (customers do not submit random bids already in the momentum auction itself). Watches before expiry, fundamentalists, trending participants and dealers continue to work. The impact shifts the fundamental log-value once; its new level is maintained. The median absolute first movement of the market log price caused by momentum is 4.44 basis points.
 
-Для каждого из двух правил и каждого знака сравниваем доходности с собственной ветвью при нулевом импульсе. Всего 6 ветвей на seed. В обычном правиле дилеры учитывают полную предыдущую цену. В альтернативном только при расчёте дельты вычитается ценовой вклад последней сделки всей группы дилеров. Это конкретное отключение прямой реакции на одном шаге. Дилеры продолжают торговать, хедж влияет на клиринг, а тренды и дисперсия обновляются по фактическим доходностям. Правило включается с момента разветвления. Предыстория и состояние перед новостью общие.
+For each of the two rules and each sign, we compare the returns to the proper branch at zero momentum. Only 6 branches on the seed. In the usual rule, dealers take into account the full previous price. In the alternative, only when calculating delta, the price contribution of the last transaction of the entire group of dealers is subtracted. This is a specific disabling of a direct reaction in one step. Dealers continue to trade, hedge affects clearing, and trends and variances are updated on actual returns. The rule is activated from the moment of branching. The background and state before the news are common.
 
-## Результаты
+## Results
 
-Отклик на лаге h — разность минутных лог-доходностей импульсной и контрольной ветвей одного правила, делённая на модуль этой разности при h=0. Направление импульса проверено отдельно. Один seed учитывается один раз в каждом сравнении.
+Lag response h is the difference in minute log returns of the impulse and control branches of one rule, divided by the module of this difference at h = 0. The direction of the pulse is checked separately. One seed is counted once in each comparison.
 
-| Направление и правило | Медиана времени затухания [Q1; Q3], минут | Среднее ограниченное время, минут | Ещё выше порога в последнюю минуту | Снова превысили порог после ≥5 тихих минут |
+| Direction and rule | Median fade-time [Q1; Q3]minute | Average limited time, minutes | Even above the threshold at the last minute | Re-exceeded the threshold after ≥5 quiet minutes |
 |---|---:|---:|---:|---:|
-| Рост, обычное | 3 [2; 5] | 20,07 | 36/256 | 35 из 254 имевших тихий интервал |
-| Рост, с поправкой | 3 [2; 4] | 11,80 | 18/256 | 19 из 256 |
-| Снижение, обычное | 3 [2; 5] | 19,92 | 34/256 | 37 из 256 |
-| Снижение, с поправкой | 3 [2; 4] | 9,94 | 13/256 | 15 из 256 |
+| Height, normal | 3 [2; 5] | 20,07 | 36/256 | 35 out of 254 who had a quiet interval |
+| Growth, corrected | 3 [2; 4] | 11,80 | 18/256 | 19 out of 256 |
+| Decrease, normal | 3 [2; 5] | 19,92 | 34/256 | 37 out of 256 |
+| Reduced, corrected | 3 [2; 4] | 9,94 | 13/256 | 15 out of 256 |
 
-Время T — первый лаг, начиная с которого модуль отклика ≤5% первоначального движения для всех последующих наблюдаемых минут, включая текущую. Если даже в конце окна порог превышен, учитываем T как 120 при расчёте ограниченного среднего. Настоящее время затухания в этих случаях неизвестно. Эта метрика учитывает и поздние повторные всплески. Например, после положительного импульса на 30-й минуте выше порога 2 траектории из 256 при обычном правиле и 0 при правиле с поправкой. В последнюю минуту — соответственно 36 и 18.
+Time T is the first lag from which the response module ≤5% of the initial movement for all subsequent observed minutes, including the current one. Even if the threshold is exceeded at the end of the window, we count T as 120 when calculating the bounded average. The present time of attenuation in these cases is unknown. This metric also takes into account late resurgences. For example, after a positive impulse at the 30th minute above the threshold of 2 of the trajectory of 256 under the normal rule and 0 under the corrected rule. At the last minute, 36 and 18, respectively.
 
-| Парное сравнение (обычное минус с поправкой) | Больше / меньше / поровну | Средняя разность [95% ДИ] | p Холма |
+| Pair comparison (normal minus corrected) | More/less/equal | Average difference [95% DI] | Holm-adjusted p |
 |---|---:|---:|---:|
-| Рост, T | 67 / 35 / 154 | +8,27 мин [4,71; 12,00] | 0,00399 |
-| Снижение, T | 66 / 41 / 149 | +9,98 мин [6,29; 14,05] | 0,01990 |
-| Рост, RMS | 220 / 23 / 13 | +0,1995 [0,1313; 0,2774] | 4,62·10⁻⁴¹ |
-| Снижение, RMS | 221 / 22 / 13 | +0,2605 [0,1658; 0,3689] | 6,38·10⁻⁴² |
+| Growth, T | 67 / 35 / 154 | +8.27 minutes [4,71; 12,00] | 0,00399 |
+| Decrease, T | 66 / 41 / 149 | +9.98 minutes [6,29; 14,05] | 0,01990 |
+| Growth, RMS | 220 / 23 / 13 | +0,1995 [0,1313; 0,2774] | 4,62·10⁻⁴¹ |
+| Decrease, RMS | 221 / 22 / 13 | +0,2605 [0,1658; 0,3689] | 6,38·10⁻⁴² |
 
-RMS — среднеквадратический остаточный отклик по лагам 1–119 в единицах первоначального изменения цены. Для положительного импульса медианные RMS равны 0,0142 с обычной реакцией и 0,0127 с поправкой. Сильные отдельные отклики существенно повышают среднюю разность RMS. В таблице p относится к точному двустороннему тесту знаков по парным разностям среди ненулевых, поправка Холма по четырём тестам. Для разности средних приведены отдельные 95%-ные бутстрэп-интервалы по целым seed. Тайминг, критерии и окна записаны в [плане](PLAN.md) до моделирования (коммит ad1305d). Те же состояния были ранее исследованы на другом исходе, это дополнительный эксперимент внутри модели.
+RMS is the average square residual response for lags 1-119 in units of initial price change. For positive momentum, the median RMS is 0.0142 with normal reaction and 0.0127 with correction. Strong individual responses significantly increase the average RMS difference. Table p refers to the exact two-sided sign test for paired differences among non-zero, the Holm correction for four tests. For the difference of averages, separate 95% bootstrap intervals for the whole seed are given. Time, criteria and windows are recorded in [plan](PLAN.md) before modeling (committee ad1305d). The same conditions were previously investigated on a different outcome, an additional experiment within the model.
 
-Прямая реакция на предыдущую собственную сделку способствует поздним колебаниям. Они возможны и при отключении этой реакции. Рыночное время и чувствительность опциона продолжают меняться вплоть до экспирации, поэтому вывод относится к отклику на единичную новость в последние два часа конкретной сессии. По этой проверке нельзя установить бесконечную длительность колебаний или отделить роль часов до экспирации от остальных правил модели.
+A direct reaction to a previous trade of its own contributes to late fluctuations. They are also possible when this reaction is turned off. The market time and sensitivity of the option continue to change up to expiry, so the conclusion refers to the response to a single news item in the last two hours of a particular session. By this test, it is impossible to establish the infinite duration of the oscillations or to separate the role of the watch to the expiry from the rest of the rules of the model.
 
-## Проверки и воспроизведение
+## Checks and reproductions
 
-Команды из корня репозитория:
+Commands from the root repository:
 
 ~~~sh
 v5/.venv/bin/python -m unittest discover -s comparison/depth-and-news/h3-impulse
@@ -43,6 +43,6 @@ v5/.venv/bin/python comparison/depth-and-news/h3-impulse/summarize.py
 v5/.venv/bin/python comparison/depth-and-news/h3-impulse/plot.py
 ~~~
 
-Движок сверяется по всем выходам с источником при выключенном эксперименте. На целевой выборке во всех шести ветвях проверяются совпадение состояний на развилке и доходностей до неё, отсутствие новых клиентских и информационных шоков после импульса, фактическое начальное действие шока по формуле клиринга и сохранение денег и акций.
+The engine is checked on all outputs with the source when the experiment is turned off. The target sample in all six branches checks the coincidence of states at the fork and returns before it, the absence of new customer and information shocks after the impulse, the actual initial effect of the clearing formula shock and the preservation of money and stocks.
 
-[График](impulse_decay.png) · [Сводка](summary.csv) · [Парные тесты](paired.csv) · [Оценки по seed](per_seed.csv) · [Кривые по минутам](curves.csv) · [Все минутные траектории](paths.npz). В paths.npz оси returns — seed × правило (observed, filtered) × знак (0, +1, −1) × лаг 0–119.
+[Schedule](impulse_decay.png) · [Summary](summary.csv) · [Pair tests](paired.csv) · [Estimates by seed](per_seed.csv) · [Minute curves](curves.csv) · [All minute paths](paths.npz). In paths.npz, the axis returns - seed × rule (observed, filtered) × sign (0, +1, −1) × lag 0-119.

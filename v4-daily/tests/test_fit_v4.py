@@ -1,3 +1,4 @@
+# AI assistance: OpenAI Codex (https://openai.com/codex/).
 """Train/holdout boundary and locked candidate-selection checks. OpenAI Codex."""
 import tempfile
 import unittest

@@ -19,7 +19,7 @@ COLORS = {"v4": "#186a86", "v5": "#a34127"}
 
 
 def ru(x, _=None):
-    return f"{x:g}".replace(".",",")
+    return f"{x:g}"
 
 
 def load(path):
@@ -42,7 +42,7 @@ def load(path):
 def draw(values,previous,output):
     fig,axes = plt.subplots(1,2,figsize=(12,5.1))
     fig.subplots_adjust(left=.07,right=.985,bottom=.235,top=.82,wspace=.20)
-    fig.suptitle("Глубина рынка и частота стабилизации при положительной гамме",fontsize=15,fontweight="bold",y=.975)
+    fig.suptitle("Market depth and frequency of stabilization with positive gamma",fontsize=15,fontweight="bold",y=.975)
     old_points_plotted = False
     for ax,(version,series) in zip(axes,values.items()):
         left,right = ZOOM[version]
@@ -82,32 +82,32 @@ def draw(values,previous,output):
             i = significant[0]
             align_right = x[i] > (x0+x1)/2
             up = y[i] < y0+.72*(y1-y0)
-            ax.annotate(f"Первая точка с p Холма < 0,05\nD = {ru(x[i])}, доля {ru(round(y[i],1))}%",
+            ax.annotate(f"First Holm-adjusted p < 0.05\nD = {ru(x[i])}, share {ru(round(y[i],1))}%",
                         xy=(x[i],y[i]),xytext=(-9 if align_right else 9,32 if up else -32),
                         textcoords="offset points",ha="right" if align_right else "left",va="center",
                         fontsize=8,color=color,bbox=dict(fc="white",ec="none",alpha=.9,pad=2),
                         arrowprops=dict(arrowstyle="-",color=color,lw=.85),zorder=6)
         else:
-            ax.text(.02,.97,"На этой сетке все p Холма ≥ 0,05",transform=ax.transAxes,
+            ax.text(.02,.97,"All Holm-adjusted p-values ≥ 0.05",transform=ax.transAxes,
                     va="top",fontsize=8,color=color)
         sample = str(int(n[0])) if len(set(n))==1 else f"{int(n.min())}–{int(n.max())}"
-        ax.set_title(f"{version}   ·   {sample} прогонов   ·   прежний ориентир D = {ru(anchor)}",loc="left",fontsize=10.5,fontweight="bold")
+        ax.set_title(f"{version}   ·   {sample} runs   ·   previous reference D = {ru(anchor)}",loc="left",fontsize=10.5,fontweight="bold")
         if len(x)<=9:
             ax.set_xticks(sorted(set(x)|{anchor}))
         else:
             ax.xaxis.set_major_locator(MaxNLocator(nbins=8))
         ax.xaxis.set_major_formatter(FuncFormatter(ru))
         ax.yaxis.set_major_formatter(FuncFormatter(ru))
-        ax.set_xlabel("Глубина рынка, × базовая")
-        ax.set_ylabel("Доля стабилизаций, %")
+        ax.set_xlabel("Market depth (× baseline)")
+        ax.set_ylabel("Pairs with lower RV (%)")
         ax.grid(axis="y",color="#e1e4e6",lw=.6)
         ax.spines[["top","right"]].set_visible(False)
-    handles = [Line2D([],[],ls="",marker="o",mfc="#414852",color="#414852",label="Закрашено при p Холма < 0,05"),
-               Line2D([],[],ls="--",color="#7a677e",label="Прежняя первая значимая глубина")]
+    handles = [Line2D([],[],ls="",marker="o",mfc="#414852",color="#414852",label="Filled markers indicate Holm-adjusted p < 0.05"),
+               Line2D([],[],ls="--",color="#7a677e",label="First significant depth in earlier runs")]
     if old_points_plotted:
-        handles.append(Line2D([],[],ls="",marker="x",color="#322e33",label="Прежние 64 прогона"))
+        handles.append(Line2D([],[],ls="",marker="x",color="#322e33",label="Previous 64 runs"))
     fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,.065),ncols=len(handles),frameon=False,fontsize=8.5)
-    fig.text(.5,.034,"Усы показывают индивидуальные 95%-е интервалы доли. Пунктир по горизонтали — 50%.",
+    fig.text(.5,.034,"Whiskers show pointwise 95% confidence intervals. The dashed line marks 50%.",
              ha="center",fontsize=8.7,color="#434a53")
     output.parent.mkdir(parents=True,exist_ok=True)
     fig.savefig(output,dpi=175,facecolor="white")

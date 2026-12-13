@@ -1,18 +1,18 @@
-# Дневной P&L при обновлении хеджа раз в 5 и 15 минут
+# Daytime P&L update hedge every 5 and 15 minutes
 
-При глубине 1× у дилеров на 15-минутном расписании выше средний P&L, а на 5-минутном меньше разброс дневных результатов. P&L — изменение стоимости денег и акций с учётом расчётов по опционам. Единица — модельные деньги за сессию. Внутри каждой пары зафиксированы внешние шоки, окна памяти агентов и размеры позиций. Три дня после разогрева усредняются внутри каждого из 256 seed.
+At a depth of 1×, dealers have a higher average P&L on a 15-minute schedule, and a smaller range of daily results on a 5-minute schedule. P&L is the change in the value of money and shares, taking into account options calculations. The unit is model money per session. Inside each pair, external shocks, agent memory windows and position sizes are recorded. The three days after heating are averaged within each of the 256 seed.
 
-| Гамма дилеров | Средний P&L группы, 5 → 15 мин | Стандартное отклонение по дням, 5 → 15 мин | Парный выигрыш 15 мин, индивидуальный 95% ДИ |
+| gamma dealers | Average P&L Group, 5 → 15 min | Standard deviation by day, 5 → 15 minutes | Doubles winning 15 minutes, individual 95% CI |
 |---|---:|---:|---:|
-| Отрицательная | −34,02 → −28,75 | 100,37 → 108,78 | +5,27 [1,78; 8,77] |
-| Положительная | −58,00 → −52,91 | 96,93 → 101,57 | +5,09 [2,59; 7,59] |
+| Negative | −34,02 → −28,75 | 100,37 → 108,78 | +5,27 [1,78; 8,77] |
+| Positive | −58,00 → −52,91 | 96,93 → 101,57 | +5,09 [2,59; 7,59] |
 
-При отрицательной гамме и глубине 0,5× средний результат меняет знак (−4,77 → +10,03). При положительной гамме на этой же глубине 15 минут дают и меньший средний убыток, и немного меньший наблюдаемый разброс. Сравнение рисков по дневным стандартным отклонениям описательное.
+With a negative gamma and a depth of 0.5×, the average result changes sign (−4.77 → +10.03). With a positive gamma at the same depth, 15 minutes yield both a smaller average loss and a slightly smaller observed spread. The risk comparison for daily standard deviations is descriptive.
 
-## Остальные участники при 1×
+## The remaining participants 1×
 
-Более медленная половина фундаменталистов в среднем заработала около 13 на участника в день против примерно −2 у быстрой. Парные интервалы разностей широки и включают ноль. Одновременно с реакцией у фундаменталистов меняются величина заявки и постоянное смещение оценки. У чартистов при отрицательной гамме длинная половина периодов опередила короткую на 0,68 при 5 мин и 0,55 при 15 мин. При положительной гамме оценки +0,40 и +0,51; у первой интервал включает ноль, у второй нижняя граница +0,07. Сравнения описательные. Отдельно учтённый случайный поток акций клиентов дал около −190 на группу во всех четырёх случаях.
+The slower half of the fundamentalists, on average, earned about half of their earnings 13 on the day of the event against approximately −2 The fast one. The paired intervals of the differences are wide and include zero. Simultaneously with the reaction, the fundamentalists change the size of the application and the constant shift in the assessment. In chartists with negative gamma, the long half of the periods was ahead of the short by 0.68 at 5 minutes and 0.55 at 15 minutes. With a positive gamma score of +0.40 and +0.51; the first interval includes zero, the second lower limit +0.07. Comparisons are descriptive. A separate random stream of customer shares gave about −190 on the group in all four cases.
 
-[План](PLAN.md) · [Группы](groups.csv) · [Все агенты с их параметрами](individual.csv) · [Половины групп](paired.csv) · [Парные разности расписаний](direct.csv) · [Компоненты клиентского и дилерского P&L](components.csv) · [Дневные портфели](daily.npz).
+[Plan](PLAN.md) · [Groups](groups.csv) · [All agents with their parameters](individual.csv) · [Half of the groups](paired.csv) · [Paired schedule differences](direct.csv) · [Customer and Dealer P&L Components](components.csv) · [Day briefcases](daily.npz).
 
-Команда из корня проекта: `.venv/bin/python comparison/dealer-hedging/agent-pnl/schedules/check_schedules.py`. Требуется дневная панель исходной проверки в родительском каталоге. В каждой строке конфигурации архива указаны глубина, гамма и интервал хеджа; 0 означает фиксированный начальный хедж. В direct.csv разность равна first минус second. Все режимы используют три глубины и оба знака, что даёт 24 конфигурации, включая прежние 0 и 1. На двух seed каждого нового режима все исходные выходы точно совпали с движком расписаний. На всём массиве максимальная абсолютная невязка суммы дневных P&L по 100 агентам — 3,06 × 10⁻⁸ или меньше.
+The team from the root of the project: `.venv/bin/python comparison/dealer-hedging/agent-pnl/schedules/check_schedules.py`. A daily baseline check panel is required in the parent directory. Each line of the archive configuration indicates depth, gamma, and hedge interval; 0 stands for fixed initial hedge. In direct.csv, the difference is first minus second. All modes use three depths and both characters, which gives 24 configurations, including the previous 0 and the previous ones 1. On the two seed of each new mode, all the original outputs exactly matched the schedule engine. On the whole array, the maximum absolute inconsistency of the amount of daily P&L 100 agent — 3.06 × 10⁻⁸ or less.
