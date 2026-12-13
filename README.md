@@ -1,159 +1,335 @@
-# Рынок 0DTE
+# The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market
 
-Kondratev Makar · Charikov Nikita · Velikih Igor
+**Kondratev Makar · Charikov Nikita · Velikih Igor**<br>
+HSE University · Faculty of Computer Science · Financial Mathematics · December 2026
 
-[Как воспроизвести результаты](#как-воспроизвести-результаты) · [Свойства рынка v5](comparison/SPY-market-data/course-validation/README.md) · [Шесть размеров позиции и 36 тестов](comparison/hypothesis-checks/h123-position-size/README.md)
+**[Full report (English)][report-en]** · [Full report (Russian)][pdf-ru] · [Mini report (Russian, 3 pages)][mini] · [Interactive tables (Russian)][latest]
 
-Итоговая модель проекта — [v5 на Блэке–Шоулзе](v5/README.md). Сначала удобно открыть [каталог экспериментов](comparison/README.md). В нём указано, где лежат планы, код, таблицы по сценариям и выводы по каждому вопросу.
+[Reproduce the results](#reproduce-the-results)  ·  [Find an experiment](#report-guide)  ·  [Compare model versions](#model-versions)
 
-| Что искать | Где лежит |
-|---|---|
-| Правила модели, параметры, исходные гипотезы | [Протокол v5](v5/docs/PROTOCOL.md) и [исходные результаты](v5/results/) |
-| Дополнительные проверки сетки измерения | [Сравнение двух выборок по всем фазам](comparison/hedge-frequency-and-rv/h3-phase-cohort-check/README.md) и [границы часовых окон H2](comparison/hypothesis-checks/h2-hour-boundaries/README.md) |
-| Отчёт и рисунки | [Редактируемый отчёт](report/Отчёт.html), [рисунки](report/figures/), [PDF для чтения](output/pdf/Отчёт%20—%20хеджирование%20опционов%200DTE.pdf) |
-| Отчёт на английском | [HTML](report/Report.html), [PDF](output/pdf/0DTE%20Hedging%20Report.pdf), [интерактивная таблица глубин](report/H3-depth.html) |
-| Статистика дополнительных проверок | [Русская версия](report/Tests-ru.html), [английская версия](report/Tests-en.html). Поиск по странице и названию проверки. |
-| Исследование реакции рынка на новости | [Проверка на SPY](comparison/SPY-market-data/news-response-calibration/README.md) |
+Does delta hedging amplify or dampen stock price movements on expiration day? We run two markets with identical news and client orders. In one, dealers rebalance every minute. In the other, they hold their opening hedge until the close.
 
-[Проверка требований и вопросы к защите](report/Проверка%20требований%20v5.md) связывает пункты задания с разделами отчёта, кодом и результатами. В редакции от 13 декабря оба полных отчёта занимают по 51 странице. На стр. 47–48 приведены все 36 тестов шести размеров позиции, на стр. 49–50 — 36 сравнений шага RV, времени расчёта дельты, часовых окон, страйков и исполнения. Полные таблицы дополнительных проверок доступны в HTML-вложениях к PDF. Краткая версия хранится у команды отдельно. [Интерактивная таблица](comparison/hedge-frequency-and-rv/h3-rv-depth/Глубина%20и%20хедж.html) открывается в браузере без подключения к сети.
+**When dealers sold calls (negative gamma)**, rebalancing raised daily realized volatility (RV) by 0.07022 percentage points in the shallow market and 0.00815 in the deep market. **When dealers bought calls (positive gamma)**, rebalancing reduced daily RV in just 1 of 64 paired scenarios at baseline depth.
 
-| Где читать | Что сверить |
-|---|---|
-| Стр. 12 | [Исходные результаты H1–H3](v5/results/tests.json) |
-| Стр. 14–17 · H1 | [Повтор одной ленты заявок](comparison/hypothesis-checks/six-defense-checks/01-replay/README.md), [промежуточные глубины](comparison/hypothesis-checks/six-defense-checks/01-replay/intermediate-depths/README.md), [лимит цены](comparison/hypothesis-checks/four-market-checks/03-execution/README.md), [уход ликвидности](comparison/hypothesis-checks/four-market-checks/01-depth/README.md) |
-| Стр. 18–20 · H2 | [Время до экспирации](comparison/hypothesis-checks/h2-expiry-clock/README.md), [страйки](comparison/hypothesis-checks/four-market-checks/02-strikes/README.md), [сезонность](comparison/hypothesis-checks/h2-news-seasonality/README.md), [границы часа](comparison/hypothesis-checks/h2-hour-boundaries/README.md) |
-| Стр. 21–28 · H3 | [Цена расчёта дельты](comparison/hedge-frequency-and-rv/h3-current-auction/README.md), [развороты](comparison/hedge-frequency-and-rv/h3-reversal-contribution/README.md), [шаг RV](comparison/hypothesis-checks/h3-rv-report-check/README.md), [состав участников](comparison/hypothesis-checks/agent-population-behavior/README.md) |
-| Стр. 33–39 · А | [Сверка с курсом](comparison/SPY-market-data/course-validation/README.md), [объединённые дневные оценки](comparison/SPY-market-data/daily-stylized-facts/README.md), [калибровка по SPY](comparison/hypothesis-checks/spy-recalibrated/README.md) |
-| Стр. 40–45 · Б | [Глубина, частота хеджа и шаг RV](comparison/hedge-frequency-and-rv/h3-schedule-grid-replication/README.md), [смешанные позиции](comparison/dealer-hedging/mixed-dealer-gamma/README.md), [финансовый результат](comparison/dealer-hedging/agent-pnl/README.md) |
-| Стр. 46–51 · В | [Первые пять размеров для H1](comparison/hypothesis-checks/h1-position-size/README.md), [шесть размеров для H1–H3](comparison/hypothesis-checks/h123-position-size/README.md), [дополнительные парные проверки](comparison/hypothesis-checks/six-defense-checks/README.md) |
+## Main results
 
-## Как воспроизвести результаты
+The **hedging effect** is RV with rebalancing minus RV with the opening hedge held fixed. A positive value means higher volatility. Depth is measured relative to the baseline market (1×). All three tests use one-minute returns.
 
-Все команды выполняются из корня репозитория. Для проверки сохранённых результатов достаточно Python 3.12 и пакетов из [v5/requirements.txt](v5/requirements.txt). После установки зависимостей доступ к сети нужен только при повторной загрузке исходных котировок.
+| Hypothesis | What we tested | Estimate | Decision |
+| :--- | :--- | ---: | :--- |
+| **H1&nbsp;·&nbsp;Depth** | Is the daily effect for call sellers larger at 0.5× depth than at 2× depth? | **+0.0621&nbsp;pp** | Supported |
+| **H2&nbsp;·&nbsp;Close** | For call sellers, does the gap between 0.5× and 2× widen from the penultimate hour to the final hour? | **+0.0367&nbsp;pp** | Supported |
+| **H3&nbsp;·&nbsp;Long&nbsp;γ** | For call buyers at 1× depth, does rebalancing reduce daily RV in more than half of the pairs? | **1 of 64** | Not&nbsp;supported |
 
-### 1. Проверить сохранённые данные
+*pp = percentage points of volatility. H2 compares the depth gap in the hedging effect at 15:00–16:00 with the same gap at 14:00–15:00, New York time. It does not rank the hours by volatility.*
 
-Команды для macOS и Linux. В Windows PowerShell для создания окружения используйте `py -3.12 -m venv v5/.venv`, для активации — `.\v5\.venv\Scripts\Activate.ps1`.
+[Study protocol](v5/docs/PROTOCOL.md) · [Paired observations](v5/results/replications.csv) · [Estimates at all five depths](v5/results/sensitivity.csv) · [Test statistics, intervals and adjusted p-values](v5/results/tests.json)
 
-~~~sh
+<details>
+<summary><strong>What can change the result?</strong></summary>
+
+A shallow market amplifies the price impact of any given order. Whether that order adds to volatility depends on its direction relative to the other orders in the auction.
+
+- **Changing execution can reverse the depth effect.** In a separate 256-pair experiment, the H1 estimate moved from +0.0629 pp with full execution to −0.0197 pp with a price limit and a spread. A spread alone left the estimate unchanged. [Execution results](comparison/hypothesis-checks/four-market-checks/03-execution/hypotheses.csv)
+- **Changing the measurement interval can reverse the conclusion for call buyers.** At 1× depth with minute-by-minute hedging, daily RV fell in **6 of 256** pairs using one-minute returns and in **234 of the same 256** using five-minute returns. We averaged the five-minute RV estimates over all starting offsets. A price move and its reversal can cancel within a five-minute return. [Sampling results](comparison/hypothesis-checks/h3-rv-report-check/hypotheses.csv)
+
+These follow-up experiments use separate scenario sets. The original H3 decision applies to the 64 pairs and one-minute returns specified in the protocol.
+
+</details>
+
+## How the market works
+
+The [v5 simulator](v5/market.py) runs a single-price auction every minute. **40 fundamentalists** respond to public news and deviations from fundamental value, **20 chartists** follow recent trends, **20 clients** submit random stock orders and **20 dealers** hedge European calls that expire the same day (0DTE).
+
+The strike equals the stock price at the open. A dealer with signed call exposure *n* targets **−nΔ** shares, where Δ measures how the call price responds to a change in the stock price. The dealer computes the Black–Scholes delta using the previous auction price, an updated variance estimate and the time left to expiry. After a price increase, call sellers generally buy shares to hedge, while call buyers sell. Those orders enter the next auction and can affect the next price.
+
+| Design choice | Baseline v5 |
+| :--- | :--- |
+| Dealer position | ±650 units of the underlying across all 20 dealers |
+| Market depth | 0.5×, 0.75×, 1×, 1.5× and 2× the baseline slope of fundamentalist demand |
+| Paired design | 64 independent seeds × 5 depths × 2 position signs × 2 hedge rules |
+| Trading time | Four 390-minute sessions per run. Discard the first and average the remaining three within each seed. |
+| Volatility | RV (%) = 100 × √(Σ r²), where *r* is a log return within the selected window. No annualization. |
+| Inference | One-sided paired t-tests for H1 and H2, an exact one-sided sign test for H3 and a Holm correction across all three at 5%. |
+
+**Each independent observation corresponds to one random seed.** The 20 configurations within a seed share external shocks. Trading days and sampling offsets within a run also share a price history. The 1,280 rows in the baseline file therefore yield 64 independent observations per hypothesis.
+
+<details>
+<summary><strong>How well does v5 match SPY?</strong></summary>
+
+We estimated the baseline return scale and intraday activity profile from SPY in July–September 2022. In a separate April–June 2023 comparison, absolute returns exceeded three within-day standard deviations in 1.14% of simulated minutes without options and 1.11% of SPY minutes. The model overstated average daily RV (0.934% versus 0.588%). Dealer positions and market depth are experimental inputs. These simulations cannot establish how much of SPY volatility real dealers caused. [Calibration](comparison/SPY-market-data/news-response-calibration/README.md) · [Validation data](comparison/SPY-market-data/news-response-calibration/results/validation.csv) · [Annual diagnostics](comparison/SPY-market-data/course-validation/summary.csv)
+
+</details>
+
+<a name="как-воспроизвести-результаты"></a>
+
+## Reproduce the results
+
+Run the commands from the **repository root** with **Python 3.12**. The baseline uses [saved calibration inputs](v5/data/) and checks their hashes in [settings.py](v5/settings.py). Once the [Python dependencies](v5/requirements.txt) are installed, the baseline and the checks below run offline.
+
+### 1. Set up Python
+
+On macOS or Linux, run the following commands.
+
+```sh
 python3.12 -m venv v5/.venv
 source v5/.venv/bin/activate
 python -m pip install -r v5/requirements.txt
+```
+
+<details>
+<summary>Windows PowerShell setup</summary>
+
+```powershell
+py -3.12 -m venv v5/.venv
+.\v5\.venv\Scripts\Activate.ps1
+python -m pip install -r v5/requirements.txt
+```
+
+</details>
+
+### 2. Verify the saved results
+
+```sh
 python -m unittest discover -s v5/tests -t v5
 python comparison/SPY-market-data/course-validation/check_results.py
-~~~
+python comparison/hypothesis-checks/h123-position-size/verify.py
+```
 
-[Скрипт проверки](comparison/SPY-market-data/course-validation/check_results.py) читает сохранённые траектории и парные наблюдения. Он пересчитывает дневные показатели, куртозис 21-дневных сумм, связь объёма с RV и границы полосы автокорреляций. Затем сверяет оценки, статистики, доверительные интервалы и поправку Холма для трёх исходных тестов, шести повторных проверок и пяти размеров позиции. Успешная сверка заканчивается строкой `OK: 252 and 2,305 sessions, 3 + 6 + 5 paired tests, confidence intervals and Holm decisions.`
+| Check | Expected result |
+| :--- | :--- |
+| [v5 unit tests](v5/tests/) | 17 tests pass, including hedge direction, clearing and portfolio accounting. |
+| [Market diagnostics](comparison/SPY-market-data/course-validation/check_results.py) | Recomputes statistics for 252 and 2,305 sessions, the three baseline tests, six shock checks and five H1 position sizes. |
+| [Position sensitivity](comparison/hypothesis-checks/h123-position-size/verify.py) | Reconstructs 36 tests from 1,536 paired observations and checks 640 earlier H1 contrasts. |
 
-### 2. Повторить исходный эксперимент v5
+### 3. Rerun the baseline
 
-[Протокол](v5/docs/PROTOCOL.md) фиксирует H1–H3. [market.py](v5/market.py) обновляет состояние участников, определяет цену клиринга и выполняет расчёты по коллу. [settings.py](v5/settings.py) читает параметры калибровки. Прогоны выполняет [experiment.py](v5/experiment.py), статистические тесты — [inference.py](v5/inference.py).
-
-~~~sh
+```sh
 python v5/experiment.py --output reproduction/v5
-~~~
+```
 
-Новые результаты появятся в `reproduction/v5/`. Оригиналы находятся в [v5/results](v5/results/). Для проверки нужны [наблюдения по сценариям](v5/results/replications.csv), [тесты и интервалы](v5/results/tests.json) и [эффекты на пяти глубинах](v5/results/sensitivity.csv).
+[experiment.py](v5/experiment.py) runs the paired markets and [inference.py](v5/inference.py) computes the tests. The command writes to `reproduction/v5/` and leaves the [published results](v5/results/) intact. Compare `tests.json` with the [main results](#main-results) above. Use `replications.csv` to trace a single seed and `sensitivity.csv` to inspect each depth.
 
-| Проверка | Что должно получиться |
-|---|---|
-| H1. Прибавка к дневной RV на 0,5× минус прибавка на 2× при −γ | +0,0621 п.п. |
-| H2. Та же разность глубин для изменения эффекта к последнему часу | +0,0367 п.п. |
-| H3. Доля пар со снижением дневной RV при +γ и 1× | 1 из 64 |
+<details>
+<summary>Reconstruct H1, H2 and H3 from one seed</summary>
 
-У каждой конфигурации 100 участников и четыре сессии по 390 минут. Первая сессия исключена. Внутри каждого сценария сравниваем рынки с общими внешними шоками. Единица наблюдения для теста — сценарий после усреднения трёх сессий. При уровне 5% с поправкой Холма H1 и H2 получили поддержку. Гипотеза H3 не подтвердилась.
+Filter [replications.csv](v5/results/replications.csv) to `seed = 20261122`. At each depth and gamma sign, subtract the `dynamic = 0` row from the `dynamic = 1` row. The file already averages over the three measured sessions.
 
-### 3. Повторить дополнительные эксперименты
+| Test | Column and position | Contribution from this seed |
+| :--- | :--- | :--- |
+| H1 | `day`, short calls | 0.19481 − 0.01548 ≈ **+0.17933 pp** across 0.5× and 2× |
+| H2 | `hour_change`, short calls | 0.07236 − (−0.00588) ≈ **+0.07824 pp** across the same depths |
+| H3 | `day`, long calls at 1× | +0.10316 pp, so this pair contributes **zero** to the count of reductions |
 
-[План проверки рынка](comparison/SPY-market-data/course-validation/PLAN.md) · [Результаты по лекциям 11–12](comparison/SPY-market-data/course-validation/README.md) · [Проверка H1 при пяти размерах позиции](comparison/hypothesis-checks/h1-position-size/README.md)
+For H1 and H2, average the 64 seed-level contrasts. For H3, count negative differences among nonzero pairs. There were no ties in the baseline.
 
-| Серия | Номера сценариев включительно | Результаты |
-|---|---|---|
-| Исходная v5, 64 пары | 20261122–20261185 | [H1–H3](v5/results/tests.json) |
-| 252 сессии в каждом из 64 годовых прогонов | 87000000–87000063 | [Дневные оценки](comparison/SPY-market-data/course-validation/summary.csv), [по сценариям](comparison/SPY-market-data/course-validation/by_seed.csv), [лаги 1–20](comparison/SPY-market-data/course-validation/autocorrelation.csv), [минутные показатели](comparison/SPY-market-data/course-validation/minute_summary.csv) |
-| Изменение распределения новостей и дневного масштаба, те же 64 пути | 87000000–87000063 | [Контрольные траектории](comparison/SPY-market-data/course-validation/controls.npz), [парные изменения](comparison/SPY-market-data/course-validation/paired_changes.csv) |
-| Повтор H1–H3 при двух режимах внешних шоков | 113700000–113700063 | [Пары](comparison/SPY-market-data/course-validation/hedge_pairs.csv), [шесть тестов](comparison/SPY-market-data/course-validation/hedge_tests.json) |
-| H1 при пяти размерах позиции, 128 общих сценариев | 113710000–113710127 | [План и расчёт](comparison/hypothesis-checks/h1-position-size/README.md), [640 строк](comparison/hypothesis-checks/h1-position-size/pairs.csv), [итоги](comparison/hypothesis-checks/h1-position-size/summary.csv) |
-| H1–H3 при шести размерах позиции, по 128 сценариев в A и B | 113710000–113710127 и 113730000–113730127 | [План](comparison/hypothesis-checks/h123-position-size/PLAN.md), [1 536 строк](comparison/hypothesis-checks/h123-position-size/pairs.csv), [36 тестов](comparison/hypothesis-checks/h123-position-size/summary.csv) |
-| 32 независимых пути по 2 305 сессий | 113720000–113720031 | [Дневные доходности](comparison/SPY-market-data/course-validation/long_paths.npz), [сравнение с учебным рядом](comparison/SPY-market-data/course-validation/length_summary.csv) |
+</details>
 
-Следующие команды заново создают данные в каталогах экспериментов. Запускайте их в чистой копии, если хотите сохранить предыдущие расчёты.
+## Report guide
 
-~~~sh
+Download the [latest interactive tables][latest] and open the HTML file in a browser. The three tabs cover call buyers, call sellers and a mix of both. The tool works offline.
+
+The published [English PDF][report-en] (`output/pdf/0DTE Hedging Report.pdf`) includes two offline attachments. **H3-depth.html** explores 40 market depths. **Tests-en.html** contains 3,877 rows in 33 searchable tables. If your PDF viewer hides attachments, download the [depth explorer][depth-en] or the [statistical tables][tests-en] and open the HTML file in a browser.
+
+| Report pages | Question | Code and evidence |
+| :--- | :--- | :--- |
+| 3–12 | How do the model and baseline tests work? | [Model](v5/README.md) · [Rules and hypotheses](v5/docs/PROTOCOL.md) · [Results](v5/results/tests.json) |
+| 14–17 | How much of H1 follows from the auction rule? | [Identical order replay][replay] · [Intermediate depths][intermediate] · [Execution limits][execution] · [Liquidity withdrawal][liquidity] |
+| 18–20 | Why does the effect change near expiry? | [Time to expiry][expiry] · [Strike dispersion][strikes] · [News seasonality][seasonality] · [Hour boundaries][boundaries] |
+| 21–28 | When does long gamma stabilize prices? | [Delta timing][delta] · [Reversals][reversals] · [Sampling interval][sampling] · [Dealer schedules][schedules] · [Agent mix][agents] |
+| 30–31 | Which conclusions survive the checks? | [Conclusions and references][report-en] · [Figure scripts](report/figures/code/) |
+| 33–39 | How closely does the model match SPY? | [Course diagnostics][course] · [Pooled returns][daily] · [Minute data][minute] · [Holdout check][holdout] · [Recalibration][recalibration] |
+| 40–45 | What changes across trading rules and portfolios? | [Depth and frequency][grid] · [Mixed dealer positions][mixed] · [Price paths][prices] · [Agent P&L][pnl] |
+| 46–51 | Where are the additional statistical tests? | [Five sizes for H1][size5] · [Six sizes for H1–H3][size6] · [Market conditions][conditions] · [Paired checks][paired] |
+
+Pages 47–48 report 36 position-size tests. Pages 49–50 report another 36 comparisons of RV sampling, delta timing, hour boundaries, news profiles, strikes and execution. The [experiment index](comparison/README.md) links to the plans, scripts and paired data. Individual study notes are primarily in Russian.
+
+<details>
+<summary>Scenario IDs and source tables</summary>
+
+The ranges below are inclusive. Reusing a seed across configurations preserves pairing.
+
+| Experiment | Seed range | Data |
+| :--- | :--- | :--- |
+| Baseline v5 | 20261122–20261185 | [64 scenarios](v5/results/replications.csv) · [Five depths](v5/results/sensitivity.csv) |
+| Hedge schedules and RV sampling | 48000000–48000255 | [Grid][grid-summary] · [Pairs][grid-pairs] · [Direct comparisons][grid-direct] · [Two-cohort check][cohorts] |
+| 64 paths of 252 sessions | 87000000–87000063 | [Daily statistics][daily-summary] · [By seed][by-seed] · [Lags 1–20][acf] · [Minute statistics][minute-summary] |
+| News distribution and daily activity | Same 64 paths | [Controls][controls] · [Paired changes][changes] |
+| Two alternative shock specifications | 113700000–113700063 | [Pairs][shock-pairs] · [Six tests][shock-tests] |
+| Five position sizes for H1 | 113710000–113710127 | [640 observations][size5-pairs] · [Results][size5-summary] |
+| Six position sizes for H1–H3 | A · 113710000–113710127<br>B · 113730000–113730127 | [Plan][size6-plan] · [1,536 observations][size6-pairs] · [36 tests][size6-summary] |
+| 32 paths of 2,305 sessions | 113720000–113720031 | [Returns][long-paths] · [Course comparison][length] |
+
+The six-size study fixes aggregate dealer exposure at 325, 487.5, 650, 812.5, 975 or 1,300 underlying units. Panel A reuses the earlier five sizes and adds 812.5. Panel B uses a new set of seeds. After the Holm correction over 36 tests, H1 and H2 each received support in all 12 settings. H3 received support in none.
+
+</details>
+
+<details>
+<summary>Rerun the sensitivity experiments and SPY diagnostics</summary>
+
+These scripts write into their study folders. Use a separate copy to preserve existing results. The [validation plan][course-plan] covers the comparisons with Lectures 11–12.
+
+```sh
 python comparison/hypothesis-checks/h1-position-size/run.py
 python comparison/hypothesis-checks/h123-position-size/run.py
 python comparison/hypothesis-checks/h123-position-size/verify.py
+```
+
+The repository includes [annual paths][annual] and [pooled statistics][pooled]. To regenerate them first, follow the [daily data instructions][daily]. Averaging kurtosis across 64 paths gives 4.26. Pooling all daily returns first gives 4.46.
+
+```sh
 python comparison/SPY-market-data/course-validation/run.py
 python comparison/SPY-market-data/course-validation/summarize.py
 python comparison/SPY-market-data/course-validation/intraday.py
 python comparison/SPY-market-data/course-validation/length_check.py
 python comparison/SPY-market-data/course-validation/check_results.py
-~~~
+```
 
-Подготовленные [годовые пути](comparison/SPY-market-data/daily-stylized-facts/daily.npz) уже входят в репозиторий. Для повторной генерации путей и [объединённых оценок](comparison/SPY-market-data/daily-stylized-facts/summary.csv) выполните [инструкцию для дневных данных](comparison/SPY-market-data/daily-stylized-facts/README.md#воспроизведение) до запуска годовой проверки. Средний куртозис по 64 годовым путям равен 4,26, куртозис объединённых дневных доходностей равен 4,46.
+`summarize.py` and `intraday.py` need the original SPY minute series. If the local cache is empty, the scripts download the data and verify the SHA-256 digest. [Data coverage][coverage] lists the sample dates and excluded sessions. The S&P 500 comparison uses [saved course statistics][course-data] by default. To use the original Seminar 11 file, pass `--stockdata /path/to/stockdata.csv` to `summarize.py`.
 
-Для `summarize.py` и `intraday.py` нужен исходный минутный ряд SPY. При отсутствии локальной копии скрипты загружают его и проверяют SHA-256. [Период и исключённые сессии](comparison/SPY-market-data/course-validation/coverage.json) зафиксированы отдельно. Для S&P 500 по умолчанию используются [агрегаты учебного файла](comparison/SPY-market-data/course-validation/course_reference.json). Если доступен оригинал из семинара 11, передайте `summarize.py` аргумент `--stockdata /путь/к/stockdata.csv`.
+For related experiments, see [news response speed and amplitude][news], [hedge frequency versus sampling][frequency] and the [256-pair follow-up][sampling].
 
-### 4. Найти данные конкретного опыта
+</details>
 
-| Вопрос | Код, данные и методика |
-|---|---|
-| Как менялась реакция на новости и как рынок сравнивали со SPY? | [Калибровка](comparison/SPY-market-data/news-response-calibration/README.md), [минутные данные проверки](comparison/SPY-market-data/news-response-calibration/results/validation.csv) |
-| Что меняется при расчёте дельты по текущей цене? | [Текущий аукцион](comparison/hedge-frequency-and-rv/h3-current-auction/), [вклад разворотов](comparison/hedge-frequency-and-rv/h3-reversal-contribution/), [синхронность сделок](comparison/hedge-frequency-and-rv/h3-current-schedule-phases/) |
-| Как связаны глубина, частота хеджа и шаг RV? | [Сводка](comparison/hedge-frequency-and-rv/h3-schedule-grid-replication/summary.csv), [пары](comparison/hedge-frequency-and-rv/h3-schedule-grid-replication/pairs.csv), [прямые сравнения](comparison/hedge-frequency-and-rv/h3-schedule-grid-replication/direct.csv), [интерактивная таблица для браузера](comparison/hedge-frequency-and-rv/h3-rv-depth/Глубина%20и%20хедж.html) |
-| Где сверить контрасты и интервалы? | [Шаг RV](comparison/hypothesis-checks/h3-rv-report-check/), [рыночные условия](comparison/hypothesis-checks/four-market-checks/), [механизм хеджа](comparison/hypothesis-checks/six-defense-checks/), [состав участников](comparison/hypothesis-checks/agent-population-behavior/) |
-| Как измерены расхождение цен и финансовый результат? | [Траектории цен](comparison/dealer-hedging/h3-price-paths/), [P&L участников](comparison/dealer-hedging/agent-pnl/) |
-| Что меняется при другой калибровке? | [Минутные показатели](comparison/SPY-market-data/minute-moment-calibration/), [отложенная проверка](comparison/SPY-market-data/intraday-holdout-check/), [повтор гипотез](comparison/hypothesis-checks/spy-recalibrated/) |
+<details>
+<summary>Regenerate the seven figures and supplementary tables</summary>
 
-Остальные проверки собраны в [каталоге экспериментов](comparison/README.md). В каталогах отдельных серий указаны контрольные режимы, планы, команды и исходные таблицы.
+Run the following commands from the root with the v5 environment active. They use saved results and do not simulate new markets.
 
-### 5. Построить графики и собрать PDF
+```sh
+python report/figures/code/english_assets.py
+python report/supplementary_tests.py
+```
 
-Семь рисунков строятся из сохранённых таблиц. Запустите команды из корня проекта в окружении v5. Результаты сохраняются в [report/figures](report/figures/).
+The first command builds all seven English figures and the standalone depth explorer. The second generates the two searchable HTML supplements. To regenerate the seven figures with Russian labels, run the four plot scripts directly.
 
-| Номера | Что показывает рисунок | Команда |
-|---|---|---|
-| 1 и 2 | Чувствительность к глубине и частота снижений RV | `python report/figures/code/figures.py` |
-| 3 и 5 | Синхронность сделок и автокорреляции | `python report/figures/code/figures_validation.py` |
-| 4 | Дневной контраст H1 и его изменение между последними двумя часами для H2 | `python report/figures/code/figures_robustness.py` |
-| 6 и 7 | Расхождение цен и остановка хеджа | `python report/figures/code/figures_price.py` |
+```sh
+python report/figures/code/figures.py
+python report/figures/code/figures_validation.py
+python report/figures/code/figures_robustness.py
+python report/figures/code/figures_price.py
+```
 
-Для сборки PDF из [русского](report/Отчёт.html) и [английского](report/Report.html) исходников нужны Node.js, Playwright, pdf-lib и Chromium. В активированном окружении v5 из корня проекта можно обновить английские рисунки, интерактивную таблицу и статистические приложения по сохранённым данным без новых прогонов рынка. В каждом полном PDF два HTML-вложения на языке отчёта.
+| Figures | What they show | Source |
+| :--- | :--- | :--- |
+| 1 and 2 | The hedging effect at five depths and the frequency of RV reductions | [figures.py](report/figures/code/figures.py) |
+| 3 and 5 | Dealer synchronization and return autocorrelations | [figures_validation.py](report/figures/code/figures_validation.py) |
+| 4 | The H1 daily contrast and the H2 change between the final two hours | [figures_robustness.py](report/figures/code/figures_robustness.py) |
+| 6 and 7 | Price divergence and the effect of stopping hedge updates | [figures_price.py](report/figures/code/figures_price.py) |
 
-~~~sh
+</details>
+
+<details>
+<summary>Verify the printed tables or rebuild the full PDF</summary>
+
+To verify both manuscripts in the current checkout, run `python report/printed_tests.py` and `python report/check_results.py`. To rebuild the PDFs here, first regenerate the figures in both languages and the HTML supplements as described above.
+
+To reproduce the original release with all assets included, open the [complete source snapshot][snapshot] at commit `7412371` and choose **Code → Download ZIP**. Extract it and run the commands from the extracted root with the Python environment active. The snapshot includes both HTML manuscripts, the typesetting assets and the PDF builder. PDF generation also requires Node.js, Playwright, pdf-lib and Chromium.
+
+```sh
 python report/figures/code/english_assets.py
 python report/supplementary_tests.py
 python report/printed_tests.py
-python comparison/hypothesis-checks/h123-position-size/verify.py
 python report/check_results.py
 npm install --no-save playwright pdf-lib
 npx playwright install chromium
-node report/build_pdf.cjs --full
 node report/build_pdf.cjs --english
-~~~
+```
 
-Для локального Chrome можно задать переменную `CHROME_BIN` с путём к исполняемому файлу. [Сборщик](report/build_pdf.cjs) записывает PDF в `output/pdf/`.
+`printed_tests.py` compares 36 follow-up results against the two manuscripts. `check_results.py` checks the baseline, market diagnostics, 36 position-size tests and 1,280 depth cells in both languages. The builder checks pagination, internal links, page overflow and the interactive depth selector before writing to `output/pdf/`.
 
-## Как команда использовала ИИ
+Use `node report/build_pdf.cjs --full` for the Russian PDF. With no flag, the builder also defaults to Russian. To use an existing Chrome installation, set `CHROME_BIN` to its executable path. The optional `--short` and `--both` modes require a separate short-report manuscript maintained by the team.
 
-Участники команды определили правила рынка, порядок событий на аукционе и проверяемые гипотезы. На каждом этапе разные участники ставили [OpenAI Codex](https://openai.com/codex/) конкретные задачи по реализации отдельных частей, запускали код, сопоставляли поведение симулятора с формулами и уточняли задания при отладке. Проверки знака хеджа, порядка исполнения и учёта позиций находятся в [v5/tests](v5/tests/). После расчёта экспериментов команда проверяла парные данные и интерпретировала результаты. Codex также помогал готовить графики, текст и перевод. Подробнее о процессе на стр. 10 обоих отчётов.
+[English source][source-en] · [Russian source][source-ru] · [Russian PDF][pdf-ru] · [Russian statistical tables][tests-ru] · [Russian depth explorer][depth-ru] · [Course requirements and defence notes][notes]
 
-В исходных программах указано участие Codex. В зафиксированных версиях [рыночного механизма](v5/market.py) и [параметров](v5/settings.py) сохранены исходные заголовки с названием инструмента и контрольные суммы. Интерактивную [таблицу глубин](comparison/hedge-frequency-and-rv/h3-rv-depth/Глубина%20и%20хедж.html) создаёт [скрипт с атрибуцией](comparison/hedge-frequency-and-rv/h3-rv-depth/view.py).
+</details>
 
-## Проверка локальных версий отчёта
+## Model versions
 
-Из корня проекта после установки [зависимостей v5](v5/requirements.txt) запустите `v5/.venv/bin/python report/check_results.py`. Скрипт проверяет дневные показатели, пересчитывает исходные тесты и сверяет 36 строк приложения и 1 280 ячеек таблицы глубин на обоих языках. Скрипт `comparison/hypothesis-checks/h123-position-size/verify.py` независимо восстанавливает 36 результатов из парных данных. Скрипт `report/printed_tests.py` сверяет ещё 36 сравнений на стр. 49–50 обоих отчётов с исходными результатами. В каждом из приложений `Tests-ru.html` и `Tests-en.html` доступно 3 877 строк в 33 таблицах. Для описательных расчётов без формального теста приведены оценки и имеющиеся интервалы.
+| Version | What changed |
+| :--- | :--- |
+| [v2](v2/support/stage.py) | Dealers keep the opening hedge fixed. The `v2-static` snapshot supplies the control. |
+| [v3](v3/README.md) | The `v3-study` experiment introduces dynamic delta hedging. |
+| [v4-daily](v4-daily/README.md) | Volatility varies across days. Minute-level news shocks remain Gaussian. |
+| [v4](v4/README.md) | Training data determine the distribution of minute-level news shocks. |
+| [v5](v5/README.md) | Prices respond faster to public news. The model repeats H1–H3 and compares results with frozen v4 estimates. |
 
-Флаг `--english` собирает английский отчёт, без флага собирается полный русский. Флаги `--short` и `--both` требуют отдельного локального исходника краткой версии. Сборщик проверяет номера страниц, внутренние ссылки, границы вёрстки и выбор глубины в HTML.
+Each version includes its own code, inputs and dependencies. Follow the instructions in the relevant version directory. To compare the saved releases, return to the repository root and run the following commands after step 3, which creates the output directory.
 
-## Самостоятельные выпуски
+```sh
+python comparison/compare.py v3/results v4-daily/results v4/results reproduction/contrasts.csv
+python v5/support/compare_releases.py --output reproduction/v4-v5.csv
+```
 
-- [v2](v2/support/stage.py) — версия с фиксированным начальным хеджем из снимка v2-static.
-- [v3](v3/README.md) — исходный эксперимент с динамическим хеджем, результаты соответствуют тегу v3-study.
-- [v4-daily](v4-daily/README.md) — ежедневный режим волатильности, гауссовские минутные новости.
-- [v4](v4/README.md) — семейство минутных шоков выбирается на обучающих данных.
-- [v5](v5/README.md) — ускоренный учёт публичной новости, повтор H1–H3 и парное сравнение с v4 без перенастройки.
+[Published v3 and v4 comparisons](comparison/contrasts.csv) · [Paired v4 and v5 results](v5/results/comparison.csv)
 
-Каждая версия содержит свой код, агрегаты, параметры, зависимости и результаты. Её папку можно скопировать отдельно. В полном дереве проекта команды из README выпуска выполняются внутри соответствующей папки, например после `cd v3`. Внешние сырые минутные ряды загружаются только для повторной подготовки данных. Сборка межверсионной таблицы выполняется отдельно и не входит в запуск ни одного движка.
+## Use of AI
 
-Итоговый [отчёт в PDF](output/pdf/Отчёт%20—%20хеджирование%20опционов%200DTE.pdf) включает [сравнение частоты хеджа и шага измерения RV](comparison/hedge-frequency-and-rv/h3-rv-sampling/README.md), [проверку роли срока в H2](comparison/hypothesis-checks/h2-expiry-clock/README.md) и [парные сравнения скорости и амплитуды новостей](comparison/depth-and-news/h3-factorial/README.md). В обновлённой редакции основные результаты собраны в [панели RV и парных цен](comparison/dealer-hedging/h3-price-paths/README.md) и [проверке H1–H3 на 256 сценариях](comparison/hypothesis-checks/h3-rv-report-check/README.md).
+The team defined the market rules, the order of events in each auction and the hypotheses. At each stage, team members gave [OpenAI Codex](https://openai.com/codex/) specific implementation tasks, ran the resulting code, compared its behavior with the formulas and refined the instructions while debugging. The team checked the paired observations and interpreted the results. Codex also assisted with figures, drafting and translation.
+
+Page 10 of the report describes this process. The source files credit Codex where used. The [market engine](v5/market.py), [parameter loader](v5/settings.py) and [depth explorer generator](comparison/hedge-frequency-and-rv/h3-signed-rv-depth/build_view.py) retain their attribution. The parameter loader validates the saved calibration files by SHA-256. The [tests](v5/tests/) check hedge direction, execution order and portfolio accounting.
+
+[mini]: output/pdf/%D0%9C%D0%B8%D0%BD%D0%B8-%D0%BE%D1%82%D1%87%D1%91%D1%82%200DTE.pdf
+[latest]: output/H3-depth.html
+[report-en]: output/pdf/0DTE%20Hedging%20Report.pdf
+[depth-en]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/H3-depth.html
+[tests-en]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/Tests-en.html
+[tests-ru]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/Tests-ru.html
+[source-en]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/Report.html
+[source-ru]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/%D0%9E%D1%82%D1%87%D1%91%D1%82.html
+[pdf-ru]: output/pdf/%D0%9E%D1%82%D1%87%D1%91%D1%82%20%E2%80%94%20%D1%85%D0%B5%D0%B4%D0%B6%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BE%D0%BF%D1%86%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%200DTE.pdf
+[notes]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9%20v5.md
+[snapshot]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/tree/74123711f074bb8bb34822b93cec875a5f30027a
+[depth-ru]: comparison/hedge-frequency-and-rv/h3-rv-depth/%D0%93%D0%BB%D1%83%D0%B1%D0%B8%D0%BD%D0%B0%20%D0%B8%20%D1%85%D0%B5%D0%B4%D0%B6.html
+[replay]: comparison/hypothesis-checks/six-defense-checks/01-replay/README.md
+[intermediate]: comparison/hypothesis-checks/six-defense-checks/01-replay/intermediate-depths/README.md
+[execution]: comparison/hypothesis-checks/four-market-checks/03-execution/README.md
+[liquidity]: comparison/hypothesis-checks/four-market-checks/01-depth/README.md
+[expiry]: comparison/hypothesis-checks/h2-expiry-clock/README.md
+[strikes]: comparison/hypothesis-checks/four-market-checks/02-strikes/README.md
+[seasonality]: comparison/hypothesis-checks/h2-news-seasonality/README.md
+[boundaries]: comparison/hypothesis-checks/h2-hour-boundaries/README.md
+[sampling]: comparison/hypothesis-checks/h3-rv-report-check/README.md
+[agents]: comparison/hypothesis-checks/agent-population-behavior/README.md
+[recalibration]: comparison/hypothesis-checks/spy-recalibrated/README.md
+[conditions]: comparison/hypothesis-checks/four-market-checks/README.md
+[paired]: comparison/hypothesis-checks/six-defense-checks/README.md
+[size5]: comparison/hypothesis-checks/h1-position-size/README.md
+[size6]: comparison/hypothesis-checks/h123-position-size/README.md
+[delta]: comparison/hedge-frequency-and-rv/h3-current-auction/README.md
+[reversals]: comparison/hedge-frequency-and-rv/h3-reversal-contribution/README.md
+[schedules]: comparison/hedge-frequency-and-rv/h3-current-schedule-phases/README.md
+[grid]: comparison/hedge-frequency-and-rv/h3-schedule-grid-replication/README.md
+[cohorts]: comparison/hedge-frequency-and-rv/h3-phase-cohort-check/README.md
+[frequency]: comparison/hedge-frequency-and-rv/h3-rv-sampling/README.md
+[mixed]: comparison/dealer-hedging/mixed-dealer-gamma/README.md
+[prices]: comparison/dealer-hedging/h3-price-paths/README.md
+[pnl]: comparison/dealer-hedging/agent-pnl/README.md
+[course]: comparison/SPY-market-data/course-validation/README.md
+[daily]: comparison/SPY-market-data/daily-stylized-facts/README.md
+[minute]: comparison/SPY-market-data/minute-moment-calibration/README.md
+[holdout]: comparison/SPY-market-data/intraday-holdout-check/README.md
+[news]: comparison/depth-and-news/h3-factorial/README.md
+[grid-summary]: comparison/hedge-frequency-and-rv/h3-schedule-grid-replication/summary.csv
+[grid-pairs]: comparison/hedge-frequency-and-rv/h3-schedule-grid-replication/pairs.csv
+[grid-direct]: comparison/hedge-frequency-and-rv/h3-schedule-grid-replication/direct.csv
+[daily-summary]: comparison/SPY-market-data/course-validation/summary.csv
+[by-seed]: comparison/SPY-market-data/course-validation/by_seed.csv
+[acf]: comparison/SPY-market-data/course-validation/autocorrelation.csv
+[minute-summary]: comparison/SPY-market-data/course-validation/minute_summary.csv
+[controls]: comparison/SPY-market-data/course-validation/controls.npz
+[changes]: comparison/SPY-market-data/course-validation/paired_changes.csv
+[shock-pairs]: comparison/SPY-market-data/course-validation/hedge_pairs.csv
+[shock-tests]: comparison/SPY-market-data/course-validation/hedge_tests.json
+[long-paths]: comparison/SPY-market-data/course-validation/long_paths.npz
+[length]: comparison/SPY-market-data/course-validation/length_summary.csv
+[coverage]: comparison/SPY-market-data/course-validation/coverage.json
+[course-data]: comparison/SPY-market-data/course-validation/course_reference.json
+[course-plan]: comparison/SPY-market-data/course-validation/PLAN.md
+[size5-pairs]: comparison/hypothesis-checks/h1-position-size/pairs.csv
+[size5-summary]: comparison/hypothesis-checks/h1-position-size/summary.csv
+[size6-pairs]: comparison/hypothesis-checks/h123-position-size/pairs.csv
+[size6-summary]: comparison/hypothesis-checks/h123-position-size/summary.csv
+[size6-plan]: comparison/hypothesis-checks/h123-position-size/PLAN.md
+[annual]: comparison/SPY-market-data/daily-stylized-facts/daily.npz
+[pooled]: comparison/SPY-market-data/daily-stylized-facts/summary.csv
