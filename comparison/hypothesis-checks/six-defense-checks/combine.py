@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Prespecified seed-level inference for the six primary mean contrasts. Prepared with OpenAI Codex."""
 import csv
 from pathlib import Path

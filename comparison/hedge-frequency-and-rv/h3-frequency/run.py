@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Positive gamma at fixed D=1, matched schedules. Implementation: OpenAI Codex."""
 import csv
 from pathlib import Path

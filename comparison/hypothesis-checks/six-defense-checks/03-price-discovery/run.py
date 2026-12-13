@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Market price versus the model's public value, with matched single-news forks.
 Prepared with OpenAI Codex. Run from any working directory.
 """

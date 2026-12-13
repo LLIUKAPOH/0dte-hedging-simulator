@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Paired inference for 360 cells and nine depth contrasts. Prepared with OpenAI Codex."""
 import csv
 import numpy as np

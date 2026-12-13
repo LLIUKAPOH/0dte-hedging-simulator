@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """H3: matched 2x2 intervention on frozen public-news inputs. OpenAI Codex."""
 import csv
 from pathlib import Path

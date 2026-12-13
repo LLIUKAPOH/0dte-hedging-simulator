@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Independently verify H2 from the original v5 auction. Prepared with OpenAI Codex."""
 import csv
 from pathlib import Path

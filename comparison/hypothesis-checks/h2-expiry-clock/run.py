@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Exploratory H2 hedge-clock control using the frozen v5 inputs. Prepared with OpenAI Codex."""
 import argparse
 import csv

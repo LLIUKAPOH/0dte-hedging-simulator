@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Ablate the previous auction's direct aggregate hedge impact in the delta signal. OpenAI Codex."""
 import csv
 import sys

@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Tests of the time aggregation used in the RV sampling study. Prepared with OpenAI Codex."""
 import unittest
 

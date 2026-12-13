@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Summarize three-minute hedge experiments from seed-level RVs. Prepared with OpenAI Codex."""
 import csv
 from pathlib import Path

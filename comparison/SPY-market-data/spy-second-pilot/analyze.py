@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Compare second and minute RV on public SPY samples. Prepared with OpenAI Codex."""
 import csv
 import hashlib

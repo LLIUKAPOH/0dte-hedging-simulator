@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Regression checks for the research-only hedge clock. Prepared with OpenAI Codex."""
 from pathlib import Path
 import sys

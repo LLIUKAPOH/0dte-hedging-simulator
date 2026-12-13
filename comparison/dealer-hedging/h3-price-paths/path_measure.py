@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Paired pointwise price deviations on the frozen schedule grid. Generated with OpenAI Codex."""
 import argparse
 import csv

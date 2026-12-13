@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Paired research runs and artifact generation. Code: OpenAI Codex, 2026-11-22."""
 import argparse
 import csv

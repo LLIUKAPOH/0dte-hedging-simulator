@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Short regression checks for auction clearing, hedging direction, and alignment.
 Authored with OpenAI Codex for the FinMath study.
 """

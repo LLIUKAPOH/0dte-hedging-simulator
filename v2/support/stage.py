@@ -1,3 +1,4 @@
+# Original implementation prepared with OpenAI Codex (https://openai.com/codex/).
 """Replay a version with per-minute audit output."""
 import argparse
 import csv

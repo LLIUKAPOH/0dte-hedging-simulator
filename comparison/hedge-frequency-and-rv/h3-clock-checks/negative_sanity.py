@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Negative dealer gamma diagnostics. Generated with OpenAI Codex."""
 from collections import defaultdict
 

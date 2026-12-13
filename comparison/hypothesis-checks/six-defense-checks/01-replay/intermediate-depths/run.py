@@ -1,3 +1,5 @@
+# Code prepared with OpenAI Codex (https://openai.com/codex/).
+# Reuses the paired simulations and tape readers in ../market_observation.py.
 """Descriptive extension of the frozen v5 dealer order replay."""
 import sys
 from pathlib import Path

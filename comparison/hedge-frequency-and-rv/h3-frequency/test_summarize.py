@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Check the frequency summary when all paired RVs coincide. Prepared with OpenAI Codex."""
 import csv
 from pathlib import Path

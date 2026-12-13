@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Prespecified, seed-paired inference for six contrasts. Prepared with OpenAI Codex."""
 import csv
 from pathlib import Path

@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Paired seed-level inference for the locked v5 depth and hedge schedules. OpenAI Codex."""
 import csv
 from pathlib import Path

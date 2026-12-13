@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Regression check for a depth with no informative pairs. Prepared with OpenAI Codex."""
 import unittest
 

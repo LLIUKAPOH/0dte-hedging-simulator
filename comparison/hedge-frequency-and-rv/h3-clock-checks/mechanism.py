@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Dealer clock experiment and within-block variance accounting. Generated with OpenAI Codex."""
 import csv
 from pathlib import Path

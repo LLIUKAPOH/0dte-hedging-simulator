@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Paired RV contrasts for the independent hedge schedule grid. Prepared with OpenAI Codex."""
 import csv
 from functools import lru_cache

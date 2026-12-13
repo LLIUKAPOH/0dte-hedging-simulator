@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Substitute only the volatility available to the option dealer. Prepared with OpenAI Codex."""
 from pathlib import Path
 import json

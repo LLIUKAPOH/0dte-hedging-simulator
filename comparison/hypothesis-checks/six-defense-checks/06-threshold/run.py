@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Count-matched hedge-band experiment on baseline v5. Prepared with OpenAI Codex."""
 import argparse
 import hashlib

@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Independent v5 ledger replay and integrity checks on saved pairs. Prepared with OpenAI Codex."""
 import json
 from pathlib import Path

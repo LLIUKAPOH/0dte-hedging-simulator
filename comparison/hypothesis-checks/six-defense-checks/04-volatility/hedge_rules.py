@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Two isolated policy changes to aggregate baseline v5. Prepared with OpenAI Codex.
 
 The loop follows four-market-checks/01-depth/run.py. All v5 dealer positions

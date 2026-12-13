@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Intraday call-auction research simulator. No network or global random state.
 
 Frequency modification (OpenAI Codex): rebalance at session offsets 0, k, 2k, ... .

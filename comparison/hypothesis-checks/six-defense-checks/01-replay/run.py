@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Signed replay of a depth-1 hedge tape at all depths. Prepared with OpenAI Codex."""
 import json
 from pathlib import Path

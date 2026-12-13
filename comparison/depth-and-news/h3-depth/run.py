@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Seed-paired H3 on a fixed depth grid; frozen release engines. OpenAI Codex."""
 import argparse
 import csv

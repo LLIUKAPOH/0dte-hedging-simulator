@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Price-relevant v5 state for replay and price-discovery checks. Prepared with OpenAI Codex.
 
 The aggregate clearing equation is the one used in four-market-checks/01-depth.

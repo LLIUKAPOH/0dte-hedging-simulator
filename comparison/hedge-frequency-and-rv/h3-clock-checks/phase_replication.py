@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Phase sensitivity and fresh-seed replication for v5. Prepared with OpenAI Codex."""
 import argparse
 import csv

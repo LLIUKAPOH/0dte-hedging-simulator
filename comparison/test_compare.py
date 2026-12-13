@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Regression checks for incomplete panels and tied H3 pairs. Prepared with OpenAI Codex."""
 import csv
 from pathlib import Path

@@ -1,3 +1,4 @@
+# Original implementation prepared with OpenAI Codex (https://openai.com/codex/).
 """Short regression checks for auction clearing, hedging direction, and alignment."""
 import unittest
 import numpy as np

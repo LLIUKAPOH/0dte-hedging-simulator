@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Matched-depth extension of the v5 RV sampling study. Prepared with OpenAI Codex."""
 import argparse
 import csv

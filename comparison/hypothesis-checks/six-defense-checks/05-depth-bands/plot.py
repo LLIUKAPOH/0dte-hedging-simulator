@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Plot the two prespecified depth profiles and their practical size. OpenAI Codex."""
 import csv
 from pathlib import Path

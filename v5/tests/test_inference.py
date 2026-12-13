@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Analysis regression checks. Code: OpenAI Codex, 2026-11-22."""
 import unittest
 import numpy as np

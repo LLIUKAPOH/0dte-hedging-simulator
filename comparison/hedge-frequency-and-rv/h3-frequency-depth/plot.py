@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Plot paired v5 hedge-frequency comparisons from summary.csv. Prepared with OpenAI Codex."""
 import csv
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Cross-check archived experiments on common seeds; independent recomputation. OpenAI Codex."""
+"""Cross-check archived experiments on common seeds. OpenAI Codex (https://openai.com/codex/)."""
 import hashlib
 import json
 from itertools import combinations
@@ -34,8 +34,19 @@ def main():
         "../../../v5/market.py": "c25335a078015b145045265c1e010b3fa30c4b4e98c7cd8ac26e675b346b7bf4",
         "../../../v5/settings.py": "bfe4cde3391cb0154e62023fa42cc69be8f9ade980c604db37e5444ef10a482d",
     }
+    # Pin the full submission snapshots separately. The archived manifest
+    # must continue to identify the original experiment without modification.
+    submission = published | {
+        "../../hedge-frequency-and-rv/h3-rv-depth/Глубина и хедж.html":
+            "a92151a6c7eb21df7ddd8ae0c93055ebc5ca36b5b97fc10da55fdb517898d63b",
+    }
+    # The local copy uses attribution comments instead of module docstrings.
+    local_submission = submission | {
+        "../../../v5/market.py": "54c89225676ccbe5207d16e51fa9b40a9578757b167a91d7165d370bab3403b2",
+        "../../../v5/settings.py": "37170e3767ed91019d5dc597eb4d41fa56781cb70d149e28e5aff5cce26bcab1",
+    }
     observed = {name: hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in recorded}
-    if observed not in (recorded, published):
+    if observed not in (recorded, published, submission, local_submission):
         changed = [name for name in observed if observed[name] != recorded[name]]
         raise ValueError(f"Unrecognized baseline snapshot. Differences from the study: {changed}")
     one = frame("01-replay","pairs.csv")

@@ -1,3 +1,4 @@
+# Original implementation prepared with OpenAI Codex (https://openai.com/codex/).
 """Intraday call-auction research simulator. No network or global random state.
 
 

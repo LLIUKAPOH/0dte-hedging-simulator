@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Compare frozen v4 and v5 hypothesis effects using the identical seed blocks.
 
 Generated with OpenAI Codex, 2026-11-22. Definitions follow PROTOCOL.md and

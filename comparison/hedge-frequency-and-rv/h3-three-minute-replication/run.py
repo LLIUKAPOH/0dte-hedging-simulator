@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Independent, matched three-minute dealer clocks. Generated with OpenAI Codex."""
 import csv
 import sys

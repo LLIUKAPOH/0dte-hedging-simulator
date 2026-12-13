@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Simultaneous confidence bands across paired depth profiles. Prepared with OpenAI Codex."""
 import csv
 import gzip

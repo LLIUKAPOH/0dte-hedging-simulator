@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Build the project's offline H3 depth explorer. Prepared with OpenAI Codex."""
 import csv
 import json

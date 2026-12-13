@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Exact signed-pair inference on the extended v5 grid. Generated with OpenAI Codex."""
 import csv
 from importlib.util import module_from_spec, spec_from_file_location

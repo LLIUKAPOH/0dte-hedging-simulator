@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Plot paired impulse responses for both shock signs. Prepared with OpenAI Codex."""
 import csv
 from pathlib import Path

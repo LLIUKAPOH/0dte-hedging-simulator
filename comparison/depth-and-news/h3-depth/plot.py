@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Draw H3 across relative market depths from summary.csv. OpenAI Codex."""
 import argparse
 import csv

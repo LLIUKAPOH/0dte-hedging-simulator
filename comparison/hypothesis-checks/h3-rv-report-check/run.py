@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """H1-H3 replication on frozen v5; implementation prepared with OpenAI Codex."""
 import csv
 from functools import lru_cache

@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Group consecutive tested depths into readable intervals. Generated with OpenAI Codex."""
 import csv
 from itertools import groupby

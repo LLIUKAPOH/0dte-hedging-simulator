@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Read independent 2023Q2 SPY holdout, excluding incomplete sessions.
 
 Original project implementation with OpenAI Codex. Source and selection: HOLDOUT.md.

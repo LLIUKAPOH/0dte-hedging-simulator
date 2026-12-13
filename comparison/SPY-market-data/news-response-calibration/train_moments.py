@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Rebuild the two training targets from pinned SPY data; OpenAI Codex."""
 import argparse
 import json

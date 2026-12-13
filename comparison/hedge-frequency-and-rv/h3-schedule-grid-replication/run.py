@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Independent v5 schedule-grid replication. Implementation generated with OpenAI Codex."""
 import argparse
 import csv

@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Impulse intervention on the shared v5 auction. Prepared with OpenAI Codex.
 
 simulate_batch is adapted from comparison/hedge-frequency-and-rv/h3-frequency/market_frequency.py.

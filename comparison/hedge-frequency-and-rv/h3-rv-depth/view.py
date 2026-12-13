@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Build a self-contained depth selector and plot from the published statistics. Prepared with OpenAI Codex."""
 import base64
 import csv

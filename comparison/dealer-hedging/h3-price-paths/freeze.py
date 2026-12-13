@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Paired rolling price paths with a locally frozen hedge. Generated with OpenAI Codex."""
 import argparse
 import csv

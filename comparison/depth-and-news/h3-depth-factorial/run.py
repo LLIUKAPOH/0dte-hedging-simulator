@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Four frozen news specifications × original H3 depth grid. OpenAI Codex."""
 import argparse
 import csv

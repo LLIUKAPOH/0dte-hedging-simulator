@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Export six matched response paths per seed. Prepared with OpenAI Codex."""
 from pathlib import Path
 import sys

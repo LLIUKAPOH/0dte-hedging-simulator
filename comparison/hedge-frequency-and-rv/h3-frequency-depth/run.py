@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Run the prespecified v5 hedge-frequency experiment by depth. Generated with OpenAI Codex."""
 import argparse
 import csv

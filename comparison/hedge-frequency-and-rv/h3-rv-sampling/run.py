@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Cross hedge schedules with RV sampling intervals on the frozen v5 market. Prepared with OpenAI Codex."""
 import argparse
 import csv

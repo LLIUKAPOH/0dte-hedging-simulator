@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Paired current-auction experiments, using the frozen v5 price recursion. OpenAI Codex."""
 from pathlib import Path
 import sys,json

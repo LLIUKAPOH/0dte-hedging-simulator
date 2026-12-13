@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Matched v5 gamma and frequency panel. Implementation generated with OpenAI Codex."""
 import argparse
 import csv

@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Staggered dealer clocks. OpenAI Codex adaptation of comparison/hedge-frequency-and-rv/h3-frequency/market_frequency.py.
 The clearing, valuation, and shock helpers are imported unchanged from that module;
 the simulation loop differs only in the dealer phase masks.

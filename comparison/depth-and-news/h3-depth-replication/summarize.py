@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Analyze fixed-depth replication; exact sign tests and Holm. OpenAI Codex."""
 import csv
 import sys

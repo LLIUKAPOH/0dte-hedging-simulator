@@ -1,3 +1,4 @@
+# Original implementation prepared with OpenAI Codex (https://openai.com/codex/).
 """SPY/model comparison on the same intraday sampling grid."""
 import numpy as np
 from scipy.stats import kurtosis

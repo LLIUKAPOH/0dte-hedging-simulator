@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Tests specified in PROTOCOL.md. Code: OpenAI Codex, 2026-11-22. Tests use scipy.stats."""
 import numpy as np
 from scipy import stats

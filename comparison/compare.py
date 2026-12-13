@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Compare published, seed-matched runs. Original code: OpenAI Codex."""
 import argparse
 import csv

@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Check explicitly stored scenario IDs against older project outputs. Prepared with OpenAI Codex."""
 import csv
 import gzip

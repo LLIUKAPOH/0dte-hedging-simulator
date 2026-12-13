@@ -1,3 +1,4 @@
+// OpenAI Codex (https://openai.com/codex/).
 // Frozen-branch differences against the unchanged v5 path. Generated with OpenAI Codex.
 #include <algorithm>
 #include <array>

@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """ACF study simulation checks. Authored with OpenAI Codex for the FinMath study."""
 import unittest
 import numpy as np

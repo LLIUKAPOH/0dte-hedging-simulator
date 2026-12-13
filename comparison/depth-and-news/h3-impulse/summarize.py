@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Paired impulse-response estimates following PLAN.md. Prepared with OpenAI Codex."""
 import csv
 from pathlib import Path

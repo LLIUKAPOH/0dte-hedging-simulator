@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Checks on the v4 stochastic driver and isolation of the frozen v3 path.
 Authored with OpenAI Codex for the FinMath study. Run inside the portable v4 directory.
 """

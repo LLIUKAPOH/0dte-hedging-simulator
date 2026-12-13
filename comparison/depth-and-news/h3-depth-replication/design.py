@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Locked seed list and grids for the H3 replication. OpenAI Codex."""
 from pathlib import Path
 

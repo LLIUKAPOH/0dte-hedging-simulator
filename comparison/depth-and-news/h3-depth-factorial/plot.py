@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Visualize the four paired H3 depth sweeps from summary.csv. OpenAI Codex."""
 import argparse
 import csv

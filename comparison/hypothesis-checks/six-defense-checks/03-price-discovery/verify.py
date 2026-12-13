@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Verify independent log-price levels vs the cumulative public-news tape. Prepared with OpenAI Codex."""
 import json
 from pathlib import Path

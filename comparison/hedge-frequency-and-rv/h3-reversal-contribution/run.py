@@ -1,3 +1,4 @@
+# OpenAI Codex (https://openai.com/codex/).
 """Reversal attribution on baseline v5. Prepared with OpenAI Codex."""
 from pathlib import Path
 import sys
