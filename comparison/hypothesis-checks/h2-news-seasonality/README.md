@@ -1,16 +1,16 @@
-# H2 Resistance to Intraday News Profile
+# H2 under alternative intraday news profiles
 
-On the same 256 scenarios, H2 remained positive with a flat news profile. H2 measures how much more the increment to RV from the minute-by-minute hedge increases from the penultimate hour to the last at a depth of 0.5× compared to 2×. Gamma is negative. The overall expected variance of external news for the day is the same.
+H2 remains positive when news intensity is constant throughout the day. We compare the same 256 short-gamma scenarios across four profiles, holding total expected daily news variance fixed. H2 measures how much more the effect of minute-by-minute hedging on RV rises from the penultimate to the final hour at 0.5× depth than at 2×.
 
-| Profile | H2 at minute RV, pp | Individual 95% CI |
+| Profile | H2 at one-minute sampling (pp) | Individual 95% CI |
 |---|---:|---:|
-| SPY | 0,04252 | [0,03559; 0,04946] |
-| All day smooth | 0,03942 | [0,03275; 0,04610] |
-| Only aligned the last two hours | 0,04114 | [0,03430; 0,04798] |
-| The last two hours have been reversed | 0,04010 | [0,03334; 0,04686] |
+| SPY | 0.04252 | [0.03559, 0.04946] |
+| Flat all day | 0.03942 | [0.03275, 0.04610] |
+| Flat in the last two hours only | 0.04114 | [0.03430, 0.04798] |
+| Final two hours reversed | 0.04010 | [0.03334, 0.04686] |
 
-At full alignment, the pair difference from the original H2 is −0.00310 pp, 95% CI [−0,00835; +0,00216], p. Holm 0.247. H2 is positive for 183 of the 256 scenarios. At RV steps 3, 5 and 15 minutes, the average H2 is also positive for all four profiles. In the original profile, the average square amplitude of news in the last hour is only 1.7% higher than in the penultimate. Hence the conclusion about sustainability for proven seasonality options. The other parameters and model mechanisms are fixed.
+With a flat profile, the paired change from baseline is −0.00310 pp (95% CI −0.00835 to +0.00216, Holm-adjusted p = 0.247). H2 is positive in 183 of 256 scenarios. Mean H2 is also positive for all four profiles at three-, five- and 15-minute sampling. In the original profile, mean squared news amplitude in the final hour exceeds that in the preceding hour by only 1.7%. This check holds other parameters and mechanisms fixed.
 
-[Plan](PLAN.md) · [Basic tests](primary.csv) · [All steps and pairing differences](summary.csv) · [Half-hour multipliers](profiles.csv) · [H2 according to scenarios](seed_h2.csv) · [Levels of hourly RV](window_pairs.csv).
+[Plan](PLAN.md) · [Basic tests](primary.csv) · [All intervals and paired differences](summary.csv) · [Half-hour multipliers](profiles.csv) · [H2 by scenario](seed_h2.csv) · [Levels of hourly RV](window_pairs.csv).
 
-From the root of the project: `.venv/bin/python comparison/hypothesis-checks/h2-news-seasonality/run.py`. The calculation compares all 1024 original contrasts with previously stored values. The maximum discrepancy in the inspection was 5.55 × 10⁻¹⁶ pp
+Run `python comparison/hypothesis-checks/h2-news-seasonality/run.py` from the repository root in the v5 environment. The script compares all 1,024 original contrasts against the archive. The maximum discrepancy was 5.55 × 10⁻¹⁶ pp.

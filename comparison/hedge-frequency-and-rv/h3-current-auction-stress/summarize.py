@@ -17,6 +17,7 @@ grid = module_from_spec(grid_spec)
 grid_spec.loader.exec_module(grid)
 sys.path.insert(0, str(HERE.parents[1] / "hypothesis-checks/agent-population-behavior"))
 from population_study import SCENARIOS
+from holm_history import current_effects
 
 MODES = ("fixed", "lag", "current")
 SEEDS = np.arange(48_000_000, 48_000_256)
@@ -95,10 +96,19 @@ def make_tables(panel):
                 row["p"] = None
             summary.append(row)
             effects.append(delta)
-    if len(h3_family) != 1024 or len(rule_family) != 1024:
-        raise ValueError("Unexpected number of primary comparisons")
-    grid.adjust(h3_family)
-    grid.adjust(rule_family)
+    # Include the historical signs for Holm only. The extra records never
+    # enter the eligible panel, the bootstrap or the exported tables.
+    excluded = current_effects()
+    extra_h3, extra_rule = [], []
+    for h in grid.STEPS:
+        for x, y in zip(excluded[h, "current"], excluded[h, "lag"], strict=True):
+            row = grid.describe(x)
+            row["p"] = p_more_declines(row["wins"], row["nonzero"])
+            extra_h3.append(row)
+            extra_rule.append(grid.describe(x - y))
+    for eligible, extra in ((h3_family, extra_h3), (rule_family, extra_rule)):
+        assert len(eligible) == 1008 and len(extra) == 16
+        grid.adjust(eligible + extra)
 
     for depth in grid.DEPTHS:
         for step in grid.STEPS:

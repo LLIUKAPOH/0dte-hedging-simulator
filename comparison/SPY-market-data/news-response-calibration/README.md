@@ -1,24 +1,24 @@
-# How quickly the price takes into account the news - calibration v5 from minute data SPY
+# How quickly do prices absorb news? Calibrating v5 to SPY minute returns
 
-This is a self-driving diagnostic copy of the engine with a candidate to change the public news rule. The original version of v4 is saved. Options are turned off for all estimates and counterfacts of this study.
+We tested a revised public news rule in a separate copy of the engine, preserving v4. All estimates and counterfactuals in this study use the option-free market.
 
 ## Mechanism
 
-Let ε be the change in the logarithm of the fundamental value per minute, let G be the difference in the fundamental log value and the log price before the news, and let u be the total contribution of other applications to the change in the log price. From linear clearing follows r = aG + bε + u. V4 uses the same response rates for old discrepancies and new public information. For the aggregate demand curve a=b=0.7710 (average reaction weighted by tilt of applications). If the market was in equilibrium, there were no options or other flows, a single news event would cause 0.771 now, 0.177 the next minute, then 0.040. Hence the continuation of the movement even with independent news signs. A single random bid by a customer, by contrast, shifts the price relative to the fundamental value and stimulates the reverse movement.
+Let ε be the one-minute change in log fundamental value, G the gap between log fundamental value and log price before the news, and u the contribution of other orders to the log price change. Linear clearing gives r = aG + bε + u. In v4, a = b = 0.7710, the response weighted by demand slopes. Starting in equilibrium with no other flows or options, a unit news shock moves the price by 0.771 immediately, 0.177 the next minute and 0.040 the minute after. This generates momentum even with independent shocks. A random client order moves the price away from fundamental value and induces a reversal.
 
-At the same shock, the original ACF 0.1552. No trending orders 0.1284; no customer noise orders 0.2658; with immediate transmission of public news to the price (b=1) −0.0125. The current contribution of the reaction to the old divergence in the normalized lag covariance is +0.1168, trending applications +0.0308, new information +0.0089, current customer flow −0.0012. This is the exact arithmetic decomposition in the sample studied. The contribution of the new independent shock to the lag covariance in the final sample may differ from zero. When the channel is switched off, the future states also change; the causal experiment therefore does not have to coincide with one component. [All configurations and intervals](results/ablation.csv)
+With identical shocks, lag-one return autocorrelation was 0.1552 in the original model, 0.1284 without trend orders, 0.2658 without client noise and −0.0125 with immediate news transmission (b = 1). The contributions to normalized lagged covariance were +0.1168 from the existing gap, +0.0308 from trend orders, +0.0089 from news and −0.0012 from client flows. The decomposition is exact within the sample. Independent shocks can contribute nonzero sample covariance. Removing a channel also changes later market states, so the resulting difference can depart from its accounting contribution. [Estimates and intervals](results/ablation.csv)
 
 ## Modification and limitations
 
-The w parameter speeds up the accounting of only new public information: b=a+w(1−a). The value of a for a previously occurring discrepancy is retained. Learning goals are the minute ACF and RMS for July–September 2022 (64 full days SPY), depth 1 and zero option position. W = 0.6479 and the amplitude of public news 0.9875 against the previous 1.0939 are estimated. Received b=0.9194. The rest of the parameters are fixed. This is conditional calibration for specified demand, depth and customer flow. Historical autocorrelation alone cannot restore true investor rules. [Protocol](PROTOCOL.md) · [Parameters](results/frozen.json)
+The parameter w affects only the response to fresh news, b = a + w(1−a). We fixed a and fitted lag-one autocorrelation and root mean square (RMS) minute returns over 64 full SPY sessions in July–September 2022 at depth 1× without options. We obtained w = 0.6479, b = 0.9194 and news amplitude 0.9875 versus 1.0939 previously. Other parameters remained fixed. Estimates depend on the assumed demand, depth and client flows. Autocorrelation alone cannot identify investor rules. [Protocol](PROTOCOL.md) · [Parameters](results/frozen.json)
 
-A fresh external sample is 61 full SPY sessions in April–June 2023. ACF market series −0.0097 (95% blockage −0.0235…0.0027); baseline 0.1552 (0.1472…0.1631); candidate 0.0289 (0.0207…0.0370). The results of the models are 64 independent runs for three days after heating up. Neither lags nor daily blocks of returns are connected across session boundaries in the ACF calculation. Independent runs or blocks of five consecutive market sessions (cyclic bootstrap) are re-emplified.
+The validation sample contains 61 full SPY sessions from April–June 2023. Lag-one autocorrelation was −0.0097 for SPY (95% interval −0.0235 to 0.0027), 0.1552 for v4 (0.1472 to 0.1631) and 0.0289 for the candidate (0.0207 to 0.0370). Each model used 64 independent runs of three measured days after warm-up. Correlations use only within-session pairs. We resampled whole model runs and circular blocks of five consecutive SPY sessions.
 
-The candidate is significantly closer to near-zero ACF returns, but the gap remains. Other indicators are improving ambiguously. The proportion of minutes with movement of more than three intraday standard deviations is 1.11% in SPY, 1.04% in v4 and 1.14% in candidate. Daily RV is 0.588% in SPY, 0.901% in v4 and 0.934% in candidate. The autocorrelation of the yield modules is 0.187 in data, 0.147 in v4 and 0.107 in the candidate. Therefore, this is a correction of a particular mechanism; the advantage in the overall realism of the market is not established. Dealer hypotheses H1–H3 were not used in the selection and were not tested for the candidate. [Complete external verification](results/validation.csv)
+The revised rule brings return autocorrelation closer to zero, although a gap remains. The share of minutes with moves over three within-day standard deviations was 1.11% for SPY, 1.04% for v4 and 1.14% for the candidate. Mean daily RV was 0.588%, 0.901% and 0.934%, respectively. Absolute-return autocorrelation was 0.187, 0.147 and 0.107. These mixed results limit the improvement to specific features. We excluded H1–H3 from parameter selection and evaluated them separately. [Validation results](results/validation.csv)
 
 ## Reproduction
 
-Python 3.12, from this folder:
+Run the following commands here with Python 3.12.
 
 ~~~sh
 python3.12 -m venv .venv
@@ -30,4 +30,4 @@ python study.py train
 python study.py validate
 ~~~
 
-Training units are maintained. To check them from the primary data run `python train_moments.py`. Source [HistoricalData.net](https://historicaldata.net/stocks.html)The hash of the SPY minute series is checked. External validation in the absence of a cache loads the fixed file. [Origin of data and verification of sessions](HOLDOUT.md).
+We saved the training moments. Run `python train_moments.py` to recalculate them from [HistoricalData.net](https://historicaldata.net/stocks.html). The script verifies the SPY file hash. Validation downloads the specified file if the cache is empty. [Data sources and session checks](HOLDOUT.md).

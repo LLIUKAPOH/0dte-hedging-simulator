@@ -1,6 +1,6 @@
 # Sensitivity to agent counts, composition and trading rules
 
-**Reporting scope (§2.2).** All 18 configurations below have at least 100 agents. The archive retains the 50-agent run (`size50`, 20/10/10/10) for debugging only. We exclude it from the findings and retain the original Holm adjustments. The configuration `mix10_50` has 100 agents.
+**Reporting scope (§2.2).** All 18 configurations below have at least 100 agents. The released data exclude the 50-agent diagnostic. To preserve the original Holm adjustments, [the analysis](holm_history.py) recovers its contribution in memory. The 54 one-minute tests and 162 longer-interval tests retain the original family sizes of 57 and 171. The configuration `mix10_50` has 100 agents.
 
 H1 and H2 are positive and significant after Holm correction in all 18 configurations at each RV sampling interval. H3 is supported in 0 of 18 configurations at one minute, 17 at three minutes, 17 at five minutes and 16 at 15 minutes. For example, 132 of 256 pairs in `mix20_40` show lower 15-minute RV, but this majority is statistically inconclusive.
 

@@ -40,7 +40,7 @@ def combinations():
     groups = [("base", depth, 650) for depth in GRID["v5"]]
     groups += [(scenario, 1., 650) for scenario in CONFIGS if scenario != "base"]
     groups += [("base", 1., units) for units in (0, 325, 1300)]
-    assert len(groups) == len(set(groups)) == 67
+    assert len(groups) == len(set(groups)) == 66
     return groups
 
 

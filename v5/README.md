@@ -2,6 +2,8 @@
 
 The final model repeats H1–H3 with the calibration from the separate autocorrelation study. The immediate response to a new public signal rises from 77.10% in v4 to 91.94% in v5. The response to the existing gap between fundamental value and price stays at 77.10%. The news amplitude falls from 1.093945 to 0.987480. The comparison measures the joint effect of these changes. Both versions share the daily volatility process, Student t innovations with five degrees of freedom, dealer rules and auction mechanism.
 
+**Research question.** H1, the principal hypothesis, compares the daily hedging effect at 0.5× and 2× depth. H2 and H3 are auxiliary hypotheses about the final hour and long gamma. The [protocol](docs/PROTOCOL.md) records the original priorities and the common three-test Holm adjustment.
+
 ## Run the model
 
 Run these commands from the v5 directory with Python 3.12.

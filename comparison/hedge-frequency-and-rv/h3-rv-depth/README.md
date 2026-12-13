@@ -1,4 +1,4 @@
-# H3 in depth, hedge frequency and RV sampling interval
+# H3 by market depth, hedge frequency and RV sampling interval
 
 [Interactive tables and graphs](Depth%20and%20hedging.html) · [360 cells](summary.csv) · [Threshold points](cutoffs.csv) · [9 paired comparisons of the ends of the grid](endpoints.csv) · [RV on all trajectories](raw.csv) · [Plan](PLAN.md).
 
@@ -22,7 +22,7 @@ The endpoint comparison subtracts each seed’s effect at 0.5× from its effect 
 
 ## Reproduction
 
-From the root of the project with Python 3.12 and v5 dependencies:
+Run from the repository root with Python 3.12 and the v5 dependencies.
 
 ~~~sh
 python comparison/hedge-frequency-and-rv/h3-rv-depth/run.py --workers 4
@@ -30,4 +30,4 @@ python comparison/hedge-frequency-and-rv/h3-rv-depth/summarize.py
 python comparison/hedge-frequency-and-rv/h3-rv-depth/view.py
 ~~~
 
-The simulator checks the preservation of money and shares, the schedule of transactions and the completeness of the panel. All 40,960 values of minute RV are checked against the previous experience in depth, all 3,072 values at 1× - with the previous frequency and measurement matrix. Reconciliation requires precise numerical equality.
+Checks cover cash and share conservation, trade timing and panel completeness. All 40,960 one-minute RV values must match the earlier depth study exactly. All 3,072 values at 1× must also match the earlier schedule and sampling grid.

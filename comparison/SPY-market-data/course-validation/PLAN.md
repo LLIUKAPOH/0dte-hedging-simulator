@@ -27,7 +27,7 @@ For 64 other paired scenarios (113,700,000–113,700,063), repeat the original H
 
 ## Implementation audits
 
-Compare the calculation with the basic results of the initial scenarios. Check the number of agents, the length of runs, the match of heating with the implementation of v5, the finiteness of values, the preservation of total money and shares and the coincidence of archive series. Save code, parameters, aggregates and data for each scenario. Price series SPY and GSPC in the catalog do not copy.
+Compare the baseline results with the original runs. Check agent counts, run length, the v5 warm-up period, finite values, conservation of cash and shares, and agreement with the archived series. Save the code, parameters, aggregates and per-scenario data. Keep raw SPY and GSPC prices outside this directory.
 
 ## Supplement before calculating minute indicators
 

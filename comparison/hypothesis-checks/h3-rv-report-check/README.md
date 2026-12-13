@@ -1,30 +1,30 @@
-# How the initial conclusions are maintained when changing the step RV
+# Sensitivity of H1–H3 to the RV sampling interval
 
-On 256 scenarios v5, the previous minute measurement was reproduced. With a negative gamma, the minute-by-minute hedge increased daily RV more strongly in the small market. The difference increased by the last hour. With positive gamma and baseline depth, only 6 of the 256 scenarios yielded a decrease in minute RV. When measured at longer intervals, the same hedge and the same prices yielded a decline in most scenarios.
+The 256 v5 scenarios reproduce the pattern at one-minute sampling. With short gamma, hedging raises daily RV more in the shallow market, and the gap widens in the final hour. With long gamma at baseline depth, only 6 of 256 scenarios show lower one-minute RV. Sampling the same price paths less frequently gives a majority of declines.
 
-| Step RV, mine | H1, daily effect contrast, pp | H2, the contrast of the increase in effect to the last hour, pp. | H3, number of decreases at 1× | Mean Δ H3, pp | Declines greater than 0.01 pp |
+| RV interval (min) | H1, daily gap (pp) | H2, final-hour change in gap (pp) | H3, declines at 1× | Mean long-gamma RV change (pp) | Declines over 0.01 pp |
 |---:|---:|---:|---:|---:|---:|
-| 1 | +0,06336 | +0,04252 | 6/256 | +0,04158 | 0/256 |
-| 3 | +0,16882 | +0,04972 | 235/256 | −0,02698 | 224/256 |
-| 5 | +0,09538 | +0,03346 | 234/256 | −0,01971 | 214/256 |
-| 15 | +0,03742 | +0,01630 | 205/256 | −0,00458 | 71/256 |
+| 1 | +0.06336 | +0.04252 | 6/256 | +0.04158 | 0/256 |
+| 3 | +0.16882 | +0.04972 | 235/256 | −0.02698 | 224/256 |
+| 5 | +0.09538 | +0.03346 | 234/256 | −0.01971 | 214/256 |
+| 15 | +0.03742 | +0.01630 | 205/256 | −0.00458 | 71/256 |
 
-All indicators use phase averaging of RVs within scenarios. At one minute, the phase is singular. In all rows, dealers update the hedge every minute. One scenario is the average over three trading days, with common external shocks for active and fixed strategies. The original 64 scenarios at minute RV gave H1 = +0.06207, H2 = +0.03670 pp, H3 = 1/64. For the new 256 individual 95% intervals were [0,05819; 0,06853] pp for H1, [0,03559; 0,04946] pp for H2 and [0,86%; 5,03%] for H3's share. Under the Holm General Amendment, 12 check-in1 H2 supported on all four steps, H3 step-by-step 3, 5, 15. In the previous production, H3's claim of most minute RV decreases again does not receive support.
+Dealers always rebalance every minute. Each scenario averages RV across sampling offsets and three days with shared external shocks across hedge rules. One-minute sampling has a single offset. The original 64 scenarios gave H1 = +0.06207 pp, H2 = +0.03670 pp and H3 = 1/64. For the 256 scenarios at one-minute sampling, individual 95% intervals were [0.05819, 0.06853] pp for H1, [0.03559, 0.04946] pp for H2 and [0.86%, 5.03%] for H3. After Holm correction over 12 tests, H1 and H2 hold at all four intervals. H3 holds at three, five and 15 minutes only.
 
-For example, at one-minute returns at a depth of 0.5× hedge added to the daily RV an average of 0.07186 pp, at 2× – 0.00850 pp Their difference gives H1. At the same depths, the increase from the penultimate hour to the last was 0.04484 and 0.00232 pp, respectively. The difference gives H2. Indicators of clock windows are expressed in pp hourly RV. The column of a small practical boundary in the table is descriptive. This decrease at 15 minutes occurs in 71 of the 256 scenarios, although any decrease occurs in 205.
+At one-minute sampling, hedging increased daily RV by 0.07186 pp at 0.5× depth and 0.00850 pp at 2×. The difference gives H1. The effect grew by 0.04484 and 0.00232 pp of hourly RV from the preceding to the final hour. Their difference gives H2. The 0.01 pp cutoff is descriptive. At 15 minutes, 205 pairs show a decline but only 71 exceed the cutoff.
 
-## Direct repetition of schedule comparisons
+## Replication of hedge schedule comparisons
 
-A total of 320 cells of two independent samples of 256 scenarios were compared when RV is counted from the opening. In each sample, the same Holm correction over 960 schedule comparisons of 3 minutes at intervals of 1, 5, 15 minutes. For 255 cells, the classification coincided. In 3 cells, the three-minute schedule bypassed all alternatives in both samples - in all three cases, gamma positive, a five-minute RV sampling interval, depth 0.5×, 0.75× or 1×. In 193 cells, both samples found at least one more effective alternative; in 59, the data was insufficient in both. Of the 65 changes, 64 are from an uncertain outcome to the advantage of at least one alternative. With negative gamma, depth 0.5× and step RV 3 minutes, the advantage over the 15-minute hedge was observed in 175/256 old pairs and 157/256 new pairs. Adjusted p changed from 0.00000164 to 0.07597. The advantage over 1 and 5 minutes remained.
+We compare 320 cells across two independent samples of 256 scenarios each, sampling from the open. Within each sample, Holm correction covers 960 comparisons of three-minute hedging against one-, five- and 15-minute hedging. Classifications agree in 255 cells. Three-minute hedging beats all alternatives in both samples in three cells, all with positive gamma, five-minute RV and depth 0.5×, 0.75× or 1×. Both samples favor at least one alternative in 193 cells and are inconclusive in 59. Of 65 changes, 64 move from inconclusive to favoring an alternative. With negative gamma, 0.5× depth and three-minute RV, the three-minute schedule beats 15-minute hedging in 175/256 earlier pairs and 157/256 new pairs. Adjusted p rises from 0.00000164 to 0.07597. The advantage over one- and five-minute hedging persists.
 
-These 320 comparable cells refer to the synchronous hedge and measurement from the opening. The grid of the new sample with both variants of the watch forms a separate previously tested family of watches 1920 direct comparisons. The whole old grid doesn't have grades for averaged phases. The daily outcomes of the new sample were known prior to this test; hourly contrasts are counted here.
+The 320 cells use synchronized hedging and sampling from the open. The new grid with both sampling rules uses a separate family of 1,920 direct comparisons. The earlier grid lacks estimates averaged across offsets for some cells. Daily outcomes for the new sample were known before this analysis. This study adds hourly contrasts.
 
-[Plan](PLAN.md) · [12 H1–H3 tests at intervals and p](hypotheses.csv) · [Window and depth scores](window_effects.csv) · [Paired RVs by scenarios](window_pairs.csv) · [Direct comparisons of both samples](open_direct.csv) · [Comparison of 320 classifications](open_winners.csv)
+[Plan](PLAN.md) · [12 H1–H3 tests with intervals and p-values](hypotheses.csv) · [Window and depth scores](window_effects.csv) · [Paired RV by scenario](window_pairs.csv) · [Direct comparisons of both samples](open_direct.csv) · [Comparison of 320 classifications](open_winners.csv)
 
-Launch from the root of the project:
+Run from the repository root.
 
 ~~~sh
 v5/.venv/bin/python comparison/hypothesis-checks/h3-rv-report-check/run.py
 ~~~
 
-The script compares the original minute daily and both hourly RVs on two control seeds with the file values v5/results/replications.csv. On all new scenarios and four steps 6144 The daily RV values are checked against the stored full panel to absolute tolerance 10⁻¹³ pp Save 9216 A couple of window values. Schedule comparison conditions are reconstructed from the original CSVs of two independent samples.
+The script checks daily and hourly one-minute RV for two control seeds against `v5/results/replications.csv`. It checks 6,144 daily RV values across the new scenarios and all four intervals against the archived panel to within 10⁻¹³ pp and saves 9,216 paired window values. Schedule comparisons use the original CSVs from both samples.

@@ -8,6 +8,7 @@ from scipy.stats import binomtest, ttest_1samp
 
 from paths import COMP, HERE, SEEDS, STEPS
 from inference import holm, mean_interval
+from holm_history import DIAGNOSTIC, calibration_panel
 
 
 @lru_cache(maxsize=None)
@@ -42,7 +43,11 @@ def primary():
     for label in ("v5","q2","intraday","shuffled"):
         with np.load(HERE/f"primary_{label}.npz") as p:
             np.testing.assert_array_equal(p["seeds"],SEEDS)
-            for case,values in zip(p["cases"],p["rv"],strict=True):
+            cases = dict(zip(p["cases"],p["rv"],strict=True))
+            assert DIAGNOSTIC not in cases
+            if label in ("v5", "q2"):
+                cases[DIAGNOSTIC] = calibration_panel(label)
+            for case,values in cases.items():
                 assert np.isfinite(values).all()
                 for h,arr in contrasts(values).items():
                     for k,x in zip(STEPS,arr,strict=True):
@@ -60,6 +65,7 @@ def primary():
                         rows.append(dict(model=label,case=case,family=family,step=k,hypothesis=h,
                                          estimate=estimate,estimate_lo=lo,estimate_hi=hi,p=pval,**obs))
     summary=adjust(pd.DataFrame(rows),["model","family"])
+    summary = summary[summary.case != DIAGNOSTIC]
     summary.to_csv(HERE/"hypotheses.csv",index=False)
     changes=[]
     for old,new in (("v5","q2"),("q2","intraday"),("shuffled","intraday")):
@@ -80,12 +86,13 @@ def primary():
             changes.append(dict(old=old,new=new,case=case,step=k,hypothesis=h,
                                 family="primary" if case=="base" else "stress",
                                 change=mean,lo=lo,hi=hi,gained=gained,lost=lost,p=pval,**describe(delta)))
-    adjust(pd.DataFrame(changes),["old","new","family"]).to_csv(HERE/"paired_changes.csv",index=False)
-    # Reproduce the previous 19 population configurations and all 4 RV steps from the archived v5.
+    changes = adjust(pd.DataFrame(changes),["old","new","family"])
+    changes[changes.case != DIAGNOSTIC].to_csv(HERE/"paired_changes.csv",index=False)
+    # Reproduce the 18 eligible population configurations and all 4 RV steps from the archived v5.
     old=pd.read_csv(COMP/"hypothesis-checks/agent-population-behavior/summary.csv")
     merged=old.merge(summary.query('model=="v5"'),left_on=["scenario","step","hypothesis"],
                      right_on=["case","step","hypothesis"],validate="one_to_one")
-    assert len(merged)==19*4*3
+    assert len(merged)==18*4*3
     np.testing.assert_allclose(merged.estimate_x,merged.estimate_y,rtol=0,atol=2e-9)
 
 

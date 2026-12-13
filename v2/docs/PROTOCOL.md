@@ -2,7 +2,9 @@
 
 # Pre-analysis protocol
 
-How does market depth affect the feedback from delta hedging on expiration day? The original protocol gave H1 and H2 equal priority. We calibrate external shocks to minute returns on SPY, an ETF tracking the S&P 500. Dealer exposures and depth multipliers are experimental inputs.
+> **How to read the final report (p. 6).** H1 is the principal hypothesis about the daily effect of market depth. H2 and H3 are auxiliary hypotheses about the change near the close and the frequency of lower RV under long gamma. The [original protocol](https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/c002f175012c7f8c8c62ffc4543b0628079de3bf/PROTOCOL.md) gave H1 and H2 equal priority. The report organizes the questions differently. All three estimands, directions, tests and the joint Holm correction at 5% remain as specified.
+
+How does market depth affect the feedback from delta hedging on expiration day? We calibrate external shocks to minute returns on SPY, an ETF tracking the S&P 500. Dealer exposures and depth multipliers are experimental inputs.
 
 ## Simulation design
 

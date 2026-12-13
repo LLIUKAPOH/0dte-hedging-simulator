@@ -1,41 +1,41 @@
-# How Valuation of Volatility for Delta Changes the Hedge Effect
+# How the volatility input to delta changes the hedging effect
 
-Own valuation of volatility in v5 restrained the minute exposure of hedge. When the dealer was given volatility from the fixed hedge pair market, the positive gain to the last hour with negative gamma nearly doubled. With a positive gamma, the average effect sign changed at a five-minute step, although volatility still decreased in most pairs.
+Updating volatility from each market’s own returns dampened one-minute hedging effects in v5. Using the fixed-hedge control’s volatility instead nearly doubled H2 under negative gamma. Under positive gamma, the mean five-minute effect changed sign even though RV fell in most pairs.
 
-## Comparison on shocks alone
+## Comparing volatility signals under identical shocks
 
-Dealers recalculate the volume of the bid every minute at the price of the previous auction of their branch. Entrance to delta is a variance estimate known by the beginning of this minute. The proprietary EWMA v5 is updated after the trade as 0.97 × former variance + 0.03 × square of actual motion with the original lower limit. The measured RV is then counted from the realized motions of the branch itself.
+Dealers recalculate orders every minute using their own previous auction price and a variance estimate known before clearing. After each auction, the v5 EWMA updates to 0.97 × previous variance + 0.03 × squared return, subject to its original floor. We always measure RV from the market’s own returns.
 
-- **Your EWMA** It reproduces v5.
-- **EWMA monitoring** Taken before each auction from a fixed pair of branches of the same depth, including the valuation at the opening of the contract. The tape is formed on the same external shocks. This is a counterfactual intervention to assess feedback.
-- **At the opening** The dealer uses his own EWMA throughout the trading day, which is known to him by his opening. Actual yields continue to update the EWMA for the next opening.
+- **Own EWMA** uses the original v5 signal.
+- **Control EWMA** uses the paired fixed-hedge market’s estimate at the same depth before each auction, including the open. Both markets share external shocks. This counterfactual isolates feedback through the signal.
+- **Opening EWMA** holds each dealer’s opening estimate fixed intraday while actual returns continue to update the estimate for the next day.
 
-One fixed control at each depth fits all options, as boundary share transfers do not change price and intra-day fixed dealers do not trade. H2 is the difference between 0.5× and 2× in the strengthening of the hedge effect in the last hour relative to the previous one, gamma is negative. H3 considers the fraction of daily RV decreases at a depth of 1× with positive gamma. To compare the values, we additionally consider the average effect of active hedge against fixed. 256 paired scenarios, 1 warm-up session, 3 evaluation sessions. For RV5, average all five phases within scenarios, keeping the edges of each window.
+Each depth has a common fixed control because opening and closing transfers leave prices unchanged and fixed hedgers do not trade intraday. Under short gamma, H2 compares the final-hour change in the hedging effect at 0.5× and 2×. Under long gamma at 1×, H3 measures the fraction of declines in daily RV. We also report mean RV changes relative to the control. Each of 256 paired scenarios has one warm-up session and three measured sessions. Five-minute RV averages all five offsets, retaining boundary blocks.
 
-| Indicator | Your EWMA | EWMA monitoring | At the opening |
+| Outcome | Own EWMA | Control EWMA | Opening EWMA |
 |---|---:|---:|---:|
-| H2, minute RV, pp | +0,04067 | +0,07985 | +0,06402 |
-| H2, five-minute RV, pp | +0,03386 | +0,06045 | +0,05045 |
-| Average hedge effect at +γ, minute RV, pp | +0,04636 | +0,14346 | +0,10368 |
-| Number of minute RV decreases out of 256 | 2 | 1 | 3 |
-| Average hedge effect at +γ, five-minute RV, pp | −0,01851 | +0,01209 | −0,00170 |
-| Number of decreases of five-minute RV out of 256 | 224 | 182 | 189 |
+| H2, minute RV, pp | +0.04067 | +0.07985 | +0.06402 |
+| H2, five-minute RV, pp | +0.03386 | +0.06045 | +0.05045 |
+| Average hedge effect at +γ, minute RV, pp | +0.04636 | +0.14346 | +0.10368 |
+| One-minute RV declines out of 256 | 2 | 1 | 3 |
+| Average hedge effect at +γ, five-minute RV, pp | −0.01851 | +0.01209 | −0.00170 |
+| Five-minute RV declines out of 256 | 224 | 182 | 189 |
 
-## Quantity and uncertainty
+## Effect sizes and uncertainty
 
-For the two pre-named averages, take the difference "EWMA control minus its EWMA". Minute H2 grew up 0.03918 n. (95% Dee 0.03003…0.04834, Holm-adjusted p 7.83 × 10⁻¹⁵). In 118 pairs, the growth exceeded 0.01 pp, in 22 the decrease exceeded 0.01 pp The average minute effect of the +γ grew up 0.09710 n. (0.07156…0.12264, Holm-adjusted p 2.31 × 10⁻¹²). Growth exceeded 0.01 pp in 97 pairs, decrease in 4. Median difference in the second case +0.00437 pp Major changes in scenarios have a significant impact on the average. Intervals and an additional bootstrap by independent seed are given in [family of primary inspections](../primary_family.csv).
+The two prespecified contrasts subtract the own-EWMA effect from the control-EWMA effect. One-minute H2 rose by 0.03918 pp (95% CI 0.03003 to 0.04834, Holm-adjusted p = 7.83 × 10⁻¹⁵). Increases exceeded 0.01 pp in 118 pairs and decreases exceeded it in 22. Under long gamma, the mean one-minute effect rose by 0.09710 pp (0.07156 to 0.12264, Holm-adjusted p = 2.31 × 10⁻¹²). Increases exceeded 0.01 pp in 97 pairs and decreases in 4. The median difference of +0.00437 pp shows how strongly large changes affect the mean. The [primary tests](../primary_family.csv) include intervals and a bootstrap over independent seeds.
 
-At +γ and EWMA control, the five-minute RV decreased in 182 pairs, of which 173 decreased more than 0.01 pp. At the same time, 74 pairs of RV increased, of which 65 grew more than 0.01 pp. The total increases outweighed the total decreases. Point 95% binomial interval for the share of decreases of 65.1-76.6%. In this test, the share estimate and the average answer different questions. Values when the signal is frozen at the opening and incisions by RV5 are descriptive.
+Under long gamma with control EWMA, five-minute RV fell in 182 pairs and rose in 74. Changes exceeded 0.01 pp in 173 declines and 65 increases. The total increases outweighed the declines. The pointwise 95% binomial interval for the share of declines is 65.1–76.6%. The majority and mean answer different questions. Opening-EWMA and five-minute comparisons are descriptive.
 
 ## Reproduction
 
-From the root of the project:
+Run from the repository root.
 
 ~~~sh
-.venv/bin/python comparison/hypothesis-checks/six-defense-checks/04-volatility/run.py
-.venv/bin/python comparison/hypothesis-checks/six-defense-checks/04-volatility/verify.py
+v5/.venv/bin/python comparison/hypothesis-checks/six-defense-checks/04-volatility/run.py
+v5/.venv/bin/python comparison/hypothesis-checks/six-defense-checks/04-volatility/verify.py
 ~~~
 
-For the second command, you need the saved thresholds from Check 6. [General plan](../PLAN.md), [paired RV on windows and seed](pairs.csv.gz), [Effects of active hedge and share of decreases](levels.csv), [direct comparison of rules](changes.csv), [Primary contrasts according to seed](primary_seed.csv). All RV values are expressed as a percentage for the corresponding window, their difference in pp. Lower and higher columns count strict changes in each direction, lower_001 and higher_001 - beyond ±0.01 pp.
+The second command requires the thresholds from check 6. See the [plan](../PLAN.md), [RV by window and seed](pairs.csv.gz), [hedge effects and decline shares](levels.csv), [rule comparisons](changes.csv) and [primary contrasts by seed](primary_seed.csv). RV is in percent of the relevant window and differences in pp. The fields `lower` and `higher` count strict changes. The fields `lower_001` and `higher_001` count changes beyond ±0.01 pp.
 
-The implementation uses a design feed of external shocks and an aggregated form of v5 clearing. [Reconciling the base](audit.json) Verifies the returns and applications for a full-time 100-agent engine. [Independent verification of amended rules](full_agent_audit.csv) play them in full function v5 in memory for five seed, taking into account the balances of agents. The maximum difference in returns was 2.24 × 10⁻¹³ or less in absolute terms. Trading decisions, variance tapes, trade sizes and residual delta within the tolerances from check.py also matched.
+The implementation uses common external shocks and aggregate v5 clearing. The [baseline audit](audit.json) checks returns and orders against the full 100-agent engine. The [independent verification](full_agent_audit.csv) repeats the modified rules in memory using the full v5 function and agent balances for five seeds. The maximum absolute return discrepancy was at most 2.24 × 10⁻¹³. Trade decisions, variance paths, volumes and residual delta also matched within the verifier’s tolerances.

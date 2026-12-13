@@ -1,6 +1,6 @@
 # Till count. Temporary depth reduction after heavy movement
 
-Basic v5 with its frozen parameters, composition 40/20/20/20, every minute delta at the previous price and one series of ± 650 units. The sample is 256 independent seed 96310000-96310255, common to the four experiments of the project; four days, the first heating. News, applications, and initial states match within pairs. Only the aggregate tilt of the supply of liquidity by fundamentalists changes: in episodes of withdrawal it is half the nominal one. The rules of price return to the fundamental and instantaneous transfer of news in linear clearing are the same; the price impact of this net flow during an episode is twice as large.
+Use frozen v5 parameters, the 40/20/20/20 composition and one call series with aggregate exposure of ±650 units. Update delta every minute using the previous price. All four studies share 256 independent seeds (96,310,000–96,310,255). Discard the first of four sessions. Match news, client orders and initial states within pairs. During liquidity withdrawals, halve the aggregate slope of fundamentalist demand while keeping price adjustment and news transmission fixed. This doubles the immediate price impact of a given net order.
 
 **Four regimes.**
 1. Constant nominal depth.

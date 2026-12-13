@@ -1,6 +1,6 @@
 {
-  "settings": 67,
-  "pair_rows": 591872,
+  "settings": 66,
+  "pair_rows": 581632,
   "seeds": [
     48000000,
     48000255
@@ -20,11 +20,11 @@
       "max_abs_error_rv_pp": 5.883493692238062e-11
     },
     "population_fixed": {
-      "n": 64512,
+      "n": 61440,
       "max_abs_error_rv_pp": 2.531308496145357e-13
     },
     "population_lag": {
-      "n": 64512,
+      "n": 61440,
       "max_abs_error_rv_pp": 8.830003395132735e-11
     }
   }

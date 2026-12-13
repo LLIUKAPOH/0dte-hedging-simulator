@@ -1,18 +1,18 @@
-# Daytime P&L update hedge every 5 and 15 minutes
+# Daily P&L under 5- and 15-minute hedging
 
-At a depth of 1×, dealers have a higher average P&L on a 15-minute schedule, and a smaller range of daily results on a 5-minute schedule. P&L is the change in the value of money and shares, taking into account options calculations. The unit is model money per session. Inside each pair, external shocks, agent memory windows and position sizes are recorded. The three days after heating are averaged within each of the 256 seed.
+At depth 1×, dealers earn higher mean P&L with 15-minute hedging and experience less daily dispersion with 5-minute hedging. P&L measures changes in cash and marked-to-market shares after option settlement, in model currency per day. Each pair shares shocks, memory windows and position sizes. We average the three measured days after warm-up within each of 256 seeds.
 
-| gamma dealers | Average P&L Group, 5 → 15 min | Standard deviation by day, 5 → 15 minutes | Doubles winning 15 minutes, individual 95% CI |
+| Dealer gamma | Mean group P&L, 5 → 15 min | Daily standard deviation, 5 → 15 min | Paired gain at 15 min, pointwise 95% CI |
 |---|---:|---:|---:|
-| Negative | −34,02 → −28,75 | 100,37 → 108,78 | +5,27 [1,78; 8,77] |
-| Positive | −58,00 → −52,91 | 96,93 → 101,57 | +5,09 [2,59; 7,59] |
+| Negative | −34.02 → −28.75 | 100.37 → 108.78 | +5.27 [1.78; 8.77] |
+| Positive | −58.00 → −52.91 | 96.93 → 101.57 | +5.09 [2.59; 7.59] |
 
-With a negative gamma and a depth of 0.5×, the average result changes sign (−4.77 → +10.03). With a positive gamma at the same depth, 15 minutes yield both a smaller average loss and a slightly smaller observed spread. The risk comparison for daily standard deviations is descriptive.
+At depth 0.5×, mean P&L changes sign under negative gamma (−4.77 → +10.03). Under positive gamma the 15-minute schedule produces a smaller mean loss and slightly less dispersion. The comparison of daily standard deviations is descriptive.
 
-## The remaining participants 1×
+## Other agents at 1×
 
-The slower half of the fundamentalists, on average, earned about half of their earnings 13 on the day of the event against approximately −2 The fast one. The paired intervals of the differences are wide and include zero. Simultaneously with the reaction, the fundamentalists change the size of the application and the constant shift in the assessment. In chartists with negative gamma, the long half of the periods was ahead of the short by 0.68 at 5 minutes and 0.55 at 15 minutes. With a positive gamma score of +0.40 and +0.51; the first interval includes zero, the second lower limit +0.07. Comparisons are descriptive. A separate random stream of customer shares gave about −190 on the group in all four cases.
+The slower half of fundamentalists averaged about +13 daily per agent versus roughly −2 for the faster half. Paired intervals were wide and included zero. Order size and valuation bias also vary with response speed. Under negative dealer gamma, longer-memory chartists outperformed shorter-memory chartists by 0.68 at 5 minutes and 0.55 at 15 minutes. Under positive gamma the differences were +0.40 and +0.51. The first interval includes zero and the second starts at +0.07. These comparisons are descriptive. Clients’ random orders contributed about −190 in group P&L in all four cases.
 
-[Plan](PLAN.md) · [Groups](groups.csv) · [All agents with their parameters](individual.csv) · [Half of the groups](paired.csv) · [Paired schedule differences](direct.csv) · [Customer and Dealer P&L Components](components.csv) · [Day briefcases](daily.npz).
+[Plan](PLAN.md) · [Groups](groups.csv) · [All agents with their parameters](individual.csv) · [Within-group comparisons](paired.csv) · [Paired schedule differences](direct.csv) · [Client and dealer P&L components](components.csv) · [Daily portfolios](daily.npz).
 
-The team from the root of the project: `.venv/bin/python comparison/dealer-hedging/agent-pnl/schedules/check_schedules.py`. A daily baseline check panel is required in the parent directory. Each line of the archive configuration indicates depth, gamma, and hedge interval; 0 stands for fixed initial hedge. In direct.csv, the difference is first minus second. All modes use three depths and both characters, which gives 24 configurations, including the previous 0 and the previous ones 1. On the two seed of each new mode, all the original outputs exactly matched the schedule engine. On the whole array, the maximum absolute inconsistency of the amount of daily P&L 100 agent — 3.06 × 10⁻⁸ or less.
+Activate the v5 environment and run `python comparison/dealer-hedging/agent-pnl/schedules/check_schedules.py` from the project root. Use the daily baseline panel in the parent directory. Each configuration records depth, gamma and hedge interval. Zero denotes a fixed hedge. In `direct.csv` differences are first minus second. Three depths, two signs and four schedules (including the original 0 and 1) give 24 configurations. For two seeds per new configuration all outputs matched the schedule engine exactly. The absolute sum of daily P&L across 100 agents never exceeded 3.06 × 10⁻⁸.

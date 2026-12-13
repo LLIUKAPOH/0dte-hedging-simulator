@@ -1,47 +1,47 @@
-# Simultaneous and Distributed Dealers
+# Synchronous versus staggered dealer hedging
 
-With base depth and a positive gamma of v5, the result for hedges every five minutes and RVs in 15 minutes increments is highly dependent on whether all dealers go to one auction. RVs are higher than fixed control in all 256 comparisons. When dealers update the same positions at the same individual frequency at different minutes of the cycle, the RV is below fixed control at 255 out of 256 comparisons. The average difference varies from +0.000156 to −0.010742 pp daily RV.
+With positive gamma at baseline depth, 15-minute RV rose relative to the fixed opening hedge in all 256 pairs when all dealers traded together every five minutes. When dealers staggered their trades but retained the same individual frequency, RV fell in 255 of 256 pairs. The mean change in daily RV shifted from +0.000156 to −0.010742 pp.
 
-## How many times out of 256 RVs have decreased
+## Pairs with lower RV out of 256
 
-Each cell compares the corresponding variant to a fixed initial hedge at the same external shocks and at the same observation step. The numerator counts individual runs in which the average RV for three days is strictly less than the control one. No one.
+Each cell counts scenarios in which mean daily RV over three days was strictly lower than with a fixed opening hedge. Both paths share external shocks and sampling times. There were no ties.
 
-| Schedule of each dealer | Enforcement | RV 1 min | RV 3 min | RV 5 min | RV 15 min |
+| Dealer hedge interval | Timing | RV 1 min | RV 3 min | RV 5 min | RV 15 min |
 |---|---|---:|---:|---:|---:|
-| Once in 3 minutes | simultaneously | 3 | 119 | 256 | 245 |
-| Once in 3 minutes | Different minutes | 38 | 256 | 256 | 255 |
-| 5 minutes | simultaneously | 1 | 227 | 215 | 0 |
-| 5 minutes | Different minutes | 77 | 256 | 256 | 255 |
-| 15 minutes | simultaneously | 2 | 116 | 176 | 153 |
-| 15 minutes | Different minutes | 103 | 256 | 256 | 256 |
+| 3 minutes | Synchronous | 3 | 119 | 256 | 245 |
+| 3 minutes | Staggered | 38 | 256 | 256 | 255 |
+| 5 minutes | Synchronous | 1 | 227 | 215 | 0 |
+| 5 minutes | Staggered | 77 | 256 | 256 | 255 |
+| 15 minutes | Synchronous | 2 | 116 | 176 | 153 |
+| 15 minutes | Staggered | 103 | 256 | 256 | 256 |
 
-When spaced, the minute RV is above the fixed control in most pairs for all three schedules. At the same time, it is below the minute RV synchronous mode in 254, 255 and 254 pairs, respectively. Two comparisons answer different questions.
+At all three hedge intervals, staggered trading raised one-minute RV relative to a fixed hedge in most pairs. Compared with synchronous trading at the same frequency, it lowered one-minute RV in 254, 255 and 254 pairs respectively.
 
 ## What happens inside a 15-minute block
 
-The square of the sum of minute returns is equal to the sum of their squares plus double the sum of pairwise products. When neighboring price changes are directed in different directions, their product is negative. Therefore, an increase in the sum of minute squares may be accompanied by a fall in the sum of squares of block yields. In the table, all values represent the average paired changes in amounts in percentage units², for hedge every five minutes.
+The squared block return equals the sum of squared one-minute returns plus twice the sum of all pairwise products within the block. Returns of opposite signs yield a negative product. A rise in the sum of squared one-minute returns can therefore coincide with a fall in the sum of squared block returns. The table shows mean paired changes in pp² for five-minute hedging.
 
-| Comparison with a fixed hedge | Minute squares | Works within blocks | Amount for blocks of 15 minutes |
+| Relative to fixed hedge | Sum of squared one-minute returns | Twice the sum of cross-products | Change in sum of squared 15-minute returns |
 |---|---:|---:|---:|
-| Simultaneous transactions | +0,037233 | −0,036942 | +0,000291 |
-| Separated deals | +0,001630 | −0,023059 | −0,021428 |
+| Simultaneous transactions | +0.037233 | −0.036942 | +0.000291 |
+| Staggered trades | +0.001630 | −0.023059 | −0.021428 |
 
-In the synchronous case, the two major terms are almost mutually compensated. During the separation, the contribution of minute squares drops sharply, and the sum becomes negative. Works include all the yield pairs within the block. These numbers measure change relative to control, and the output refers to the sum of squares before root extraction. The average changes in the RV itself are shown in pp in a separate CSV column.
+With synchronous trading, the two terms nearly cancel. Staggering reduces the first term enough to make the total negative. This decomposition applies before taking the square root. The CSV reports mean changes in RV itself in a separate column in pp.
 
 ## Design, data and reproduction
 
-Used 20 dealers, frozen parameters v5, depth 1×, positive gamma and the same 256 seed as in the previous full table. For each seed and interval, a separate RNG stream distributes dealers in phases and selects an overall cyclical shift. The number of dealers in any two phases differs by a maximum of one. Appointment is permanent for four sessions. All dealers have the same number of scheduled updates in both modes, positions and turnover may diverge. The option changes both the simultaneity of trades and the time of updates within the day, including the last minutes before the expiry. The phases of the observation blocks are recorded from the opening. Each seed has seven market trajectories. Four RV scales are obtained from each. Depths and other methods of phase distribution require separate checks. The frequencies presented are descriptive.
+We use 20 dealers, the frozen v5 parameters, depth 1×, positive gamma and the same 256 seeds as the earlier grid. For each seed and interval, a separate random stream assigns dealers to times within a cycle and selects a common offset. Group sizes differ by at most one and assignments stay fixed for four sessions. Each dealer has the same number of scheduled updates under both rules, but positions and turnover may differ. Staggering also changes when dealers trade near expiry. Sampling starts at the open. Each seed produces seven market paths at four RV sampling intervals. These counts are descriptive and need separate checks at other depths or with different assignments.
 
 - [Plan before calculating new results](PLAN-mechanism.md)
 - [Changing the schedule in the engine](mechanism_market.py)
-- [Script of modeling and verification](mechanism.py)
-- [7,168 lines on modes, steps and seed](mechanism_raw.csv)
+- [Simulation and validation](mechanism.py)
+- [7,168 observations by rule, sampling interval and seed](mechanism_raw.csv)
 - [36 paired comparisons, including direct schedule comparisons](mechanism_summary.csv)
 
-A command from the root of the project for a Python 3.12 environment with v5 dependencies
+Run from the repository root with Python 3.12 and the v5 dependencies installed.
 
 ```sh
 v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-clock-checks/mechanism.py
 ```
 
-The script compares all outputs elementally with the previous engine for the selected control seed. The stored RV values are exactly the same for 2,304 observations (256 seed, fixed mode and two previously verified schedules, the three previous steps). Built-in checks cover the number of updates per dealer, group uniformity, no unscheduled transactions in controls, money and stock retention, and component identity for each day and pair difference. An artificial leap with immediate return checks the sign and the multiplier two in the component of the works.
+For a control seed, the script compares all outputs element by element with the earlier engine. All 2,304 archived RV values matched exactly across 256 seeds, three rules and three sampling intervals. Checks cover the number of updates per dealer, group sizes, control schedules, cash and share conservation and the decomposition for each day and paired difference. A synthetic jump followed by an immediate reversal tests the sign and factor of two in the cross-products.

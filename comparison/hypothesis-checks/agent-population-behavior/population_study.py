@@ -19,7 +19,6 @@ SEEDS = range(48000000,48000256)
 STEPS = (1,3,5,15)
 SCENARIOS = {
     "base": {},
-    "size50": dict(population=(20,10,10,10)),
     "size200": dict(population=(80,40,40,40)),
     "mix50_10": dict(population=(50,10,20,20),per_agent=True),
     "mix20_40": dict(population=(20,40,20,20),per_agent=True),
@@ -34,6 +33,13 @@ for rev in (.5,1.25):
         SCENARIOS[f"trend{trend}_rev{rev}"] = dict(trend_factor=trend,reversion=rev)
 for low,high in [(5,10),(10,20),(20,30)]:
     SCENARIOS[f"memory{low}_{high}"] = dict(memory=(low,high))
+
+# Section 2.2 applies to every released panel. The historical correction
+# still needs the excluded design, reconstructed in memory by the summaries.
+DIAGNOSTIC = "size50"
+DEBUG_CONFIG = dict(population=(20,10,10,10))
+assert all(sum(c.get("population", (40,20,20,20))) >= 100 for c in SCENARIOS.values())
+
 
 def block(job, *, config=None, depth_scale=1.):
     scenario, first = job

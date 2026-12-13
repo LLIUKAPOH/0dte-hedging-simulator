@@ -1,27 +1,27 @@
-# Hedging with two signs of dealer gamma
+# Hedging under positive and negative dealer gamma
 
-Model v5 on Black Scholes. For positive gamma, dealers hold a call, for negative - write them out. Each sign has its own control with a fixed initial hedge. A schedule of 1, 3, 5 or 15 minutes determines the moments of trades and changes the trajectory. The RV step of 1, 3, 5 or 15 minutes determines which non-intersecting returns to measure the volatility of the same trajectory. The schedule and RV windows are tied to the opening. The depth multiplier specifies the tilt of liquidity providers’ orders. The standard position size, calibration, and execution rules remain v5.
+In v5, dealers use Black–Scholes delta and either hold calls (positive gamma) or write them (negative gamma). Each sign has its own fixed opening hedge. Changing the hedge interval (1, 3, 5 or 15 minutes) changes trade times and price paths. Changing the RV interval (also 1, 3, 5 or 15 minutes) changes the nonoverlapping returns measured on each path. Both grids start at the open. Depth scales the slope of liquidity providers’ demand. Position size, calibration and execution follow baseline v5.
 
-[Open tables and charts for both gamma dealer signs](../h3-rv-depth/Depth%20and%20hedging.html). The selected depth is saved when switching between four pages. [Sensitivity checks for schedules and new scenarios](../h3-clock-checks/README.md).
+The [interactive tables and charts](../h3-rv-depth/Depth%20and%20hedging.html) retain the selected depth across four pages. See [schedule sensitivity and independent replication](../h3-clock-checks/README.md).
 
 ## Files and results
 
-- [Protocol](PLAN.md) fixes the design and the rule of output.
-- [Summary table](summary.csv) contains 2 characters × 40 depths × 4 schedules × 4 measurement steps = 1280 cells.
-- [Paired data](raw.csv) It contains 81,920 lines. The key is dealer gamma sign, depth, seed and step RV. Each RV is the average of three daily values after one heating session; the rv_frozen column gives control, the other four columns are active modes.
-- In each cell, 256 pairs. wins refers to a strict decrease in RV in an active hedge, losses - increase, ties - exact equality. fraction - wins / (wins + losses). mean_pp and median_pp refer to the difference in RV active and fixed hedge in percentage points. prob_low, prob_high and ci_low, ci_high - individual 95% intervals for the share and average, respectively.
-- direction = lower or higher when a majority of the mark concerned is significant after the general amendment Holm for 1280 bilateral signs tests; inconclusive means that the data for most at this level is not enough. The old enlargement applied one-sided criteria with another family of amendments. Therefore, the old RV values are reproduced accurately, and the boundaries of statistical support may vary.
-- Comparisons of the difference of gamma dealer signs, comparisons of individual schedules with each other and continuous depth boundaries for these statuses are not established. The protocol measures the change in volatility within the model; these are scenario results for the same 256 seed.
+- The [protocol](PLAN.md) sets the design and decision rule.
+- The [summary](summary.csv) contains 2 gamma signs × 40 depths × 4 schedules × 4 sampling intervals = 1,280 cells.
+- [Paired data](raw.csv) contain 81,920 rows keyed by gamma sign, depth, seed and RV interval. Each RV averages three sessions after one warm-up day. `rv_frozen` gives the fixed control and the other four columns give the rebalancing schedules.
+- Each cell contains 256 pairs. `wins`, `losses` and `ties` count decreases, increases and exact ties relative to the fixed hedge. `fraction` equals wins divided by wins plus losses. `mean_pp` and `median_pp` summarize rebalanced minus fixed RV in pp. `prob_low` and `prob_high` bound the individual 95% interval for the share, and `ci_low` and `ci_high` bound the interval for the mean.
+- A direction of `lower` or `higher` identifies a significant majority after Holm correction across 1,280 two-sided sign tests. Otherwise the result is `inconclusive`. The earlier grid used one-sided tests with a different correction family, so identical RV values can yield different significance thresholds.
+- These comparisons use the same 256 scenarios. They establish neither direct differences between signs or schedules nor a continuous depth threshold.
 
-## What's going on in this sample?
+## Results
 
-With positive gamma, a significant majority of decreases are observed in 393 of 640 cells, increases in 134; in 113, the direction is not established. For negative gamma, the corresponding numbers are 8, 546, and 86. These frequencies characterize the composition of the chosen grid; the depths are unevenly located. All eight cells of significant reduction with negative gamma fall on the hedge and step RV 3 minutes at a depth of 0.5× (one point), or on the hedge once every 5 minutes and RV 15 minutes at depths from 0.5× to 2× (seven points).
+With positive gamma, 393 of 640 cells showed a significant majority of decreases, 134 showed increases and 113 were inconclusive. For negative gamma the counts were 8, 546 and 86. These frequencies depend on the uneven depth grid. The eight significant reductions under negative gamma occurred at 0.5× with both intervals at three minutes (one cell) or at 0.5×–2× with five-minute hedging and 15-minute sampling (seven cells).
 
-Primary 1×, once-in-a-lifetime 3 minutes and RVs 5 minute 256 trajectories with positive gamma showed a decrease relative to their control (average) −0.02757 pp); if gamma is negative, all 256 showed an increase (average) +0.03776 pp. When the hedge every 5 minutes and RV for 15 minutes, the directions changed, and the values were much smaller: respectively +0.000156 and −0.000161 pp. No one was exactly equal in any cell.
+At 1× with three-minute hedging and five-minute sampling, RV fell in all 256 positive-gamma pairs (mean −0.02757 pp) and rose in all 256 negative-gamma pairs (+0.03776 pp). With five-minute hedging and 15-minute sampling the signs reversed and the effects were much smaller at +0.000156 and −0.000161 pp respectively. There were no exact ties in any cell.
 
 ## Reproduction
 
-From the root of the project, in Python 3.12 with dependencies v5/requirements.txt:
+Run from the repository root using Python 3.12 and `v5/requirements.txt`.
 
 ```sh
 python comparison/hedge-frequency-and-rv/h3-signed-rv-depth/run.py --workers 4
@@ -30,4 +30,4 @@ python comparison/hedge-frequency-and-rv/h3-signed-rv-depth/build_view.py
 python -m unittest discover -s comparison/hedge-frequency-and-rv/h3-signed-rv-depth -p 'test_signed_depth.py'
 ```
 
-A second command is sufficient to re-report the saved pairs. The driver uses a proven h3-frequency simulator, a common seed list, and an h3-frequency-depth grid. Before the main simulation, checks both positions and both modes on the original 64 seed of the main v5 at its five depths. When assembled, it checks positive gamma with stored paired RV h3-rv-depth in all old cells and the coincidence of a fixed path at two signs. All calls have balance checks and no hedge flow off schedule. When reading for the summary, the keys, limb, completeness and reference to the previous pairs are checked. An independent check of the stored CSV recalculates the direction of each 1280 Cell and step-by-step Holm correction. To play with this directory, you need source releases and comparison directories on the relative paths used by the driver.
+The second command alone summarizes saved pairs. The driver uses the `h3-frequency` simulator, common seeds and the `h3-frequency-depth` grid. It first checks both gamma signs and both hedge rules against the original 64 v5 seeds at five depths. It verifies earlier positive-gamma cells against `h3-rv-depth` and checks that fixed paths match across signs. Further checks cover cash and share conservation, scheduled trades, keys, finite values, completeness and agreement with earlier pairs. An independent test recomputes all 1,280 classifications and the step-down Holm correction from CSV. Keep the original relative paths to the model and comparison directories.

@@ -4,9 +4,11 @@
 
 This replication preserves the original hypotheses and dealer rules. We fix the news response and amplitude at the values selected in the earlier autocorrelation study before examining the final seeds.
 
+> **How to read the final report (p. 6).** H1 is the principal hypothesis about the daily effect of market depth. H2 and H3 are auxiliary hypotheses about the change near the close and the frequency of lower RV under long gamma. The [original protocol](https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/c002f175012c7f8c8c62ffc4543b0628079de3bf/PROTOCOL.md) gave H1 and H2 equal priority. The report organizes the questions differently. All three estimands, directions, tests and the joint Holm correction at 5% remain as specified.
+
 ## Research question
 
-How does market depth change the feedback from delta hedging on expiration day? H1 and H2 have equal priority. H3 asks how often hedging stabilizes the market. SPY, an ETF tracking the S&P 500, supplies calibration data. Dealer exposures and depth multipliers are experimental inputs.
+How does market depth change the feedback from delta hedging on expiration day? H3 asks how often hedging stabilizes the market. SPY, an ETF tracking the S&P 500, supplies calibration data. Dealer exposures and depth multipliers are experimental inputs.
 
 ## Paired design
 

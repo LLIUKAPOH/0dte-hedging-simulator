@@ -1,41 +1,41 @@
-# 3. How accurately the market price reflects the fundamental value
+# Price accuracy relative to fundamental value
 
-**With a positive gamma and a hedge every three minutes, the five-minute RV declined in all 256 pairs, and the average absolute deviation from the fundamental rose in 253 pairs.** The average deviation was 1.445 bp in a dynamic hedge and 1.359 bp in a fixed one. Primary difference +0.0861 bp, individual 95% t-interval from +0.0803 to +0.0918. In this configuration, a smaller five-minute RV was followed by a less accurate price.
+**Under long gamma with three-minute hedging, five-minute RV fell in all 256 pairs while absolute pricing error rose in 253.** The mean error rose from 1.359 bp with a fixed hedge to 1.445 bp with rebalancing. The primary paired difference was +0.0861 bp (individual 95% t interval +0.0803 to +0.0918).
 
 ## Comparison of full sessions
 
-Depth 1×, 256 independent seed with paired news and customer flow, one day of warm-up and three days of measurements. Each auction is compared to the true public value for the simulator after the news. The error in the base points is 10,000 × |ln P − ln F|. The order of averaging is first minutes of the day, then three days of one run. In fixed control, a stock hedge is set at each opening and held all day. In dynamic branches, the dealer uses the price available before the auction. The average five-minute RV includes all five phases with shortened blocks at the boundaries.
+At depth 1×, 256 independent seeds generate paired news and client orders for one warm-up day and three measured days. After each auction we compare price P with the post-news public fundamental value F. Error in basis points is 10,000 × abs(ln P − ln F). We average first over minutes within a day and then over three days per seed. The control keeps its opening hedge. Dynamic hedgers use the last observed price. Five-minute RV averages all five offsets, including short boundary blocks.
 
-| Gamma | hedge | Change in price error, b.p. [95% DI] | Change RV1/RV5, pp | RV5 declines |
+| Gamma | Hedge interval | Pricing error change (bp) [95% CI] | One-/five-minute RV change (pp) | Five-minute RV declines |
 |---|---:|---:|---:|---:|
-| Negative | 1 minute | +0,2194 [+0,2083; +0,2306] | +0,02557 / +0,04334 | 0/256 |
-| Negative | 3 minutes | +0,1600 [+0,1535; +0,1664] | +0,02193 / +0,03707 | 0/256 |
-| Positive | 1 minute | +0,1087 [+0,0995; +0,1180] | +0,04636 / −0,01851 | 224/256 |
-| Positive | 3 minutes | +0,0861 [+0,0803; +0,0918] | +0,02080 / −0,02684 | 256/256 |
+| Negative | 1 minute | +0.2194 [+0.2083, +0.2306] | +0.02557 / +0.04334 | 0/256 |
+| Negative | 3 minutes | +0.1600 [+0.1535, +0.1664] | +0.02193 / +0.03707 | 0/256 |
+| Positive | 1 minute | +0.1087 [+0.0995, +0.1180] | +0.04636 / −0.01851 | 224/256 |
+| Positive | 3 minutes | +0.0861 [+0.0803, +0.0918] | +0.02080 / −0.02684 | 256/256 |
 
-All differences subtract fixed control. The threshold of 0.01 pp refers to changes in RV. In the basic configuration, the five-minute RV decrease exceeded this threshold of 255 pairs. Exact individual 95% probability interval **anyone** 256 out of 256 decreases from 98.57% to 100%. The main finding in the Holm family relates to a price error with a positive gamma and a hedge every three minutes. The rest of the comparisons and intervals are descriptive.
+Differences subtract the fixed control. In the primary configuration, five-minute RV fell by more than 0.01 pp in 255 pairs. The exact pointwise 95% interval for the probability of any decline (256/256) is 98.57% to 100%. Only the pricing-error contrast for long gamma and three-minute hedging enters the primary Holm family. Other comparisons and intervals are descriptive.
 
-## One news item from the general state
+## A single news shock from a common starting state
 
-Fourth session, before the auction at 14:00 New York. For each gamma sign and schedule, both branches inherit the same stock stock, signal condition, variance estimate, distance to strike and fundamental. In the first, dealers continue to update the hedge, in the second they keep the stock available to the fork. Serve +1, −1 or 0 A conditional standard deviation of the public news of that day and half an hour. In the auction itself, we further disable random customer applications, and after the first auction, new news. Horizon 1 is the price of the first auction with momentum. The table shows **extra-absolute error of price** if the hedge is continued, in the b.p., for a positive gamma and schedule three minutes.
+Just before 14:00 New York time in session four, each sign and schedule splits into two paths with identical stock holdings, signals, variance, moneyness and fundamental value. One path continues hedging and the other freezes holdings. We apply a shock of +1, −1 or 0 conditional standard deviations for that day and half-hour. Random client orders stop at the shock auction and news stops afterward. Horizon 1 includes the shock auction. The table shows additional absolute pricing error in bp from continued hedging under long gamma and three-minute rebalancing.
 
-| Impulse | In 1 auction | In 5 | In 15 |
+| Shock | After 1 auction | After 5 | After 15 |
 |---|---:|---:|---:|
-| Positive | +0,3572 | +0,0590 | +0,0026 |
-| Negative | +0,4307 | +0,0352 | +0,0019 |
-| Zero | +0,4400 | +0,0308 | +0,0021 |
+| Positive | +0.3572 | +0.0590 | +0.0026 |
+| Negative | +0.4307 | +0.0352 | +0.0019 |
+| Zero | +0.4400 | +0.0308 | +0.0021 |
 
-At the first minute, the dealer still uses the previous price. The initial change in return from the news itself relative to zero momentum is the same when the hedge continues and freezes. Therefore, the error difference in the first column cannot be attributed entirely to the reaction to this news. In the paired data, the response deviations from the new fundamental are available minus the zero pulse of the same branch. At the fifth minute, the continuation of the three-minute hedge with a positive gamma increased the module of such an error by an average of 0.0394 bp with positive news and by 0.0449 bp with negative news. By the fifteenth minute, both differences are less than 0.001 bp. It is an experience with isolated momentum at a given time. In real SPY quotes, the fundamental value is hidden minute by minute.
+The first dealer order uses the previous price. The news-induced return relative to zero shock is initially identical across the two paths, so the first-column gap cannot be attributed entirely to news. The paired data also isolate the response relative to each path’s zero-shock case. At minute five, continued hedging raised that absolute response error by 0.0394 bp after positive news and 0.0449 bp after negative news. Both differences fell below 0.001 bp by minute 15. This isolates one shock at a specific time. Minute-by-minute fundamental value is unobservable in SPY quotes.
 
 ## Data and reproduction
 
-- [Daytime pairs](day_pairs.csv), [daily statistics](day_summary.csv), [exact individual intervals of probability of reduction](direction_intervals.csv), [primary contrast in seed](primary_seed.csv).
-- [Impulse pairs](impulse_pairs.csv.gz) contain the log-price minus the log-fundamental in the b.p. and separately the residue of the reaction after subtracting the zero momentum. [Summary](impulse_summary.csv) Contains average level errors and point intervals for each configuration.
-- [run.py](run.py) Verifies the initial dynamics with the standard v5 or archival 100-agent implementation of the three-minute schedule. The positive impulse response for each sign and schedule is checked against the earlier single news model; the maximum yield error is less 5 × 10⁻¹⁶. [verify.py](verify.py) Independently compares the full prices from the 100-agent calculation with the accumulated news feed since the opening of the first day and compares the initial pairs. The maximum error of the average distance is less 3 × 10⁻¹² b.p. [Testing of the core](audit.json), [discharge-check](verify.json), [preplan](../PLAN.md).
+- [Daily pairs](day_pairs.csv), [daily results](day_summary.csv), [exact pointwise intervals for decline probabilities](direction_intervals.csv), [primary contrast by seed](primary_seed.csv).
+- [Impulse pairs](impulse_pairs.csv.gz) include log price minus log fundamental value in bp and the remaining response after subtracting the zero-shock case. The [summary](impulse_summary.csv) gives mean errors and pointwise intervals by configuration.
+- [run.py](run.py) checks baseline paths against v5 or the archived 100-agent three-minute implementation. The positive shock response matches the earlier single-news study across signs and schedules within 5 × 10⁻¹⁶ in returns. [verify.py](verify.py) compares full 100-agent prices with cumulative news from the first opening and checks paired results. The maximum mean error discrepancy is below 3 × 10⁻¹² bp. See the [engine audit](audit.json), [verification results](verify.json) and [plan](../PLAN.md).
 
-From the root of the repository:
+Run from the repository root.
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python comparison/hypothesis-checks/six-defense-checks/03-price-discovery/run.py
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python comparison/hypothesis-checks/six-defense-checks/03-price-discovery/verify.py
+PYTHONDONTWRITEBYTECODE=1 v5/.venv/bin/python comparison/hypothesis-checks/six-defense-checks/03-price-discovery/run.py
+PYTHONDONTWRITEBYTECODE=1 v5/.venv/bin/python comparison/hypothesis-checks/six-defense-checks/03-price-discovery/verify.py
 ```

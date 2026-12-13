@@ -6,6 +6,7 @@ from scipy.stats import binomtest, t, ttest_1samp
 
 from population_study import HERE, SCENARIOS, SEEDS, STEPS
 from inference import holm
+from holm_history import DIAGNOSTIC, population_rows
 
 
 def interval(x):
@@ -36,6 +37,9 @@ def main():
     assert baseline.index.equals(ref.index)
     err=(baseline[["fixed","active"]]-ref[["fixed","active"]]).abs().max().max()
     assert err < 1e-13
+    assert set(p.scenario) == set(SCENARIOS)
+    # Recover the complete family in memory, then export only eligible rows.
+    p = pd.concat([p, population_rows()], ignore_index=True)
     p["effect"]=p.active-p.fixed
     w=p.pivot(index=["scenario","step","seed"],columns=["gamma","depth","window"],values="effect")
     def growth(d):
@@ -43,7 +47,7 @@ def main():
     values=pd.DataFrame({"H1":w[-1,.5,"day"]-w[-1,2.,"day"],
                          "H2":growth(.5)-growth(2.),"H3_rv":w[1,1.,"day"]}).reset_index()
     assert np.isfinite(values[["H1","H2","H3_rv"]]).all().all()
-    save(values,"seed_contrasts.csv.gz")
+    save(values[values.scenario != DIAGNOSTIC],"seed_contrasts.csv.gz")
     rows=[]
     for (scenario,step), group in values.groupby(["scenario","step"]):
         base=values[(values.scenario=="base")&(values.step==step)].set_index("seed").sort_index()
@@ -76,6 +80,7 @@ def main():
                 h3_decreases_over_001=int((x<-.01).sum()) if h=="H3" else np.nan))
     result=pd.DataFrame(rows)
     adjust(result,"p");adjust(result,"change_p")
+    result = result[result.scenario != DIAGNOSTIC]
     save(result,"summary.csv")
     print("Baseline RV cells validated:",len(ref)*2,"max error",err)
     for step in STEPS:

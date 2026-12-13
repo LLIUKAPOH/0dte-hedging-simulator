@@ -1,10 +1,10 @@
 # H2 and time to expiry
 
-Additional check after viewing the main H2. In the original v5, the remaining time in the delta formula decreases from 390 minutes to one. In control scenarios, the dealer uses the maximum of the actual balance and 120 minutes. This rule applies every day, including the warm-up day. Payout date, position closing, news profile, variance update and transaction schedule are the same. A fixed hedge does not recalculate the delta within the session, so a single reference path is suitable for both comparisons.
+This exploratory check follows the baseline H2 analysis. In v5, time to expiry in the delta formula falls from 390 minutes to one. The alternative rule uses the greater of the remaining time and 120 minutes each day, including the warm-up. Settlement, closing trades, news, variance updates and trading times remain unchanged. The fixed hedge never updates delta intraday, so both rules share that control path.
 
-For negative gamma, the original 64 seed is repeated. The original hourly contrast of each pair is checked against the v5 archive. In both embodiments, we consider a change in the hedge effect between the last and penultimate hours at a depth of 0.5 × minus the same change at a depth of 2 ×. A normal watch gives +0.03670 pp, limited −0.00739 pp The pair difference is +0.04410 pp (individual 95% t-interval from +0.03180 to +0.05639). This is the full effect of changing the clock in the dealer’s signal, including further divergence of market trajectories. The inspection is of an exploratory nature.
+We reuse the original 64 seeds under negative gamma and check each hourly contrast against the v5 archive. H2 compares the change in the hedging effect from the penultimate to the final hour at 0.5× versus 2× depth. The standard clock yields +0.03670 pp and the 120-minute floor yields −0.00739 pp. Their paired difference is +0.04410 pp (individual 95% t interval +0.03180 to +0.05639). This measures the full effect of changing the clock, including subsequent divergence of price paths.
 
-From the root of the project in the environment with dependencies v5:
+Run from the repository root with the v5 environment active.
 
 ```sh
 python comparison/hypothesis-checks/h2-expiry-clock/run.py

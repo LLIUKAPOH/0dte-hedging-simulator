@@ -1,8 +1,8 @@
-# H3 Hedge Stability at Current Auction Price
+# H3 with delta evaluated at the current clearing price
 
 With positive dealer gamma and rebalancing at every auction, daily RV fell in most pairs across all eligible compositions, nonzero exposures and depths tested. With 15-minute hedging the result depends on exposure and the RV sampling interval. At baseline composition, 1× depth and double exposure, one-minute RV rose in 254 of 256 pairs.
 
-## Hedge frequency and RV step
+## Hedge frequency and RV sampling interval
 
 The baseline has 40 fundamentalists, 20 chartists, 20 clients and 20 dealers at depth 1×. Dealers hold +650 option units in total and submit orders conditional on the current clearing price. For each of the 256 scenarios we average over sampling offsets and three days after a one-day warm-up. Each cell gives the number of decreases and the mean daily RV difference in percentage points (pp) relative to the fixed opening hedge.
 
@@ -19,40 +19,40 @@ On the same scenarios, minute-by-minute hedging at the previous price produced 6
 
 At nominal depth 1× with minute-by-minute rebalancing, all 18 eligible population settings produced 256/256 decreases at one-, three- and five-minute sampling and 255–256 at 15 minutes. None of the 68 comparisons with the baseline (17 alternatives × 4 intervals) detected a significant change in the share of decreases. The table gives mean differences from the fixed hedge at one-minute sampling.
 
-**Reporting scope (§2.2).** The 50-agent run (`size50`) is archived for debugging only. Holm adjustment retains all 72 original contrasts.
+**Reporting scope (§2.2).** The published panel contains 66 settings and 581,632 paired records. We report 68 comparisons against the baseline. The [adjustment code](../../hypothesis-checks/agent-population-behavior/holm_history.py) reconstructs the excluded diagnostic in memory to retain all 72 comparisons in the original Holm family.
 
 | Changed | Average change in minute RV, pp |
 |---|---|
 | Total population of 100 or 200 with normalized flows and exposure | −0.1041 / −0.1041 |
-| Windows chartists 5–10 / 10–20 / 20–30 minutes | −0.1033 / −0.1043 / −0.1049 |
+| Chartist lookback periods of 5–10, 10–20 and 20–30 minutes | −0.1033 / −0.1043 / −0.1049 |
 | Fundamentalists / chartists at 50/10, 20/40 and 10/50 with unchanged individual order sizes | −0.0836 / −0.2208 / −0.5195 |
-| The same 10/50 with the restoration of the original group volumes | −0.1043 |
-| Same 10/50, change only the depth to 0.25× or only the flow limit chartists up to 50 shares | −0.5586 / −0.1017 |
-| Total Option Position 0/325/650/1300 | 0 / −0.0572 / −0.1041 / −0.1762 |
+| 10/50 mix with baseline depth and chartist order cap restored | −0.1043 |
+| 10/50 mix with only depth reduced to 0.25× or only the chartist cap raised to 50 shares | −0.5586 / −0.1017 |
+| Aggregate call exposure of 0, 325, 650 and 1,300 units | 0 / −0.0572 / −0.1041 / −0.1762 |
 | News intensity at 0.5× and 2× with unchanged client flows | −0.1156 / −0.1045 |
-| Customer orders 0.5×/2× with the previous amplitude of news | −0.0944 / −0.1337 |
+| Client orders at 0.5× and 2× with unchanged news intensity | −0.0944 / −0.1337 |
 
-In the 10/50 experience, reducing the number of suppliers with each application unchanged reduces the actual depth to a quarter of the nominal depth. When controlling the total liquidity and volume of applications, the result is close to the base. At zero position, all three regimes coincided exactly.
+In the 10/50 mix, the number of fundamentalists falls from 40 to 10. Holding each demand slope fixed reduces effective depth to a quarter of nominal depth. Restoring the aggregate demand slope and chartist order cap brings the estimate close to baseline. With zero exposure, all three hedge rules yield identical paths.
 
-**When the result unfolds.** Primary 1× once-in 15 minute RV decreased in the 117, 47 and 2 pairings 325, 650 and 1300 Ones. Primary 1300 unit average height +0.02590 pp, individual 95% Dee [+0,02439; +0,02740]; 231 increase topped 0.01 pp The same large portfolio with minute-by-minute rebalancing yielded declines in all 256 pairs.
+**Exposure and infrequent hedging.** At 1× depth with a 15-minute hedge, one-minute RV fell in 117, 47 and 2 pairs at exposures of 325, 650 and 1,300 units, respectively. At 1,300 units, the mean change was +0.02590 pp (individual 95% CI +0.02439 to +0.02740 pp). In 231 pairs the increase exceeded 0.01 pp. Rebalancing this same position every minute reduced RV in all 256 pairs.
 
-**Selection of measurement minutes.** In a minute-by-minute hedge, most of the declines were maintained on the basis of the opening in all major cells. With rare transactions, the dependence is more noticeable. For example, in the base mode, hedge 15 / RV 15 gives 256 decreases and −0.00824 pp when averaging phases, and with one grid from opening, 101 decreases and an average difference of about zero. In the baseline mode of the minute-by-minute hedge, the minute RV decreased in 256 pairs in the penultimate hour (average −0.04193 pp) and 255 in the last (−0.03397 pp). Hourly results are descriptive.
+**Sampling offsets.** With one-minute hedging, a majority of pairs still showed lower RV when sampling began at the open. With 15-minute hedging and 15-minute sampling, averaging across offsets gave 256 decreases and a mean change of −0.00824 pp. Sampling only from the open gave 101 decreases and a mean change near zero. Under the one-minute baseline, one-minute RV fell in 256 pairs in the penultimate hour (mean −0.04193 pp) and 255 in the final hour (−0.03397 pp). These hourly comparisons are descriptive.
 
 ## Depth and schedule selection
 
-With a base population, a +650 position, and a minute-by-minute hedge at each of the 40 depths, the daily RV with increments of 1, 3, and 5 minutes decreased in all 256 scenarios. For the minute RV, the average decrease was 0.22765 pp at a depth of 0.5×, 0.10412 at 1× and 0.00939 at 12×. The last value is less than the operating threshold of 0.01 pp
+At baseline composition and +650 units, minute-by-minute hedging lowered daily RV in all 256 scenarios at each of 40 depths for one-, three- and five-minute sampling. With one-minute returns, the mean reduction was 0.22765 pp at 0.5×, 0.10412 pp at 1× and 0.00939 pp at 12×. The last estimate falls below the 0.01 pp benchmark.
 
-When comparing schedules directly, the minute-by-minute hedge beat the three-minute hedge at all depths at RV 1 and 3 minutes. With a five-minute RV, every minute beats the three-minute by 0.5-1.5×. At five proven depths 1.75–3× The choice is open. The three-minute round-trip was all three alternatives to 30 depth-tested 3.125× before 12×. In none of these 30 cells did the average gain over each of the three alternatives exceed 0.01 pp at the same time. With an RV of 15 minutes in 38 of 40 cells, the choice between three minutes and alternatives is open; in two, one minute won over three.
+At one- and three-minute sampling, rebalancing every minute beat rebalancing every three minutes at every depth. At five-minute sampling, the one-minute schedule prevailed at 0.5×–1.5×. Results were inconclusive at five depths from 1.75× to 3×. The three-minute schedule beat all three alternatives at 30 depths from 3.125× to 12×. At none of these depths did the mean advantage exceed 0.01 pp against all three alternatives. With 15-minute sampling, 38 of 40 depths yielded no clear choice and the one-minute schedule beat the three-minute schedule at the remaining two.
 
 ## Statistics and reproduction
 
-From 1024 Major comparisons of current and fixed hedges have confirmed most of the declines in the 983 after the Holm correction. Of the 41 unconfirmed cases, 36 relate to hedge 15/RV 1, four to 15/3 and one to 5/ 1. In 603 of the 983 confirmed cells, the average modulus change is less than 0.01 pp. In a separate family of direct comparisons of the current and past delta in 746 cells, a smaller RV more often gave the current rule, in 152 - the previous one, in another 126 the difference is not confirmed. Cells are connected by common seed. These are the results of the scenarios model for positive gamma, not the frequency of similar situations on the stock exchange.
+For each of two original families of 1,024 tests, 1,008 comparisons meet the population requirement. Against the fixed opening hedge, the current-price rule yielded a significant majority of RV reductions in **968 of 1,008** comparisons after Holm correction. In 597 of those 968, the absolute mean change was below 0.01 pp. Of the 40 inconclusive cases, 35 used 15-minute hedging and one-minute RV, four used 15-minute hedging and three-minute RV, and one used five-minute hedging and one-minute RV. In the direct comparison of delta rules, the current price favored lower RV in 732 cases, the previous price in 152, and 124 were inconclusive. These comparisons share the same seeds.
 
-- [Plan and definitions](PLAN.md), [pairing](pairs.csv.gz) and [full-sheet](summary.csv). In the table `wins` means a decrease in the RV of the first mode relative to the second, `lower_001` - decrease strictly above 0.01 pp Individual intervals for averages use 20,000 bootstrap samples of whole seed. For the share, an accurate binomial estimate with an interval is given.
-- [Direct comparisons of schedules](schedule_direct.csv), [40-depth results](schedule_winners.csv) and [Coupled changes with respect to baseline composition](population_contrasts.csv). For the average change in relation to the baseline composition, an individual paired t-interval is given, for the change in the share, the exact McNemar test is given.
-- [Price engine](engine.py) Uses shock tapes of the previous v5; [numerical](auction_kernel.cpp) Summarize the bids and solve the monotonous price equation. [Checking the engine](verify_engine.py) It matches the minutes with the individual calculation for each participant and the Brent solver. [Mistakes in trajectory and balance](engine_check.json) and [check-in](run_audit.json). At intersections, archival values of fixed and past hedges are used after numerical reconciliation. The biggest difference between recalculated and archived RV is less 0.00000000009 pp
+- [Plan](PLAN.md) · [Paired observations](pairs.csv.gz) · [Results](summary.csv). The field `wins` counts strict RV reductions under the first rule relative to the second. The field `lower_001` counts reductions exceeding 0.01 pp. Individual intervals for means use 20,000 bootstrap resamples of whole seeds. Intervals for proportions use the exact binomial method.
+- [Schedule contrasts](schedule_direct.csv) · [Results at 40 depths](schedule_winners.csv) · [Population contrasts](population_contrasts.csv). Comparisons with the baseline use paired t intervals for changes in means and exact McNemar tests for changes in the share of decreases.
+- The [engine](engine.py) reuses v5 shocks. The [C++ kernel](auction_kernel.cpp) aggregates orders and solves the clearing equation. The [independent check](verify_engine.py) uses individual orders and Brent’s method. See [path and accounting errors](engine_check.json) and [archive checks](run_audit.json). The largest difference from the archived fixed and lagged RV values was below 9 × 10⁻¹¹ pp. We used the archived values at matched cells.
 
-In the catalog of this experiment with the Python dependencies of the project (NumPy, SciPy, pandas) and the C++17 compiler:
+Run these commands from this directory with the v5 Python environment active and a C++17 compiler available as `c++`.
 
 ```sh
 python verify_engine.py

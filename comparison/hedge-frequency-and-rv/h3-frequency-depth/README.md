@@ -1,39 +1,39 @@
-# At what depth does a positive gamma stabilize the market at different hedging intervals?
+# At what depth does hedging with positive gamma reduce RV?
 
-In v5, minute-by-minute hedging statistically significantly reduces the daily realized volatility relative to holding the initial hedge at more than half the pairs of the value of **5,625×** and at all the following verified depths to **12×**. At intervals **5 and 15 minutes** Even the observed rate of decline at none of the 40 depths exceeds half.
+Under positive gamma in v5, one-minute hedging lowered daily realized volatility (RV) relative to a fixed opening hedge in a significant majority of pairs at **5.625×** and every tested depth thereafter through **12×**. For **5- and 15-minute hedging**, the share of decreases never exceeded half at any of the 40 depths.
 
-## Results relative to fixed hedge
+## Comparison with the fixed opening hedge
 
-Negative effect means less RV when updating the hedge. The unit of effect is the percentage point of the daily RV. Confidence intervals refer to the average for runs, and the threshold is determined by the proportion of pairs.
+A negative difference indicates lower daily RV with rebalancing. We report mean differences in percentage points (pp) and confidence intervals for those means. The threshold depends on the share of decreases.
 
-| Interval | From what depth? | Depth of effect assessment | Decrease in RV | Average effect [95% DI]pp | Holm-adjusted p |
+| Hedge interval | First significant majority | Depth evaluated | Pairs with lower RV | Mean change in pp [95% CI] | Holm-adjusted p |
 |---|---|---:|---:|---:|---:|
-| 1 minute | 5,625× | 5,625× | 156/256 (60,9%) | −0,00031135 [−0,00045196; −0,00016889] | 0,0331 |
-| 5 minutes | Not achieved | 12× | 125/256 (48,8%) | +0,00000363 [−0,00005540; +0,00006253] | 1 |
-| 15 minutes | Not achieved | 12× | 118/256 (46,1%) | +0,00005823 [+0,00000051; +0,00011616] | 1 |
+| 1 minute | 5.625× | 5.625× | 156/256 (60.9%) | −0.00031135 [−0.00045196, −0.00016889] | 0.0331 |
+| 5 minutes | Not achieved | 12× | 125/256 (48.8%) | +0.00000363 [−0.00005540, +0.00006253] | 1 |
+| 15 minutes | Not achieved | 12× | 118/256 (46.1%) | +0.00005823 [+0.00000051, +0.00011616] | 1 |
 
-In a minute-by-minute hedge, the first observed majority — 131/256 at 4.125×. At 5.5× - 154/256, Holm-adjusted p = 0.0805. When reading only the initial 14 depths with the same correction, the first significant majority is reached at 6× (162/256). Primary 12× minute-by-minute hedge reduces RV in 192/256 pair (75.0%), meanness −0.00035641 [−0,00041624; −0,00029745] pp The frequency of stabilization at great depths is reproduced with an economically small average change in daily volatility.
+For one-minute hedging, the first observed majority was 131/256 at 4.125×. At 5.5×, the count reached 154/256 (Holm-adjusted p = 0.0805). Restricting the correction to the original 14 depths gave a first significant majority at 6× (162/256). At 12×, RV fell in 192/256 pairs (75.0%), with a mean change of −0.00035641 pp [−0.00041624, −0.00029745]. The average reduction was small even where decreases occurred frequently.
 
-## When a Rare Update Wins Every Minute
+## Less frequent versus one-minute hedging
 
-On the bilateral sign test, both rare schedules are more likely to reduce RV relative to minute-by-minute at all tested depths from 0.5× to 1.25×. In comparison with a five-minute interval, every minute begins to significantly win in the share of pairs at 2.5 ×, and in comparison with fifteen minutes - at 2.25 ×. Both changes of direction are saved on the remaining grid. There is no statistical majority support between the ranges indicated after the general amendment. For example, at 2.25×, the interval of 15 minutes is inferior to the minute-by-minute interval of 161 of 256 pairs, although the average difference between the rare mode and the minute-by-minute mode is close to zero (−0.00008288) [−0,00099802; +0,00075436] pp.
+In two-sided sign tests, both less frequent schedules yielded lower RV than one-minute hedging in a significant majority of pairs at all depths from 0.5× to 1.25×. One-minute hedging had a significant advantage over five-minute hedging from 2.5× onward and over 15-minute hedging from 2.25× onward. Intermediate depths were inconclusive after correction. At 2.25×, one-minute hedging beat 15-minute hedging in 161 of 256 pairs, although the mean difference (15 minutes minus one minute) was close to zero at −0.00008288 pp [−0.00099802, +0.00075436].
 
-| Comparison | Rare schedules have won in the 0.5× | Average difference [95% DI]pp | Won when 12× | Average difference [95% DI]pp |
+| Comparison | Lower RV at 0.5× | Mean difference in pp [95% CI] | Lower RV at 12× | Mean difference in pp [95% CI] |
 |---|---:|---:|---:|---:|
-| 5 min against 1 min | 254/256 | −0,17023 [−0,18833; −0,15272] | 71/256 | +0,000360 [ +0,000286; +0,000433] |
-| 15 mins against 1 min | 256/256 | −0,18217 [−0,20088; −0,16405] | 62/256 | +0,000415 [ +0,000334; +0,000496] |
+| 5 min against 1 min | 254/256 | −0.17023 [−0.18833, −0.15272] | 71/256 | +0.000360 [+0.000286, +0.000433] |
+| 15 min against 1 min | 256/256 | −0.18217 [−0.20088, −0.16405] | 62/256 | +0.000415 [+0.000334, +0.000496] |
 
-For each seed, it is separately checked how the difference between 0.5× and 12× changes. The average shift at 5 min was +0.17059 [0,15310; 0,18871] pp (shift positive in 254/256 par, Holm-adjusted p ≈ 1.14·10⁻⁷⁰), at 15 min — +0.18258 [0,16445; 0,20133] n. (256/256, Holm-adjusted p ≈ 3.49·10⁻⁷⁵). Thus, the advantage at shallow depth is replaced by a small advantage of the minute-by-minute hedge at high. Comparison of extreme points allows for a non-monotonic shape of the curve between them. The advantage of a rare schedule in a thin market is relative to a minute-by-minute strategy. Primary 0.5× No dynamic schedule in any pair has lowered RV relative to holding the initial hedge.
+For each seed we subtracted the schedule difference at 0.5× from the difference at 12×. The mean shift was +0.17059 pp [0.15310, 0.18871] for five-minute hedging (positive in 254/256 pairs, Holm-adjusted p ≈ 1.14·10⁻⁷⁰) and +0.18258 pp [0.16445, 0.20133] for 15-minute hedging (256/256, Holm-adjusted p ≈ 3.49·10⁻⁷⁵). The endpoint comparison allows for nonmonotonic changes between depths. At 0.5×, less frequent rebalancing improved on one-minute hedging, yet no dynamic schedule reduced RV relative to a fixed hedge in any pair.
 
 ## Design and verification
 
-[Plan](PLAN.md) fixed in the f42ac09 committ prior to grid launch. Used 256 seed 45000000–45000255, frozen parameters v5, The initial rule of perception of prices by dealers, positive gamma and normal market shocks. The grid includes all 40 historical v5 values from 0.5× to 12×. For each day, RV is counted from all 390 minute log returns on any schedule. The first session is excluded, the following three are averaged for each seed. 40 depths × 256 seed × 4 modes = 40,960 trajectories. Estimation uncertainty is determined by 256 independent seed per point.
+The [plan](PLAN.md) was recorded in commit `f42ac09` before the grid run. We used 256 seeds (45000000–45000255), frozen v5 parameters, the standard previous-price delta rule, positive gamma and baseline market shocks. At 40 depths from 0.5× to 12×, we computed daily RV from all 390 one-minute log returns regardless of schedule. We discarded the first session and averaged the next three per seed. The 40 depths × 256 seeds × 4 rules produced 40,960 paths with 256 independent seeds per cell.
 
-The threshold is determined by a one-way accurate sign test against a fixed hedge. Direct comparisons of intervals and changes in advantage between ends of the grid are bilateral. One Holm correction at α=0.05 for all 202 checks, including two checks of the change in advantage. 95% intervals for the average individual, obtained on 20,000 paired bootstrap samples of whole seed. The full panel is checked, no hedging bids are out of schedule and money and stock retention is checked. At D=1, all 1,024 results for the individual trajectories were exactly the same [frequency-test](../h3-frequency/README.md). This is an additional experiment on the previous seed; the threshold refers to the mesh studied and the sample size.
+We used a one-sided exact sign test against the fixed hedge and two-sided tests for direct schedule and endpoint comparisons. Holm correction covers all 202 tests at α = 0.05, including the two endpoint tests. Individual 95% intervals for means use 20,000 paired bootstrap samples of whole seeds. Checks cover panel completeness, trade timing and cash and share conservation. At 1×, all 1,024 path results matched the [frequency experiment](../h3-frequency/README.md) exactly. This follow-up reuses earlier seeds. Thresholds apply to the tested grid and sample size.
 
-[Average effects and intervals at each depth](tables.md) · [Schedule vs. fixed hedge](vs_frozen.png) · [Schedule vs. minute-by-minute](vs_minute.png) · [All 200 point comparisons](summary.csv) · [Paired contrasts between extreme depths](endpoints.csv) · [Thresholds for both nets](cutoffs.csv) · [Reference values of RV](raw.csv).
+[Average effects and intervals at each depth](tables.md) · [Schedule vs. fixed hedge](vs_frozen.png) · [Schedule vs. minute-by-minute](vs_minute.png) · [All 200 point comparisons](summary.csv) · [Paired contrasts between extreme depths](endpoints.csv) · [Thresholds for both grids](cutoffs.csv) · [Reference values of RV](raw.csv).
 
-From the root of the repository for reproduction:
+Run from the repository root.
 
 ~~~sh
 v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-frequency-depth/run.py

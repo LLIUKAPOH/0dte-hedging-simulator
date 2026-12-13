@@ -1,45 +1,45 @@
-# Three-minute timer and hedge when exceeding the threshold
+# Three-minute hedging versus a hedge-error threshold
 
-When dealers reacted to the size of the hedge error, they left a smaller residual delta in the portfolio with a comparable number of trades. They traded more volumes. With both gamma signs, the five-minute RV market averaged slightly higher than the three-minute timer.
+At comparable trade counts, threshold hedging reduced residual portfolio delta and increased turnover. Mean five-minute RV was slightly higher than under three-minute hedging for both gamma signs.
 
 ## Selection on a separate sample
 
-1× depth, 650 call units, the same sign for all dealers. With a timer, dealers update the hedge in minutes 0, 3, ..., 387. Under the threshold rule, before each auction, the total required position in the shares is calculated at the past price available to EWMA and the time to expiry. They completely close the deviation from the desired position when its module is strictly above the threshold. With a uniform sign and proportional positions, this is equivalent to individual thresholds proportional to the weight of the dealer. Both rules and fixed control are involved in comparisons.
+At 1× depth, dealers hold 650 call units with a common sign. Scheduled hedging updates at minutes 0, 3, …, 387. The threshold rule calculates target holdings before each auction using the previous price, available EWMA and time to expiry. Dealers close the entire gap if its absolute size strictly exceeds the threshold. With proportional positions of one sign, this is equivalent to individual thresholds proportional to dealer weights. We compare both rules with each other and with the fixed hedge.
 
-At 128 training seed, the threshold was selected separately by signs solely by the number of non-zero intraday updates. Non-zero trading means the value of the aggregate transaction more 10⁻⁹ stocks. Initial and final transfers of shares outside the auction are excluded. The first order after the initial hedge is zero. Deep in money or out of money, the numerical delta can almost stop changing, so the actual timer frequency is slightly below 129 trades per day. Unit of account - auction with a general application of dealers.
+We select thresholds separately by gamma sign on 128 training seeds using only the number of auctions with aggregate dealer trades exceeding 10⁻⁹ shares in absolute value. Opening and closing transfers outside the auction are excluded. The first order after the opening hedge is zero. Delta changes can be negligible far from the strike, so actual scheduled trading frequency falls slightly below 129 per day.
 
-The initial grid in shares is 0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 650. Next, we divide the interval in half up to ten times, at the boundaries of which the frequency difference changed the sign. At several intervals, select the nearest to the target number tested border, with equality, the smaller left end. The result is from the tested thresholds with a minimum deviation, with an equality of less. The monotony of the results outside the tested points is not required for selection.
+The initial grid is 0, 1, 2, 4, 8, 16, 32, 64, 128, 256 and 650 shares. We bisect an interval where the frequency difference changes sign up to ten times. For multiple intervals we choose the one with a tested endpoint closest to the target, breaking ties by the lower left endpoint. We retain the tested threshold with the smallest discrepancy and choose the smaller threshold for ties. The procedure does not assume monotonicity outside the grid.
 
-At −γ, the threshold of 11.7890625 shares is fixed, the average frequency is 127.146 against 127.167 for the timer. At +γ threshold 11.6640625 shares, frequency 127.169 vs 127.159. The thresholds and hash of the training table are written to the disk before calculating the 256 test seed. In the new scenarios, the permissible frequency deviation was 5%.
+For short gamma the selected threshold is 11.7890625 shares, yielding 127.146 updates per day versus 127.167 on schedule. For long gamma it is 11.6640625 shares, yielding 127.169 versus 127.159. We save the thresholds and training-table hash before evaluating 256 new seeds. The frequency tolerance is 5%.
 
 ## Results from the test sample
 
 | Indicator | −γ, timer | −γ, threshold | +γ, timer | +γ, threshold |
 |---|---:|---:|---:|---:|
-| Updates per day | 127,26 | 124,55 | 127,26 | 126,74 |
+| Updates per day | 127.26 | 124.55 | 127.26 | 126.74 |
 | Total turnover, shares per day | 2 129 | 2 966 | 2 132 | 3 149 |
-| Average absolute residual delta, shares | 13,26 | 11,37 | 13,37 | 11,72 |
-| Average minute RV per day, % | 0,99878 | 1,00254 | 0,99765 | 1,02276 |
-| Average five-minute RV per day, % | 1,02224 | 1,02821 | 0,95833 | 0,96710 |
+| Average absolute residual delta, shares | 13.26 | 11.37 | 13.37 | 11.72 |
+| Average minute RV per day, % | 0.99878 | 1.00254 | 0.99765 | 1.02276 |
+| Average five-minute RV per day, % | 1.02224 | 1.02821 | 0.95833 | 0.96710 |
 
-In new scenarios, the average number of trade auctions diverged from the timer by −2.13% at −γ and −0.41% at +γ. In both cases, a given permit has been obtained. Coincidence refers to the average frequency. In individual scenarios, the threshold rule can significantly change the number of transactions.
+On new scenarios, mean trading frequency differed from the schedule by −2.13% under short gamma and −0.41% under long gamma. Both fall within tolerance. Individual scenarios can still differ substantially.
 
-The primary comparison is the difference in the five-minute RV "threshold minus timer." Primary −γ meanness +0.00596 pp per day (individual) 95% Dee +0.00488…+0.00705, Holm-adjusted p 5.02 × 10⁻²²). Primary +γ equal +0.00877 n. (+0.00704…+0.01050, Holm-adjusted p 1.73 × 10⁻¹⁹). Both averages are less than the design benchmark of 0.01 pp For +γ, the interval includes this reference point. Of the 256 pairs, 215 increases and 41 decreases were obtained at −γ, and 206 at +γ 50. Growth of more than 0.01 pp was met in 52 and 63 pairs, respectively. There were no decreases greater than 0.01 pp in these two direct comparisons.
+The primary comparison subtracts scheduled five-minute RV from threshold-based RV. Under short gamma the mean change was +0.00596 pp (individual 95% CI +0.00488 to +0.00705, Holm-adjusted p = 5.02 × 10⁻²²). Under long gamma it was +0.00877 pp (+0.00704 to +0.01050, Holm-adjusted p = 1.73 × 10⁻¹⁹). Both means fall below 0.01 pp, but the long-gamma interval includes that benchmark. The 256 pairs comprise 215 increases and 41 declines under short gamma, 206 increases and 50 declines under long gamma. Increases exceeded 0.01 pp in 52 and 63 pairs respectively. No declines exceeded 0.01 pp.
 
-For long dealers with a relatively fixed hedge, the five-minute RV decreased by 256/256 pairs at the timer and 223/256 at the threshold. At short dealers, both strategies boosted the five-minute RV in all 256 pairs. For minute RV, turnover and risk estimates are descriptive. Post-auction residual delta is expressed in shares. The actual position after the exercise plus delta options is taken into account, recalculated at the new price, the updated EWMA and the remaining time. Measure every minute until the last auction, after which the contract is repaid. Project RV is calculated with phase averaging and both session edges.
+Relative to the fixed hedge, long-gamma five-minute RV fell in 256/256 scheduled pairs and 223/256 threshold pairs. Under short gamma both rules raised five-minute RV in all 256 pairs. One-minute RV, turnover and risk estimates are descriptive. Post-auction residual delta equals actual stock holdings plus option delta in shares, recalculated with the new price, updated EWMA and remaining time. We measure it each minute before the final settlement auction. RV averages all offsets and retains both session boundaries.
 
-In the production, two complete rules are compared. They change the trading minutes and the size of the trades. The effect of selecting a minute at the same turn cannot be evaluated in this experiment. Risk is measured by local sensitivity to a stock. Cash costs, returns and optimal schedule for a real dealer were not evaluated here.
+These rules change both trading times and quantities, so the experiment cannot isolate timing at fixed turnover. Risk measures local stock sensitivity. We do not estimate cash costs, dealer profits or an optimal trading schedule.
 
 ## Reproduction
 
-From the root of the project, sequentially:
+Run in order from the repository root.
 
 ~~~sh
-.venv/bin/python comparison/hypothesis-checks/six-defense-checks/06-threshold/run.py fit
-.venv/bin/python comparison/hypothesis-checks/six-defense-checks/06-threshold/run.py evaluate
-.venv/bin/python comparison/hypothesis-checks/six-defense-checks/04-volatility/verify.py
+v5/.venv/bin/python comparison/hypothesis-checks/six-defense-checks/06-threshold/run.py fit
+v5/.venv/bin/python comparison/hypothesis-checks/six-defense-checks/06-threshold/run.py evaluate
+v5/.venv/bin/python comparison/hypothesis-checks/six-defense-checks/04-volatility/verify.py
 ~~~
 
-[General plan](../PLAN.md), [check-outs](calibration.csv), [seedboard](calibration_counts.csv.gz), [thresholds](locked_bands.json), [test-panel](pairs.csv.gz), [levels](levels.csv), [pairing](changes.csv), [primary differences in seed](primary_seed.csv), [Holm correction and bootstrap](../primary_family.csv). The test panel distinguishes three rules in the schedule column. The trades and turnover fields give the daily number of trade auctions and shares in them, residual - the absolute residual delta by minutes. All metrics are averaged inside the seed.
+[Plan](../PLAN.md), [calibration](calibration.csv), [training counts by seed](calibration_counts.csv.gz), [thresholds](locked_bands.json), [test panel](pairs.csv.gz), [levels](levels.csv), [paired changes](changes.csv), [primary contrasts by seed](primary_seed.csv), [Holm correction and bootstrap](../primary_family.csv). The field `schedule` identifies each of three rules. The fields `trades` and `turnover` give daily trade counts and shares traded. The field `residual` gives mean absolute residual delta across minutes. All metrics are averaged within seed.
 
-[Reconciliation of timer and fixed control](audit.json) It uses a previously tested full engine, and [reconciliation of the threshold strategy](full_agent_audit.csv) It repeats it minute by minute for five seed in full 100-agent v5 memory. In the threshold rule, all minutes of trading coincided. Maximum absolute difference of returns is less 1.9 × 10⁻¹⁴.
+The [schedule and fixed-hedge audit](audit.json) uses the previously tested full engine. The [threshold audit](full_agent_audit.csv) reproduces minute-by-minute trading on five seeds in the full 100-agent v5 implementation. Trading minutes matched exactly. The maximum absolute return discrepancy was below 1.9 × 10⁻¹⁴.

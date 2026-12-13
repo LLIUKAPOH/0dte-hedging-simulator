@@ -1,10 +1,11 @@
 """Standalone bilingual statistical supplement. Prepared with OpenAI Codex (https://openai.com/codex/).
 
 Run with v5/.venv/bin/python report/supplementary_tests.py.
-Read archived summaries only. Verify family sizes, unadjusted probabilities
-and Holm corrections before writing either version. No simulation is run.
+Verify the saved tables and the full historical Holm families. Regenerating
+the omitted adjustment inputs in memory requires a C++17 compiler.
 """
 import csv
+import sys
 from dataclasses import dataclass
 from functools import lru_cache
 from html import escape
@@ -24,6 +25,8 @@ HC = "comparison/hypothesis-checks/"
 FM = HC + "four-market-checks/"
 HF = "comparison/hedge-frequency-and-rv/"
 TR = float(t.ppf(.975, 255))
+sys.path.insert(0, str(ROOT / HC / "agent-population-behavior"))
+from holm_history import DIAGNOSTIC, supplement_inputs
 
 
 def read(path):
@@ -104,17 +107,21 @@ def build(en):
 
     sections = []
 
-    def add(pages, title, note, path, rows, size, *, selected_only=False):
+    def add(pages, title, note, path, rows, size, *, selected_only=False, history=None):
         rows = list(rows)
-        assert len(rows) == size, (path, len(rows), size)
+        assert not any(row.label.startswith(DIAGNOSTIC + " ·") for row in rows)
+        # Preserve the original step-down order even when some configurations
+        # cannot be reported. Recompute those probabilities only in memory.
+        family = [(row.p, row) for row in rows]
+        if history:
+            family.extend((p, None) for p in supplement_inputs(history))
+        assert len(family) == size, (path, len(family), size)
         peak = 0.
-        for i, row in enumerate(sorted(rows, key=lambda r: r.p)):
-            peak = min(1., max(peak, row.p*(size-i)))
-            check(row.holm, peak, (title, row.label))
-        # The original adjustment includes all configurations. Restrict the
-        # displayed comparison to markets with at least 100 participants.
-        shown = [row for row in rows if not row.label.startswith("size50 ·")
-                 and (not selected_only or row.label)]
+        for i, (p, row) in enumerate(sorted(family, key=lambda item: item[0])):
+            peak = min(1., max(peak, p*(size-i)))
+            if row is not None:
+                check(row.holm, peak, (title, row.label))
+        shown = [row for row in rows if not selected_only or row.label]
         assert shown and all(row.label for row in shown)
         sections.append((pages, title, note, path, size, shown))
 
@@ -216,7 +223,8 @@ def build(en):
     for base in [True,False]:
         add("17, 20, 28", L(RU["market_composition_and_behavior"],"Market composition and behavior")+(" · k=1" if base else " · k=3, 5, 15"),
             stress+" "+codes, f, (hypothesis(r,r["scenario"], "estimate ci_low ci_high","count_direction") for r in read(f)
-                                   if (r["step"]=="1")==base),57 if base else 171)
+                                   if (r["step"]=="1")==base),57 if base else 171,
+            history="minute" if base else "longer")
 
     f = "comparison/SPY-market-data/intraday-holdout-check/hedge_check.csv"
     for k, rr in grouped(read(f),lambda r:r["minutes"]):
@@ -234,7 +242,8 @@ def build(en):
         add("38", title + (L(RU["baseline"],"baseline") if main else L(RU["stress_tests"],"stress tests")),
             L(RU["the_model_has_no_intraday_activity_multiplier"],"The model has no intraday activity multiplier.") +
             ("" if main else " "+stress+" "+codes+" "+L(RU["we_report_276_decisions_across_23_configurations"], "We report 276 decisions across 23 configurations.")),
-            f, (hypothesis(r,r["case"],"estimate estimate_lo estimate_hi") for r in rr),12 if main else 288)
+            f, (hypothesis(r,r["case"],"estimate estimate_lo estimate_hi") for r in rr),12 if main else 288,
+            history=None if main else model)
 
     f = FM+"04-empirical/calendar_summary.csv"
     names = [L(RU["daily_rv"],"Daily RV"), L(RU["final_hour_rv_preceding_hour_rv"],"Final hour RV − preceding hour RV")]
@@ -308,11 +317,11 @@ def build(en):
                  (h == 15 and u in (650,1300) and r["scenario"]=="base")))
         name = f"{r['scenario']} · +{u} · h={h} · k=1" if keep else ""
         rows.append(sign(r, name, "wins", "prob_low prob_high"))
-    assert sum(bool(r.label) for r in rows) == 21
+    assert sum(bool(r.label) for r in rows) == 20
     add("21, 27, 28", L(RU["current_price_delta_by_position_and_market_composition"], "Current-price delta by position and market composition"),
         L(RU["series_48_000_000_at_1_with_long"],
           "Series 48,000,000 at 1× with long gamma. The report covers 18 market compositions at h=1 and two position sizes at h=15. Dealers follow a schedule anchored at the open. K counts reductions in one-minute RV relative to a fixed hedge.")
-        + " " + stress + " " + codes, f, rows, 1024, selected_only=True)
+        + " " + stress + " " + codes, f, rows, 1024, selected_only=True, history="current")
 
     f = FM+"04-empirical/quote_summary.csv"
     days = FM+"04-empirical/quote_days.csv"

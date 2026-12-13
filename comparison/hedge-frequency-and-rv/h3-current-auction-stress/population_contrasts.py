@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "hypothesis-checks/agent-population-behavior"))
 from population_study import SCENARIOS
 from inference import holm
+from holm_history import current_effects, DIAGNOSTIC, STEPS
 
 
 def main():
@@ -23,11 +24,13 @@ def main():
     data = pd.concat(frames)
     data["effect"] = data.current - data.fixed
     panel = data.pivot(index=["rv_minutes", "seed"], columns="scenario", values="effect")
-    assert panel.shape == (4 * 256, 19) and not panel.isna().any().any()
+    assert panel.shape == (4 * 256, 18) and not panel.isna().any().any()
+    panel[DIAGNOSTIC] = pd.Series(current_effects()[1, "current"].ravel(),
+        index=pd.MultiIndex.from_product([STEPS, range(48_000_000, 48_000_256)], names=panel.index.names))
     rows = []
     for step, group in panel.groupby(level="rv_minutes"):
         base = group["base"]
-        for scenario in SCENARIOS:
+        for scenario in (*SCENARIOS, DIAGNOSTIC):
             if scenario == "base":
                 continue
             variant = group[scenario]
@@ -45,6 +48,8 @@ def main():
     result = pd.DataFrame(rows)
     assert len(result) == 72
     result["p_holm"] = holm(result.p)
+    result = result[result.scenario != DIAGNOSTIC]
+    assert len(result) == 68
     result.to_csv(HERE / "population_contrasts.csv", index=False)
 
 

@@ -1,10 +1,10 @@
 # The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market
 
-A general market research simulator with a minute auction, European call expiring at the end of each session, and the price affected by executed bids. One engine serves control, dynamic hedging, and all depth levels. Scale and intraday news profile priced at minute prices SPY, ETF on S&P 500. The optional portfolio and depth are given scenarioly. The credibility of the findings is limited by this market.
+This historical v3 simulator clears stock orders at one auction per minute. European calls expire at the end of each session. The same engine handles fixed and dynamic hedging at every depth. We calibrated the scale and intraday pattern of news to one-minute prices for SPY, the ETF tracking the S&P 500. Option positions and market depths are scenario inputs. The results below describe v3. The final report uses v5.
 
-## Starting from a clean repository
+## Reproducing v3
 
-The verified environment is Python 3.12. Commands run from the root.
+Run these commands from the `v3/` directory in a clean checkout. We tested Python 3.12.
 
 ~~~sh
 python3.12 -m venv .venv
@@ -14,56 +14,56 @@ python -m unittest discover -v
 python experiment.py
 ~~~
 
-The experiment by default uses versioned units, new downloads do not require. Results are written in results/. For independent verification, you can specify another folder: `python experiment.py --output /tmp/finmath-rerun`. For recalibration from the source, perform `python support/calibration.py --holdout-facts`. You will need an internet or local source archive. Conditions of access and definition of metrics in [description](data/README.md).
+The experiment reads the saved calibration inputs offline and writes to `results/`. To preserve those files, run `python experiment.py --output /tmp/finmath-rerun` instead. To recalibrate, run `python support/calibration.py --holdout-facts` with internet access or a cached archive. See [data sources and metric definitions](data/README.md).
 
-## Versions and short run
+## Inspecting individual simulations
 
-| Tag Git | Team team | What can I check? |
+| Historical stage | Command from `v3/` | What to inspect |
 |---|---|---|
-| v1-market | `python support/stage.py 1` | Clearing and return of price to fundamental valuation, noise and trend orders. The optional position is zero. |
-| v2-static | `python support/stage.py 2` | Buy/sell option, initial hedge, expiry and cash result. The static hedge is executed by a separate block at the current price, so with this assumption the intraday path coincides with v1. |
-| v3-study | `python support/stage.py 3 --seed 42 --output trace.csv` | The delta is counted every minute. In CSV, you can trace the request of dealers, volume, price and distance from strike. |
+| v1-market | `python support/stage.py 1` | Clearing, mean reversion toward fundamental value, noise orders and trend trading with zero option exposure. |
+| v2-static | `python support/stage.py 2` | Option trades, the opening hedge, expiry and cash settlement. The hedge trades separately at the prevailing price, leaving the intraday price path identical to v1. |
+| v3-study | `python support/stage.py 3 --seed 42 --output trace.csv` | Minute-by-minute delta updates. The CSV records returns, prices, volume, net hedge flow and log moneyness. |
 
-Tags fix verified **single-core configuration** and available at the team stage. Estimates are calculated through experiment.py. All three versions are available from the last tag.
+These historical stage labels identify configurations of a shared engine. All three are available through `support/stage.py` in this directory. Use `experiment.py` for statistical estimates.
 
 ## Experiment
 
-Each scenario has 100 agents, 1,560 minutes, including 390 minutes of warm-up, 64 independent repeats. The scheme is five depths × two gamma × two modes. A total of 1,280 runs in the experiment, with another 64 base runs used to test the market without options. Within each seed, the same external shocks are fed into both strategies. Thus, for each statistical contrast, there are 64 independent observations. Details: [fixed-plan](docs/PROTOCOL.md), [model](docs/MODEL.md), [literature and code](docs/SOURCES.md), [search for ready implementations](docs/REPO_SEARCH.md).
+Each run has 100 agents and 1,560 minutes including a 390-minute burn-in. The design crosses five depths, two gamma signs and two hedge rules across 64 independent seeds, giving 1,280 runs. Another 64 runs validate the market without options. The two strategies share shocks within each seed, so each contrast has 64 independent observations. See the [protocol](docs/PROTOCOL.md), [market model](docs/MODEL.md), [literature and code](docs/SOURCES.md) and [search for existing implementations](docs/REPO_SEARCH.md).
 
-## What happened?
+## Results for v3
 
-A positive effect means that rebalancing has increased realized volatility relative to the preservation of the original hedge. Below are the individual 95% intervals and p after the Holm correction. Intervals describe the uncertainty of the simulation at the selected parameters.
+The hedging effect equals realized volatility (RV) with rebalancing minus RV with the opening hedge held fixed. We report individual 95% intervals and Holm-adjusted p-values. Intervals capture simulation uncertainty at the chosen parameters.
 
-| Verification | The effect [95% DI] | Scorr. p | Interpreting |
+| Hypothesis | Estimate [95% CI] | Holm p | Interpretation |
 |---|---|---:|---|
-| H1. Negative gamma, effect per day at a depth of 0.5 minus effect at a depth of 2 | +0.0543 pp [0,0470; 0,0616] | 4,48×10⁻²² | The hedge update increased daily volatility by 0.0676 pp in the shallow market and by 0.0133 pp in the deep. |
-| H2. Same depth difference to change effect from penultimate hour to last | +0.0297 pp [0,0175; 0,0419] | 0,00000833 | At a depth of 0.5, the effect increased from 0.0299 to 0.0613 pp, at a depth of 2 from 0.0055 to 0.0072 pp. |
-| H3. Positive gamma at base depth: the proportion of pairs with a decrease in daily volatility | 11/64 = 17.2% [8,9%; 28,7%] | ≈1,00 | The prediction of a decline in most runs is not confirmed. Median change was +0.0085 pp |
+| H1. Short gamma, daily effect at 0.5× minus the effect at 2× | +0.0543 pp [0.0470, 0.0616] | 4.48×10⁻²² | Rebalancing raised daily RV by 0.0676 percentage points (pp) in the shallow market and 0.0133 pp in the deep market. |
+| H2. Short gamma, change in that depth contrast from the penultimate to the final hour | +0.0297 pp [0.0175, 0.0419] | 0.00000833 | The effect rose from 0.0299 to 0.0613 pp at 0.5× and from 0.0055 to 0.0072 pp at 2×. |
+| H3. Long gamma at 1×, share of pairs with lower daily RV | 11/64 = 17.2% [8.9%, 28.7%] | ≈1.00 | The data did not support a majority of decreases. The median change was +0.0085 pp. |
 
-H1 and H2 are equivalent. For H2, contrast sampling is asymmetric (asymmetry 1.04); 95% bootstrap interval [0,0184; 0,0418] Gives a close assessment. Full statistics, baseline and adjusted p, sample sizes and intervals: [tests.json](results/tests.json).
+The original protocol gave H1 and H2 equal priority. The final report presents H1 as the principal hypothesis and H2 and H3 as auxiliary hypotheses. The three tests and their joint Holm correction remain unchanged. The H2 contrasts had skewness of 1.04. Their 95% bootstrap interval [0.0184, 0.0418] pp was close to the t interval. See [tests.json](results/tests.json) for test statistics, raw and adjusted p-values, sample sizes and intervals.
 
-![Average rebalancing effect on the five depths and signs of the final option position](results/effects.png)
+![Mean rebalancing effect at five market depths for both signs of dealer gamma](results/effects.png)
 
-**Sensitivity.** With negative gamma, the average effect per day decreases at all five depth levels: 0.0676 → 0.0406 → 0.0292 → 0.0184 → 0.0133 pp With a positive gamma, the sign of the average effect depends on the depth. The opposite direction of the dealer’s order in relation to the past price movement does not in itself guarantee a smaller amount of squares of subsequent returns. This model uses a discrete execution at the next price, unlimited liquidity at session boundaries and a single strike. The contribution of these assumptions to H3 is not separately identified. [All depth assessments](results/sensitivity.csv) · [Data for each run](results/replications.csv).
+**Sensitivity.** Under short gamma, the mean daily effect declined as depth rose across the five levels (0.0676 → 0.0406 → 0.0292 → 0.0184 → 0.0133 pp). Under long gamma, the sign depended on depth. Trading against the previous move need not reduce the sum of squared subsequent returns. This model executes at the next auction price, assumes unlimited liquidity at session boundaries and uses a single strike. The design cannot isolate the contribution of each assumption to H3. [Depth estimates](results/sensitivity.csv) · [Run-level observations](results/replications.csv).
 
-## How typical is the market
+## How closely does v3 match SPY?
 
-| On the same minute grid | SPY, 62 deferred sessions | Base market without options | Negative gamma with rebalancing, depth 1 |
+| One-minute sampling | SPY, 62 holdout sessions | Baseline without options | Short gamma with rebalancing at 1× |
 |---|---:|---:|---:|
-| Average daily realized volatility | 1,078% | 0,929% | 0,958% |
-| Excess of one-minute returns | 17,22 | 0,41 | 0,44 |
-| Correlation of Neighboring Minute Returns | −0,002 | 0,133 | 0,230 |
-| Correlation of Neighbouring Return Modules | 0,236 | 0,060 | 0,099 |
-| Proportion of minutes with movement of more than three learning σ | 1.79% | 0.24% | 0.30% |
+| Mean daily RV | 1.078% | 0.929% | 0.958% |
+| Excess kurtosis of one-minute returns | 17.22 | 0.41 | 0.44 |
+| Lag-one return autocorrelation | −0.002 | 0.133 | 0.230 |
+| Lag-one autocorrelation of absolute returns | 0.236 | 0.060 | 0.099 |
+| Minutes with absolute returns above three training standard deviations | 1.79% | 0.24% | 0.30% |
 
-The simulator reproduces a more volatile opening: in the base model RV of the first hour 0.484% versus 0.362% in the penultimate hour; on the delayed SPY - 0.574% versus 0.370%. Part of this overlap is due to the calibration of the intraday news profile. The scale of daytime movements is comparable, but the rare extreme movements and stability of volatility spikes are markedly underestimated by the model. The predictability of the sign of the next minute return is also overstated compared to the near-zero autocorrelation SPY. It is not possible to use the results as an estimate of the probability of a real crash or the effect of real SPX dealers. [All comparisons](results/market_comparison.csv).
+The model reproduces higher volatility near the open. First-hour and penultimate-hour RV were 0.484% and 0.362% in the baseline versus 0.574% and 0.370% in the SPY holdout. Calibration of intraday news partly explains this match. The model captures the broad scale of daily moves but understates extreme returns and volatility clustering. It also overstates one-minute return autocorrelation, which is close to zero for SPY. The simulations cannot estimate real crash probabilities or the impact of SPX dealers. [All comparisons](results/market_comparison.csv).
 
-For agent simulators, the structure is typical: heterogeneous demand, endogenous price, discrete trades, comparison of parallel markets. In [The nearest model is Buis et al.](https://doi.org/10.1016/j.jedc.2024.104880) The order book is used, whereas here the depth sets the tilt of the demand curves in the minute auction. Increased volatility in negative gamma is consistent in direction; for positive gamma at base depth, the result is different. The numerical effects between the models are directly incomparable.
+The simulator combines heterogeneous demand, endogenous prices, discrete trading and paired markets. [Buis et al.](https://doi.org/10.1016/j.jedc.2024.104880) use an order book. Here depth controls the slope of auction demand. Both models show higher volatility under short gamma but differ under long gamma at baseline depth. Numerical effect sizes are not directly comparable.
 
-## Origins
+## Sources and interpretation
 
-Sources and formulas are listed next to implementation and in the review. The list of studied repositories is limited to the found matches. Historical data aggregates with historicalData.net attribution and the results of own simulation are saved. The source archive and a number of minute returns remain in the local cache.
+The implementation and review cite sources and formulas. The repository search covers the matches we found. We publish aggregate HistoricalData.net statistics and simulation results. The archive and minute returns remain in the local cache.
 
-For the interpretation of H1 and H2, it is essential that in clearing, one additional order, all other things being equal, shifts the price more at a lower depth. The experiment measures the cumulative effect of the sequence of executions. The difference between hours includes the impact of time to expiry, the distance of price from strike, the current volatility estimate, and the news profile. It does not identify the contribution of the expiration of time alone.
+Holding other orders fixed, an extra order moves the price more at lower depth. H1 measures the cumulative effect of a sequence of trades. H2 also reflects changes in time to expiry, moneyness, estimated volatility and intraday news. It cannot isolate the effect of time to expiry alone.
 
-Short reproducibility check: 11 tests were taken on a clean local copy, then a rerun with saved calibration reproduced all five output files in results/bytes per byte in the verified environment. The historical description of the topic fundamentally reflects the initial formulation. The exact specifications of the final tests are given in PROTOCOL.md.
+A clean local checkout passed 11 tests. In the tested environment, rerunning with the saved calibration reproduced all five files in `results/` byte for byte. The historical topic reflects the initial research question. See `docs/PROTOCOL.md` for the exact test specifications.

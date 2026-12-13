@@ -1,17 +1,26 @@
-# Resistance of H1–H3 to the composition and behavior of agents
+# Agent composition, behavior and the three hedging hypotheses
 
-> **Reporting note added after the runs.** Section 2.2 requires at least 100 agents. The original design and archived test families below include a 50-agent debugging run (`size50`). We exclude it from the reported evidence and retain the original Holm adjustment. A mix of 10 fundamentalists and 50 chartists still has 100 agents including 20 clients and 20 dealers.
+> **Reporting note added after the runs.** The design below records the original test families. The released sample excludes the 50-agent diagnostic under §2.2. The statistical scripts reconstruct its contribution to the original Holm adjustment in memory and export only configurations with at least 100 agents. The 10/50 mix contains 100 agents including clients and dealers.
 
-Plan before launch. External conditions are frozen settings v5. Same ones 256 seed 48000000–48000255, four sessions 390 minutes, first day off. The active (minute-by-minute) and fixed initial hedge pairs. We compare base pairs with all full window RVs of previous replication. A separate engine in this catalog.
+Keep v5 market parameters fixed. Reuse the 256 seeds 48,000,000–48,000,255 from the previous experiment. Pair minute-by-minute rebalancing with a fixed opening hedge. Discard the first of four 390-minute sessions. Check baseline RV against all full windows in the earlier study.
 
-The composition is listed in order of fundamentalists / chartists / customers / dealers.
-1. Base 40/20/20/20. At 20/10/10/10 and 80/40/40/40 we keep the total depth, the limit of the chartists’ orders, the variance of the client flow and the total option position 650. With a new number of participants, we evenly distribute the parameters on the previous segments. This experience involves altering the sampling of heterogeneous agents.
-2. 50/10/20/20, 20/40/20/20 and extreme 10/50/20/20: record the average inclination of an individual fundamentalist and the maximum application of an individual chartists. Actual depth D×Nf/40, chartists flow limit 20×Nh/20 stocks. H3 for these experiments measures the result at nominal D = 1. The additional 10/50 control with the normalization of both groups to the initial volumes retains the actual depth of 1 at nominal 1.
-3. Multiplier of applications chartists 0, 0.5, 1, 2. Memory baseline 3-30 minutes.
-4. We multiply the fundamentalists’ response to the old divergence by 0.5, 1, 1.25; we keep the reaction to today’s news at the initial level.
-5. Four 0.5/2 angular combinations for chartists × 0.5/1.25 to return to the fundamental price.
-6. For 20 chartists, a uniform grid of exponential average periods of 5–10, 10–20, 20–30 minutes instead of 3–30 minutes. The composition, size of applications and other mechanisms are basic.
+## Population and trading rules
 
-News and daily multipliers from the original seed are identical in all scenarios. For 10 clients, we combine 20 independent normal shocks with normalization in pairs; for 40, we split each shock into an independent pair (z+u,z−u)/√2 with an additional independent u tape. When normalizing the flow to √N, this preserves both the law of individual shocks and the realization of the total client flow.
+Counts follow the order fundamentalists, chartists, clients and dealers.
 
-H1 is the difference in the daily effects of active hedge with negative gamma on D=0.5 and D=2; H2 is the same difference for changing the effect from 14-15 to 15-16; H3 is the majority of decreases in daily RV with positive gamma on D=1. Full windows RV, all phases in the day and seed, steps 1, 3, 5 and 15 minutes. For H1/H2 a one-sided t-test, for H3 a precise one-way binomial test on non-zero pairs. Basic family: all unique scenarios × three hypotheses per minute step, Holm 5%; separate family for the other three steps. Paired changes relative to base: bilateral t-test for H1/H2, accurate McNemar for indicator of H3 decline, two separate similar Holm families, basic self-comparison excluded. For H1/H2, we give individual 95% t-intervals and a threshold of 0.01 pp as a size guide; for H3, the number of shifts in both directions and the average difference in RV in pp. The measurements of one seed are dependent. Statistical inference is conditional relative to given scenarios, it is the reuse of the cohort.
+1. Start at 40/20/20/20. The original population grid included 20/10/10/10 (excluded diagnostic) and 80/40/40/40. Preserve market depth, the aggregate chartist order cap, client flow variance and total option exposure of 650 units. Space individual parameters evenly across their original ranges.
+2. In the 50/10/20/20, 20/40/20/20 and 10/50/20/20 mixes, hold each fundamentalist’s mean slope and each chartist’s maximum order fixed. Effective depth equals nominal depth times the number of fundamentalists divided by 40. The chartist cap in shares equals the number of chartists. Test H3 at nominal 1× depth. A normalized 10/50 control restores baseline group totals.
+3. Multiply chartist orders by 0, 0.5, 1 or 2. The baseline lookback range is 3–30 minutes.
+4. Multiply the response to the existing price gap by 0.5, 1 or 1.25 while keeping the response to fresh news fixed.
+5. Cross the 0.5 and 2 chartist multipliers with the 0.5 and 1.25 price-gap multipliers.
+6. For 20 chartists, vary the equally spaced moving average periods over 5–10, 10–20 or 20–30 minutes. Hold the other settings fixed.
+
+Each seed supplies common news and daily multipliers. For 10 clients, sum pairs of the original 20 Gaussian shocks and divide by √2. For 40 clients, use (z + u)/√2 and (z − u)/√2 for each original shock z and independent draw u. Dividing aggregate flow by √N preserves the individual shock distribution and the realized aggregate flow.
+
+## Tests
+
+Under short gamma, H1 compares daily hedging effects at 0.5× and 2×. H2 compares the change in that gap from 14:00–15:00 to 15:00–16:00 New York time. Under long gamma at 1×, H3 tests for a majority of daily RV reductions. Average full-window RV across offsets and measured days within each seed. The RV intervals are 1, 3, 5 and 15 minutes.
+
+Use one-sided paired t-tests for H1 and H2 and an exact one-sided sign test for H3 excluding ties. Apply Holm at 5% across configurations and all three hypotheses, separately for one-minute sampling and for the three longer intervals together. For changes from baseline, use two-sided paired t-tests for H1 and H2 and exact McNemar tests for H3, with two analogous Holm families excluding baseline self-comparisons.
+
+Report individual 95% t intervals for H1 and H2 and use 0.01 pp as a magnitude benchmark. For H3, show switches in both directions and the mean RV difference in pp. Inference is conditional on the scenarios. Observations within a seed are dependent.

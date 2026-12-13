@@ -13,6 +13,8 @@ Does delta hedging amplify or dampen stock price movements on expiration day? We
 
 ## Main results
 
+**H1 is the principal hypothesis.** It asks whether rebalancing by call sellers raises daily RV more in a shallow market. The two auxiliary hypotheses ask whether this depth gap widens near expiration (H2) and whether hedging by call buyers reduces RV in a majority of pairs (H3). [Page 6 of the report][report-en] explains how this presentation relates to the [original design](v5/docs/PROTOCOL.md).
+
 The **hedging effect** is RV with rebalancing minus RV with the opening hedge held fixed. A positive value means higher volatility. Depth is measured relative to the baseline market (1×). All three tests use one-minute returns.
 
 | Hypothesis | What we tested | Estimate | Decision |
@@ -128,6 +130,10 @@ For H1 and H2, average the 64 seed-level contrasts. For H3, count negative diffe
 
 </details>
 
+### Which configurations enter the results?
+
+Every released population panel has at least 100 agents. In the [population study](comparison/hypothesis-checks/agent-population-behavior/), [current-price study](comparison/hedge-frequency-and-rv/h3-current-auction-stress/) and [SPY recalibration](comparison/hypothesis-checks/spy-recalibrated/), one smaller configuration belonged to the original test families. The [adjustment code](comparison/hypothesis-checks/agent-population-behavior/holm_history.py) reconstructs its inputs in memory solely to preserve the original Holm correction. The public tables and paired data omit that configuration. The 10/50 mix has 10 fundamentalists, 50 chartists, 20 clients and 20 dealers.
+
 ## Report guide
 
 Both full PDFs include the same [interactive table in Russian][latest]. Open the HTML file in a browser to explore call buyers and sellers at 40 market depths, or choose a fixed mix of buyers and sellers at four depths. The [fixed-count study](comparison/dealer-hedging/fixed-count-rv/) explains all three tabs. The mixed portfolios on page 43 use a separate [probability experiment][mixed].
@@ -197,7 +203,7 @@ For related experiments, see [news response speed and amplitude][news], [hedge f
 <details>
 <summary>Regenerate the seven figures and supplementary tables</summary>
 
-Run the following commands from the root with the v5 environment active. They use saved results and do not simulate new markets.
+Run these commands from the root with the v5 environment active. The plots use saved results. The statistical supplement requires a C++17 compiler available as `c++` to reconstruct the original Holm adjustments.
 
 ```sh
 python report/figures/code/english_assets.py
@@ -225,7 +231,7 @@ python report/figures/code/figures_price.py
 <details>
 <summary>Verify the printed tables or rebuild the full PDF</summary>
 
-Use the current checkout with the v5 environment active. The two manuscript checks run directly on the saved results. The remaining commands generate figures, rebuild the shared interactive table and the two statistical supplements, and create the PDFs. PDF generation requires Node.js, Playwright, pdf-lib and Chromium.
+Use the current checkout with the v5 environment active. The two manuscript checks run directly on the saved results. The remaining commands generate figures, rebuild the shared interactive table and the two statistical supplements, and create the PDFs. The statistical supplement requires a C++17 compiler (`c++`). PDF generation requires Node.js, Playwright, pdf-lib and Chromium.
 
 ```sh
 python report/printed_tests.py

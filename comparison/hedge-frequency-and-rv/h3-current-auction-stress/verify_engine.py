@@ -17,7 +17,6 @@ CASES = [
     ("base", {}, 1.0, 1, 650, 1.0),
     # At this depth seed 48000073 needs the bisection fallback near expiry.
     ("low_depth_solver", {}, 0.5, 1, 650, 1.0),
-    ("size50", {"population": (20, 10, 10, 10)}, 1.0, 5, 650, 1.0),
     ("size200", {"population": (80, 40, 40, 40)}, 1.0, 15, 650, 1.0),
     ("mix10_50", {"population": (10, 50, 20, 20), "per_agent": True}, 1.0, 1, 650, 1.0),
     ("quarter_depth", {"population": (10, 50, 20, 20)}, 0.25, 3, 650, 1.0),
@@ -29,7 +28,6 @@ CASES = [
     ("news_half", {}, 1.0, 3, 650, 0.5),
     ("joint_large_position", {"trend_factor": 2., "reversion": 1.25}, 0.25, 15, 2600, 0.5),
     ("small_position", {"population": (80, 40, 40, 40)}, 2., 5, 325, 1.),
-    ("joint_flow", {"population": (20, 10, 10, 10), "client_factor": 0.5}, 12., 15, 650, 2.),
     ("zero_position", {"client_factor": 2.}, 1., 5, 0., 1.),
 ]
 

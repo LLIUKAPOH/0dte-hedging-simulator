@@ -1,28 +1,28 @@
-# Three-minute hedge on new scenarios v5
+# Three-minute hedging on new v5 scenarios
 
-Depth 1×, gamma, 256 new scenarios (47000000–47000255). All modes use the same external shocks within scenarios. Dealers either keep the initial hedge or update it every three minutes. In a synchronized hedge, all 20 dealers trade in one phase of the cycle. In a spaced hedge, they are distributed between phases by groups of 6-7 people, each with 130 scheduled updates per session.
+We test both gamma signs at 1× depth on 256 new scenarios (47000000–47000255). Rules share shocks within each scenario. Dealers either keep the opening hedge or rebalance every three minutes. All 20 dealers trade together under the synchronous rule. Under the staggered rule, groups of 6–7 trade at different offsets. Each dealer has 130 scheduled updates per session.
 
-## The result
+## Results
 
-For 3/5, the synchronous and spaced hedge decreased RV relative to fixed at 256 of 256 pairs with positive gamma and increased in all 256 with negative. This is done at each of the five displacements, the average within the seed, and both boundary rules. Four major tests gave Holm-adjusted p 3.45 × 10⁻⁷⁷ everyone. The majority was checked in a pre-selected direction.
+With three-minute hedging and five-minute sampling (3/5), both schedules reduced RV relative to the fixed hedge in all 256 positive-gamma pairs and raised it in all 256 negative-gamma pairs. This held at every one of the five offsets, after averaging offsets within each seed and under both boundary rules. The four primary tests used prespecified directions and each gave a Holm-adjusted p-value of 3.45 × 10⁻⁷⁷.
 
-In the table, the number of decreases from 256. The arrow connects the countdown from the opening and the average for all phases inside the seed. Coverage is the whole trading day. No one in all 120 slices.
+Each cell gives decreases out of 256 over the full trading day. The arrow runs from sampling at the open to averaging all offsets within each seed. The first number in a column heading is the hedge interval and the second is the RV interval in minutes. None of the 120 comparisons had ties.
 
 | Comparison | 3/3, +γ | 3/3, −γ | 3/5, +γ | 3/5, −γ |
 |---|---:|---:|---:|---:|
-| Synchronous with fixed | 123 → 256 | 109 → 0 | 256 → 256 | 0 → 0 |
-| Separated with fixed | 256 → 256 | 0 → 0 | 256 → 256 | 0 → 0 |
-| Spread with synchronized | 256 → 236 | 0 → 145 | 173 → 218 | 106 → 86 |
+| Synchronous vs. fixed | 123 → 256 | 109 → 0 | 256 → 256 | 0 → 0 |
+| Staggered vs. fixed | 256 → 256 | 0 → 0 | 256 → 256 | 0 → 0 |
+| Staggered vs. synchronous | 256 → 236 | 0 → 145 | 173 → 218 | 106 → 86 |
 
-At 3/3 and a positive gamma, the countdown from the opening gave a small majority of increases in synchronous trading (133 out of 256, average +0.000067 pp, all changes less than 0.01 pp modulus). Shifts of one and two minutes gave respectively 256 and 254 decreases. Separation of transactions at the previous countdown also gave 256 decreases. With a negative gamma relative to a fixed hedge, most remain on the upside. By directly comparing the two schedules, a one-minute shift of observations completely reverses the result for each sign: the spaced gives a higher RV at +γ and a lower at −γ in all 256 pairs. Phase 0 and 2 give the opposite picture. These comparisons are descriptive.
+For 3/3 with positive gamma, sampling from the open gave 133/256 increases under synchronous hedging (mean +0.000067 pp, all absolute changes below 0.01 pp). Offsets of one and two minutes gave 256 and 254 decreases respectively. Staggering trades also gave 256 decreases from the open. Under negative gamma, increases predominated relative to the fixed hedge. Comparing schedules directly at offset one, staggering raised RV under positive gamma and lowered it under negative gamma in all 256 pairs. Offsets zero and two gave the opposite result. These comparisons are descriptive.
 
 ## Files and reproduction
 
-- [Plan before launch](PLAN.md) It sets four basic checks. All refer to a five-minute RV, full day and synchronous hedge versus fixed.
-- [Paired data](pairs.csv) contain the three-day average RV of each mode for one seed, gamma sign, step, coating, and phase. Meaning `pooled` It is a phase average within a single seed. In `full` All 390 minutes are used. In `equal` All phases have the same number of full blocks.
-- [All 120 comparisons](summary.csv) include decreases, increases, draws, average pp difference and both strict ±0.01 pp thresholds In the name of the contrast, the first is the mode from which the RV of the second is subtracted. Adjusted p is given for the main family. Slices on individual biases use the same 256 scenarios.
+- The [plan](PLAN.md) specifies four primary tests comparing synchronous and fixed hedging with full-day five-minute RV.
+- [Paired data](pairs.csv) give three-day mean RV by rule, seed, gamma sign, sampling interval, boundary convention and offset. `pooled` averages offsets within a seed. `full` retains all 390 minutes and `equal` uses the same number of complete blocks at every offset.
+- [All 120 comparisons](summary.csv) report decreases, increases, ties, mean changes in pp and strict ±0.01 pp thresholds. Each contrast subtracts the second rule’s RV from the first. Adjusted p-values cover the primary family. Individual offsets reuse the same 256 scenarios.
 
-From the root of the project with established dependencies v5
+Run from the repository root with the v5 dependencies installed.
 
 ~~~sh
 v5/.venv/bin/python comparison/hedge-frequency-and-rv/h3-three-minute-replication/run.py

@@ -23,8 +23,8 @@ def rv(path, step):
     return np.mean([mean_session_rv(path,step,off,"full") for off in range(step)],axis=0)
 
 
-def primary(data, params, case):
-    kw = CASES[case].copy()
+def primary(data, params, case, *, config=None):
+    kw = CASES[case].copy() if config is None else dict(config=config)
     units = kw.pop("units",650)
     kw.pop("flat",None)
     values = np.empty((3,4,3,2,len(SEEDS)))

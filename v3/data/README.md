@@ -1,35 +1,41 @@
-# Market data
+# SPY market data for calibration and validation
 
-Source [HistoricalData.net, free stock selection and ETF for 2022H2](https://historicaldata.net/stocks.html). Take minute deals **SPY**A tradable fund tracking the S&P 500. Their prices characterize the base market. From this sample, it is impossible to restore dealer positions, order book depth and SPX/SPY options. The historical period includes the volatile year 2022; it does not represent all market modes.
+We use one-minute price bars for **SPY**, the exchange-traded fund tracking the S&P 500, from [HistoricalData.net’s free US stock and ETF sample for the second half of 2022](https://historicaldata.net/stocks.html). This period includes substantial volatility and covers only a subset of market conditions. The sample measures the scale of underlying returns. It cannot identify dealer positions, order book depth or SPX/SPY option activity. Several combinations of fundamental volatility, liquidity and trader activity can produce similar returns. Market depth and hedge position sizes therefore enter the model as scenario inputs.
 
-The supplier's page is archived `stocks_sample_2022H2.zip`. Money, account and token are not required. The archive uses exactly one file `minute_by_symbol/SPY_minute.csv` SHA-256 `e1b52a0ccc99b3e5b3a526db68c75615984fefc86cae328c9b1a19cbf67857ef`. License of the supplier in the archive and [on his website](https://historicaldata.net/terms.html#license) Allows research and publication of aggregated results. Archives and derived series of returns are stored in an ignored directory `.cache/`. They should not be included in an open repository.
+## Source and reproduction
 
-From the folder v3, you can play the preparation with the command:
+The provider offers `stocks_sample_2022H2.zip` without a fee, account or access token. We use only `minute_by_symbol/SPY_minute.csv` from the archive. Its SHA-256 digest is `e1b52a0ccc99b3e5b3a526db68c75615984fefc86cae328c9b1a19cbf67857ef`.
+
+The provider’s license, included in the archive and [published online](https://historicaldata.net/terms.html#license), permits research and publication of aggregate results. Keep the archive and derived return series in the Git-ignored `data/.cache/` directory and out of public repositories.
+
+Run the following command from `v3/` with Python 3.10 or later.
 
 ```sh
 python3 support/calibration.py
 ```
 
-The script on the standard Python 3.10+ library opens a public page, finds a link to the free archive, downloads it, checks the SHA-256 SPY file and creates:
+The calibration script uses the Python standard library to locate and download the archive, verify the SPY file against its SHA-256 digest and write two files.
 
-- `data/calibration.json` numerical parameters of the training sample and aggregates for model verification.
-- `data/.cache/returns.csv` Local row with fields `date,minute,log_return,split`. The index of minutes starts from zero.
+- `data/calibration.json` contains training parameters and aggregate validation statistics.
+- `data/.cache/returns.csv` contains the local return series with columns `date,minute,log_return,split`. Minute indices start at zero.
 
-Local archives can be transferred `python3 support/calibration.py --archive /path/to/archive.zip'.
+To use an existing archive, run `python3 support/calibration.py --archive /path/to/archive.zip`.
 
-## Period and definitions
+## Sample and return definitions
 
-Use only minutes with the supplier's mark `reg`, from 09:30 to 15:59 inclusive (New York, bar start time). It takes exactly 390 unique minutes a day. The source contains 127 sessions; the shortened session on November 25 (210 minutes) is excluded, the remaining 126 are kept without interpolation.
+We retain bars marked `reg` with start times from 09:30 through 15:59 New York time. Each full session must contain 390 distinct minutes. Of 127 sessions, we exclude the shortened November 25 session (210 minutes) and retain 126 without interpolation. We use the training period to select simulator parameters and reserve the later period for validation.
 
-In the first minute of the day, $r_0=\ln(C_0/O_0)$, where $O_0$ opens the first minute bar and $C_0$ closes it. In the remaining minutes, $r_t=\ln(C_t/C_{t-1})$. Night races are ruled out. Intraday, actual unadjusted prices are used; corporate events between days are not included in returns.
+For the first minute of each day, $r_0=\ln(C_0/O_0)$, where $O_0$ and $C_0$ are the opening and closing prices of the first bar. For subsequent minutes, $r_t=\ln(C_t/C_{t-1})$. We use unadjusted intraday prices. The construction excludes overnight returns and corporate actions between sessions.
 
-| Selection | Period | Days | Minutes | Minute σ | Average daily RV | Correlation of Neighbouring Return Modules | Excess of one-minute returns |
+| Sample | Period in 2022 | Days | Minutes | One-minute σ | Mean daily RV | Lag-one correlation of absolute returns | Excess kurtosis of one-minute returns |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Training | 01.07–30.09.2022 | 64 | 24 960 | 0,05253% | 0,9932% | 0,222 | 11,394 |
-| Verification | 03.10–30.12.2022 | 62 | 24 180 | 0,05724% | 1,0780% | 0,236 | 17,218 |
+| Training | July 1 – September 30 | 64 | 24,960 | 0.05253% | 0.9932% | 0.222 | 11.394 |
+| Holdout | October 3 – December 30 | 62 | 24,180 | 0.05724% | 1.0780% | 0.236 | 17.218 |
 
-Minute σ is the selective standard deviation of the combined intraday returns, in `calibration.json` It's written in fractions. For tail events, the learning first percentile of the log-yield is equal −0.00136124. All percentiles are linearly interpolated between neighboring ordinal statistics (type 7 method). Excess is calculated by the central moments divided by the number of observations. Laga 1 correlations are counted between adjacent minutes within the session. The average daily RV is the average of the roots of sums of squares of minute returns on full days, without annulling. The two windows at the end of the day use the same 60 minutes: 14:00–14:59 and 15:00–15:59. The postponed period is not used to select the parameters of the simulator.
+- **Return scale and tails.** One-minute σ is the sample standard deviation of pooled intraday log returns. The JSON file stores it as a fraction. The first percentile of training returns, −0.00136124, defines the lower-tail threshold. We calculate percentiles by linear interpolation between adjacent order statistics (type 7).
+- **Volatility.** Daily realized volatility (RV) is the square root of the sum of squared one-minute log returns. We average it across full days without annualizing. The final two hourly windows each contain 60 minutes, from 14:00 through 14:59 and from 15:00 through 15:59.
+- **Dependence and tails.** Lag-one correlations use adjacent minutes within the same session. The table reports excess kurtosis as the fourth central moment divided by the squared second central moment, minus three. Both moments use the observation count as the denominator.
 
-Price data does not identify a single combination of fundamental value volatility, trading liquidity, and participant activity. Calibrates the scale of returns of the underlying asset. If the depth of the market or the size of the hedged position is given in a scenario, they cannot be attributed to an empirical estimate from these series.
+## Comparing the holdout with the simulator
 
-Comparison with model scenarios `python support/calibration.py --holdout-facts` In the context of the project, additionally recorded `data/holdout_facts.json`. One function `validation.facts` determines the indicators for both the market and the simulator: RV in percentage, correction of the final sample for excess, fraction of minutes with an absolute change greater than three training σ. Therefore, estimates of excess with and without correction in the two JSONs differ slightly.
+With the project dependencies installed, run `python support/calibration.py --holdout-facts` to also generate `data/holdout_facts.json`. The same `validation.facts` function computes statistics for SPY and simulated paths. It reports RV in percent, applies a finite-sample correction to excess kurtosis and counts the fraction of minutes with absolute returns above three times the training σ. This correction explains the small difference in excess kurtosis between the two JSON files.

@@ -1,33 +1,33 @@
-# How clock window boundaries change H2
+# H2 and hourly window boundaries
 
-**The conclusion H2 about the sign is retained. Numerical size is sensitive to boundaries.** At measurement steps of 1, 3, 5 and 15 minutes, the contrast is positive. At a 15-minute RV step, the transition from a full hour to three full 15-minute blocks reduces the score with a high score **+0.01630 to +0.00587pp**roughly 64%. The uncertainty interval for the direct rule difference is also entirely below zero.
+**H2 remains positive at one-, three-, five- and 15-minute sampling, but the window boundaries affect its size.** At 15 minutes, using three complete blocks instead of a full hour reduces H2 from **+0.01630 to +0.00587 pp**, about 64%. The confidence interval for the paired change lies entirely below zero.
 
-In the frozen v5, dealers with negative gamma update the hedge every minute. Compared to holding the initial hedge inside the day. On each of them 256 previously studied seed 48000000–48000255 Calculate the increase to RV from hedge for each of the two hours. Then subtract the addition of the penultimate hour from the increase of the last hour. H2 shows how much pp this change is greater at a depth of 0.5× than at 2×. Three days after heating and all measurement phases are averaged within each seed. The unit of analysis is one scenario.
+In v5, short-gamma dealers rebalance every minute or hold their opening hedge fixed. For each of the 256 previously studied seeds (48,000,000–48,000,255), we subtract fixed-hedge RV from dynamic-hedge RV in each hour. H2 compares the change in this effect from the penultimate to the final hour at 0.5× versus 2× depth. We average the three post-warm-up days and all sampling offsets within each seed. Each scenario contributes one observation.
 
 ## Estimates under two boundary rules
 
-All values in the table are given in pp RV intraday window. In brackets are indicated **Individual bilateral 95% t-intervals**. The confidence interval of the difference is obtained from direct pair changes on the same 256 paths.
+Estimates are in percentage points of hourly RV. Brackets give individual two-sided 95% t intervals. The last column uses paired differences on the same 256 paths.
 
-| Step RV | Full/Equal coverage | H2 full hour | H2 by equal number of blocks | The equal shift − full |
+| RV interval | Coverage, full/equal | Full-hour H2 | Equal-block H2 | Equal minus full |
 |---:|---:|---:|---:|---:|
-| 1 minute | 60/60 min | +0,04252 [0,03559; 0,04946] | Same assessment | 0 by definition |
-| 3 minutes | 60/57 min | +0,04972 [0,04019; 0,05924] | +0,04396 [0,03547; 0,05245] | −0,00576 [−0,00798; −0,00354] |
-| 5 minutes | 60/55 min | +0,03346 [0,02688; 0,04004] | +0,02458 [0,01982; 0,02934] | −0,00888 [−0,01170; −0,00606] |
-| 15 minutes | 60/45 min | +0,01630 [0,01220; 0,02039] | +0,00587 [0,00441; 0,00732] | −0,01043 [−0,01373; −0,00713] |
+| 1 minute | 60/60 min | +0.04252 [0.03559, 0.04946] | Same estimate | 0 by definition |
+| 3 minutes | 60/57 min | +0.04972 [0.04019, 0.05924] | +0.04396 [0.03547, 0.05245] | −0.00576 [−0.00798, −0.00354] |
+| 5 minutes | 60/55 min | +0.03346 [0.02688, 0.04004] | +0.02458 [0.01982, 0.02934] | −0.00888 [−0.01170, −0.00606] |
+| 15 minutes | 60/45 min | +0.01630 [0.01220, 0.02039] | +0.00587 [0.00441, 0.00732] | −0.01043 [−0.01373, −0.00713] |
 
-The family of seven unique one-way H-tests2 more than zero, all corrected p ≤ 6.57·10⁻¹⁴. The family of the three bilateral checks compare the rules directly. Values of Holm-adjusted p for step shift 3, 5 and 15 minute 6.35·10⁻⁷, 6.18·10⁻⁹ and 6.18·10⁻⁹. Full accuracy of p and individual percentile intervals of 20,000 resamples of whole seed gives [scorecard](results/h2.csv).
+All seven distinct one-sided tests of positive H2 have Holm-adjusted p ≤ 6.57 × 10⁻¹⁴. A separate family of three two-sided tests compares the rules directly. Holm-adjusted p-values for three, five and 15 minutes are 6.35 × 10⁻⁷, 6.18 × 10⁻⁹ and 6.18 × 10⁻⁹, respectively. The [results](results/h2.csv) include full-precision p-values and individual percentile intervals from 20,000 bootstrap samples of entire seeds.
 
-**What changes at the borders.** The penultimate hour lasts from 14:00 to 15:00, the last - from 15:00 to 16:00 New York. Minutes within each hour are numbered from 0 before 59. Designation [(a,b) means that minutes from a to b−1 are included. For step k and phase q, the full rule saves an entire hour, limiting the extreme blocks to the beginning and end of the window. The equal rule for k>1 saves minutes [q, q+60−k) and leaves 60/k−1 blocks. From the beginning q minutes are excluded, from the end - k−q minutes. At k = 3, these are 19 complete blocks, at k = 5 - 11, at k = 15 - 3.
+**Window definitions.** The two hours run from 14:00 to 15:00 and 15:00 to 16:00 New York time. Minutes run from 0 to 59 within each hour. The range `[a,b)` includes minutes a through b−1. For interval k and offset q, the full-hour rule clips the first and last blocks at the hour boundaries. For k > 1 the equal-block rule keeps `[q, q+60−k)`, dropping q minutes at the start and k−q at the end. This leaves 60/k−1 full blocks, or 19, 11 and 3 blocks for k = 3, 5 and 15.
 
-For example, in the last hour at k=15, q=0, 15:00–15:45 are taken into account, and the last 15 minutes before closing are excluded. At q=7, 15:07–15:52 is taken into account. At q=14, 15:14–15:59 is taken into account, the first 14 minutes and the last minute of the session are excluded. For the penultimate hour, the same displacements are obtained from 14:00. The last minute of each hour is excluded from the **everyone** phases. In Phase 0, even an entire extreme block is excluded to equalize the number of complete blocks in phases. [All phase table](results/phase_coverage.csv) It shows the boundaries included, the losses left and right, and the length of each block used. The H2 contraction characterizes both a shorter window and a choice of minutes within an hour. The two reasons cannot be separated by this contrast.
+At k = 15 the final-hour window covers 15:00–15:45 for q = 0, 15:07–15:52 for q = 7 and 15:14–15:59 for q = 14. Apply the same offsets from 14:00 for the preceding hour. Every offset excludes the last minute, and offset zero excludes an entire final block. The [coverage table](results/phase_coverage.csv) gives retained boundaries, omitted minutes and block lengths. This contrast combines shorter coverage and a different choice of minutes. It cannot isolate either effect.
 
-**Minute standard and literal rule of the project.** At k=1, the main test has a single phase with full coverage of 60=60. This consciously retains the original minute H2. A literal call to the old equal function would leave 59 full minutes, eliminating 14:59–15:00 and 15:59–16:00. The additional calculation for these 59 minutes gave H2 = +0.03899 [0,03264; 0,04534] pp The pair shift relative to the full hour was −0.00353 [−0,00484; −0,00223] pp These two lines are descriptive, without p-values.
+**One-minute benchmark.** At k = 1 we keep all 60 minutes to preserve baseline H2. Applying the previous equal-block function literally would retain 59 minutes, excluding 14:59–15:00 and 15:59–16:00. This gives H2 = +0.03899 [0.03264, 0.04534] pp and a paired change of −0.00353 [−0.00484, −0.00223] pp from the full hour. These two descriptive estimates have no p-values.
 
 ## Reproduction and verification
 
-[Plan](PLAN.md) recorded before equal blocks are calculated on the clock windows. In [phase-pair](data/phase_pairs.csv) All 50,176 seed combinations, depths, windows, steps, phases and rules are saved. In each row, the RV is fixed and active, averaged over three days. [Contrasts by seed](data/seed_h2.csv) It contains 1024 lines and allows you to reproduce all intervals and tests separately. The additional 59-minute version is marked as literal_equal_59. In results/h2.csv, the H2_7 family checks the value of H2, shift_3 is the direct rule difference; the descriptive lines correspond to the 59-minute diagnosis.
+We recorded the [plan](PLAN.md) before computing equal-block hourly results. The [paired data](data/phase_pairs.csv) contain all 50,176 combinations of seed, depth, window, interval, offset and rule. Each row holds fixed and dynamic RV averaged over three days. The 1,024 [seed contrasts](data/seed_h2.csv) reproduce all intervals and tests. In `results/h2.csv`, `H2_7` tests positive H2, `shift_3` compares the rules and `literal_equal_59` marks the descriptive 59-minute check.
 
-To start from the root of the project, use the v5 environment.
+Run these commands from the repository root using the v5 environment.
 
 ~~~sh
 v5/.venv/bin/python -m unittest discover -s comparison/hypothesis-checks/h2-hour-boundaries
@@ -35,6 +35,6 @@ v5/.venv/bin/python comparison/hypothesis-checks/h2-hour-boundaries/run.py
 v5/.venv/bin/python comparison/hypothesis-checks/h2-hour-boundaries/run.py --summary-only
 ~~~
 
-The first team checks each of the 60 minutes with a separate single pulse in each phase and checks for compensation for two multidirectional movements. With full run-through, all phase RVs are further verified with independent calculation of block yields by subtracting accumulated log prices at the ends of blocks, absolute tolerance 10⁻¹³ pp All 8192 complete RV scores after phase averaging **precisely** It coincides with previously stored values [check-in](../h3-rv-report-check/window_pairs.csv). All four H2 scores for full, their individual 95% t-intervals and source p matched exactly with the [past-test](../h3-rv-report-check/hypotheses.csv). Families of amendments for the two tasks are different.
+The first command tests each of the 60 minutes with a single impulse at every offset and checks cancellation of opposing moves. A full run independently verifies block returns from differences in cumulative log prices to within 10⁻¹³ pp. All 8,192 full-hour RV estimates averaged across offsets match the [archive](../h3-rv-report-check/window_pairs.csv) exactly. All four full-hour H2 estimates, pointwise 95% t intervals and raw p-values match the [earlier tests](../h3-rv-report-check/hypotheses.csv). The two studies use different correction families.
 
-Additional independent verification is available to the team `v5/.venv/bin/python comparison/hypothesis-checks/h2-hour-boundaries/verify_v5.py`. The validator uses the canonical simulator v5.market.simulate_batch. When comparing all 100 352 The maximum absolute difference of the phase values of RV was 4.44·10⁻¹⁶ pp; for 2304 h2 seed — 5.55·10⁻¹⁶ pp
+Run `v5/.venv/bin/python comparison/hypothesis-checks/h2-hour-boundaries/verify_v5.py` for an independent check using `v5.market.simulate_batch`. Maximum absolute differences were 4.44 × 10⁻¹⁶ pp across 100,352 offset-specific RV values and 5.55 × 10⁻¹⁶ pp across 2,304 seed-level H2 contrasts.

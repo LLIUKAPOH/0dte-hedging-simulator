@@ -1,44 +1,44 @@
-# What Changes Mixed Gamma Dealers
+# What changes when dealers hold opposite gamma positions?
 
-Each of the 20 dealers has its own random sign, and the absolute sizes of positions remain the same. In a simultaneous hedge of the same call series, all dealers see one delta. If it has changed to d since the previous hedge, the dealer with the position u applies −u·d. Therefore, **The price is the amount of signed items**, and for the turnover of dealers - the sum of their absolute sizes. In the model, significant transactions are possible at an unchanged price.
+We draw a position sign for each of 20 dealers and hold absolute sizes fixed. Dealers trading the same series at the same time face the same delta. When delta changes by d, a dealer with signed position u orders −u·d shares. **Net order flow depends on the sum of signed positions.** Gross dealer turnover depends on the sum of absolute positions. Substantial trading can leave the price unchanged.
 
-## Main slice
+## Baseline comparison
 
-Depth 1×, regular news, hedge once every 3 minutes, daily RV on five-minute returns with phase averaging. In a fixed strategy, the average daily RV is 1.01885%. The difference is given in pp, dynamic hedge minus fixed. A positive difference means an increase in RV.
+At depth 1× with baseline news, dealers hedge every 3 minutes. Daily RV uses five-minute returns averaged across offsets. Mean daily RV with a fixed hedge is 1.01885%. Differences are rebalanced minus fixed RV in percentage points (pp). Positive values indicate higher RV.
 
-| Probability of a plus at the dealer | Decreases/Elevations/Coincidences | Average difference | Decreases/increases over 0.01 pp |
+| Probability of long gamma per dealer | Decreases / increases / ties | Mean difference | Decreases / increases over 0.01 pp |
 |---|---:|---:|---:|
-| 0% | 0 / 256 / 0 | +0,03686 | 0 / 256 |
-| 25% | 2 / 254 / 0 | +0,01771 | 0 / 204 |
-| 50% | 125 / 129 / 2 | −0,00013 | 23 / 18 |
-| 75% | 254 / 2 / 0 | −0,01500 | 198 / 0 |
-| 100% | 256 / 0 / 0 | −0,02706 | 256 / 0 |
+| 0% | 0 / 256 / 0 | +0.03686 | 0 / 256 |
+| 25% | 2 / 254 / 0 | +0.01771 | 0 / 204 |
+| 50% | 125 / 129 / 2 | −0.00013 | 23 / 18 |
+| 75% | 254 / 2 / 0 | −0.01500 | 198 / 0 |
+| 100% | 256 / 0 / 0 | −0.02706 | 256 / 0 |
 
-For 50/50, an individual 95% average difference interval is from −0.00106 to +0.00081 pp, p after Holm 0.789. For 25% and 75%, both adjusted p is below 0.001. At 50/50 in this slice, all 125 portfolios with positive net weight decreased RV, all 129 with negative weight increased, and two more were neutral. The operating threshold of 0.01 pp crossed 41 of the 256 scenarios.
+At 50/50, the pointwise 95% interval for the mean difference was −0.00106 to +0.00081 pp (Holm-adjusted p = 0.789). At 25% and 75%, both adjusted p-values were below 0.001. Under 50/50, RV fell for all 125 portfolios with positive net weight, rose for all 129 with negative net weight and tied in two neutral cases. Absolute changes exceeded 0.01 pp in 41 of 256 scenarios.
 
 ## Sensitivity
 
-- At 50/50, the average effect is below the threshold of 191 of 192 combinations (4 depths × 3 news forces × 4 frequencies hedge × 4 steps RV). Depth exception 0.5×, newsletter 0.5× and minute hedge with minute RV gives +0.01057 pp Median only +0.00104, elevations 137/256, individual 95% average interval [0,00667; 0,01446]. The interval includes the threshold, which is the search result. In direct comparisons of three minutes with each of the other three intervals, the average difference at 50/50 is between −0.00579 and +0.00225 pp.
-- For hedge 3 / RV 5, the advantage of negative gamma (p = 25%) gives an average growth, positive (p = 75%) - a decrease for all 12 combinations of depth and news. With conventional news, switching from a depth of 0.5× to 6× reduces the effect from +0.03759 to +0.00271 pp and from −0.02727 to −0.00267 pp, respectively. Deep down 1× p=75% Doubling the news changes the effect of −0.01500 before −0.01600 pp, reducing the news by half - to −0.01265.
-- The step of observation can change direction. At 75% plus, depth of 1×, conventional news and a three-minute hedge, the average difference at RV 1/3/5/15 is +0.00637 / −0.01339 / −0.01500 / −0.00508 pp
-- With ordinary news and minute trading with minute measurement, the contrast of depths 0.5× and 2× for the daily effect (H1) is equal to +0.06231 pp for a homogeneous minus and +0.00545 at 50/50. To change the effect from the penultimate hour to the last (H2) values of +0.04268 and +0.00316 pp, respectively. Positive contrasts in the mixed composition are noticeably weaker here.
-- For 50/50 In general, dealers trade on average 2193 conditional shares per day (the amount of absolute dealer transactions), after mutual offset in each auction remains 390 stock for the day. The average absolute deviation from the fixed price is 0.00069%. The average change in total trading volume is +1120 Shares per day, average daily P&L dealerships - about −0.01 a model monetary unit. That's the portfolio average.
-- In a separate control with a precisely zero weighted position and a simultaneous hedge, prices reproduced a fixed regime at the gross turnover of dealers near the 2195 shares on a day (hedge) 3). If the same dealers hedge at different minutes of the cycle, about 607 shares per day remain after the offset, the average absolute price divergence is 0.00078%. The effect on a five-minute RV is small: +0.00007 pp, no pair has overcome 0.01 pp For a random constant composition of 50/50, the separation gives −0.00014 pp. With a new draw before each day, the average difference is about +0.00049 pp at both schedules.
+- At 50/50 the absolute mean effect stayed below 0.01 pp in 191 of 192 combinations (4 depths × 3 news intensities × 4 hedge schedules × 4 RV intervals). The exception involved 0.5× depth, 0.5× news and one-minute hedging and sampling. The mean was +0.01057 pp, the median +0.00104 and 137/256 pairs showed increases. The pointwise 95% interval [0.00667, 0.01446] includes the threshold. This exception emerged from a grid search. Mean differences between three-minute hedging and each alternative at 50/50 ranged from −0.00579 to +0.00225 pp.
+- With three-minute hedging and five-minute RV, mean RV increased at p = 25% and decreased at p = 75% in all 12 depth and news combinations. With baseline news, moving from 0.5× to 6× depth shifted effects from +0.03759 to +0.00271 pp and from −0.02727 to −0.00267 pp, respectively. At 1× and p = 75%, doubling news intensity changed the effect from −0.01500 to −0.01600 pp. Halving it gave −0.01265 pp.
+- The sampling interval can reverse the sign. At p = 75%, depth 1×, baseline news and three-minute hedging, mean differences for 1/3/5/15-minute RV were +0.00637 / −0.01339 / −0.01500 / −0.00508 pp.
+- With baseline news, minute hedging and minute sampling, the H1 daily contrast between 0.5× and 2× was +0.06231 pp when all dealers were short and +0.00545 pp at 50/50. The H2 contrast from the penultimate to the final hour fell from +0.04268 to +0.00316 pp.
+- At 50/50, dealers traded 2,193 shares per day in gross absolute volume, with 390 shares remaining after netting within auctions. Mean absolute price divergence from the fixed hedge was 0.00069%. Total trading volume rose by 1,120 shares per day on average. Mean daily dealer P&L across portfolios was about −0.01 model currency units.
+- With exactly zero net exposure, synchronous three-minute hedging reproduced fixed-hedge prices despite gross daily turnover near 2,195 shares. Staggering the same dealers left about 607 shares per day after netting, with 0.00078% mean absolute price divergence. Five-minute RV rose by +0.00007 pp and no pair exceeded 0.01 pp. Staggered trading with a random 50/50 composition held constant gave −0.00014 pp. Redrawing signs daily gave about +0.00049 pp under both schedules.
 
 ## How to reproduce
 
-From the root of the project in the environment with NumPy, SciPy and Pandas run sequentially:
+Run the following commands in order from the project root with NumPy, SciPy and pandas installed.
 
 ~~~sh
-.venv/bin/python comparison/dealer-hedging/mixed-dealer-gamma/run.py
-.venv/bin/python comparison/dealer-hedging/mixed-dealer-gamma/timing.py
-.venv/bin/python comparison/dealer-hedging/mixed-dealer-gamma/summarize.py
+python comparison/dealer-hedging/mixed-dealer-gamma/run.py
+python comparison/dealer-hedging/mixed-dealer-gamma/timing.py
+python comparison/dealer-hedging/mixed-dealer-gamma/summarize.py
 ~~~
 
-- PLAN.md and PLAN-timing.md are basic and additional check plans. market_mixed.py expands the experimental copy of h3-frequency/market_frequency.py with position signs and phases of each dealer, counts the gross flow and summarizes options positions separately for each seed. run.py compares all common outputs on two homogeneous signs and five schedules with the previous engine, checks balances and minutes of transactions.
-- positions.csv - all signed portfolios of the main grid. pairs.csv.gz - 312,320 lines, including fixed control and exact neutrality. The line key: seed, p, depth, news, hedge, rv_step. hedge=0 indicates a fixed hedge; p=neutral denotes a separate control. The other ps are probabilities plus, one draw for all scenarios. Dealer weights increase from 0.025 to 0.075. The number of pluses may differ from the total weight of pluses.
-- primary.csv – three main tests. grid.csv – effects relatively fixed and additional metrics. direct.csv – RV difference in a hedge 3 minutes minus RV at the interval from the column hedge. depth_hours.csv – paired H1/H2. net_sign.csv – cut 50/50 in sign of actual net weight. In these files, lower and higher consider differences above the computational tolerance of 1e−12 pp; lower_01 and higher_01 - differences strictly above the working threshold. ci_low and ci_high are individual 95% t-intervals of the average, the Holm correction refers to the p of the main three tests.
-- timing.csv.gz and timing_summary.csv - data and summary of the spaced hedge and daily change of composition. In timing.py, each dealer is assigned a constant phase within the cycle while maintaining its individual frequency. summarize.py compares matching modes with the main calculation.
-- The three trading days after warming up and shifting of the RV clock are averaged within a single seed. Volumes and P&L are averages per day. Price divergence is an absolute deviation from the simultaneous price in a fixed hedge, as a percentage of it. These indicators are repeated along the lines rv_step of the same path.
+- `PLAN.md` and `PLAN-timing.md` define the two studies. `market_mixed.py` extends `h3-frequency/market_frequency.py` with individual signs and offsets, gross flow and option positions by seed. `run.py` checks both single-sign cases and five schedules against the earlier engine, including balances and trade times.
+- `positions.csv` contains signed portfolios. The 312,320 rows in `pairs.csv.gz` include fixed and exactly neutral controls. Keys are seed, p, depth, news, hedge and rv_step. `hedge=0` denotes the fixed hedge and `p=neutral` exact neutrality. Otherwise p is the probability of buying calls. We reuse the dealer draw across configurations. Weights range from 0.025 to 0.075, so buyer counts and exposure shares can differ.
+- `primary.csv` contains the three main tests. `grid.csv` compares each schedule with the fixed hedge. `direct.csv` subtracts the schedule in `hedge` from three-minute hedging. `depth_hours.csv` reports paired H1/H2 contrasts and `net_sign.csv` splits 50/50 portfolios by realized net sign. The fields `lower` and `higher` use a tolerance of 1e−12 pp. The fields `lower_01` and `higher_01` count changes strictly beyond the practical threshold. The limits `ci_low` and `ci_high` are pointwise 95% t intervals for means. Holm correction covers the three main tests.
+- `timing.csv.gz` and `timing_summary.csv` cover staggered hedging and daily reassignment. `timing.py` gives each dealer a fixed offset without changing trade frequency. `summarize.py` checks shared configurations against the main study.
+- We average sampling offsets and the three measured days after warm-up within each seed. Volumes and P&L are daily means. Price divergence is the absolute percentage difference relative to the contemporaneous fixed-hedge price. These path metrics repeat across `rv_step` rows.
 
-The conclusions relate to the linear auction v5, one series of options, unchanged absolute sizes of positions and a given rule for the assignment of marks. The depth determines the slope of the liquidity supply. The model does not have an observable order book of queues, and the proportions of long and short dealers are set here as experimental scenarios.
+These results apply to the linear v5 auction, one option series, fixed absolute positions and the specified assignment of signs. Depth controls the slope of liquidity supply. The model omits order queues and treats dealer composition as an experimental input.

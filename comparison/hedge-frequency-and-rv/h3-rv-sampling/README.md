@@ -1,34 +1,34 @@
-# H3 with different frequency of transactions and price observations
+# H3 by hedge interval and RV sampling interval
 
-H3 sensitivity study after the main series. Used v5 at positive gamma and a base depth of 1×. The previous 64 seed and 256 seed experiments were taken at hedge frequency. The results in the two samples are shown separately. The market parameters are fixed in v5.
+This follow-up keeps the v5 parameters fixed at positive gamma and depth 1×. We report the original 64 seeds separately from the 256 seeds in the hedge frequency study.
 
-**Hedging interval** determines when the dealer recalculates the position in minute auctions. We compare three intervals (1, 5 and 15 minutes) with a fixed one when opening the hedge. For each schedule, we model our own trajectory on the same external shocks.
+**Hedge interval.** At one-minute auctions dealers rebalance every 1, 5 or 15 minutes or keep their opening hedge fixed. Each schedule produces a separate price path under the same external shocks.
 
-**Step of measuring RV** determines what price changes the researcher sees on the trajectory already obtained. From the beginning of each session, we sum up minute log-returns within consecutive non-overlapping blocks of 1, 5 or 15 minutes. All 390 minutes are included in one block, the boundaries of the blocks are tied to the opening. For each day, take the 100 × square root from the sum of the squares of the block yields, then average the three daily RVs inside the seed. Control and active mode are always measured in one step. The results relate to this measurement phase and this timetable.
+**RV sampling interval.** On each existing path we sum one-minute log returns within nonoverlapping blocks of 1, 5 or 15 minutes from the open. Each of the 390 minutes belongs to exactly one block. Daily RV equals 100 times the square root of the sum of squared block returns. We average three days within each seed and use the same interval for both rules. The results apply to this starting offset and schedule.
 
-## Number of pairs with a decrease in RV and average difference
+## Pairs with lower RV and mean differences
 
-In each cell, the number of seeds of 256 for which the average for the three sessions of the RV has decreased is first indicated, then the average difference of "active hedge minus fixed" in percentage points of the daily RV is given. No one's here.
+Each cell shows the count of decreases in three-session mean RV out of 256 pairs and the mean daily RV difference in percentage points (rebalanced minus fixed). There were no ties.
 
-| Dealer updates hedge | Measurement in 1 minute | In 5 minutes | In 15 minutes |
+| Hedge schedule | One-minute RV | Five-minute RV | 15-minute RV |
 |---|---:|---:|---:|
-| Once a minute | 4 · +0,048411 | 228 · −0,018763 | 192 · −0,004174 |
-| Every 5 minutes | 1 · +0,019894 | 215 · −0,000029 | 0 · +0,000156 |
-| Every 15 minutes | 2 · +0,017965 | 176 · −0,000013 | 153 · −0,000004 |
+| Once a minute | 4 · +0.048411 | 228 · −0.018763 | 192 · −0.004174 |
+| Every 5 minutes | 1 · +0.019894 | 215 · −0.000029 | 0 · +0.000156 |
+| Every 15 minutes | 2 · +0.017965 | 176 · −0.000013 | 153 · −0.000004 |
 
-When a minute-by-minute hedge changes the sign of the average effect, if you observe prices in increments of 5 or 15 minutes. Intermediate multidirectional movements are partially offset by the addition of log-incomes. On the original 64 seed at the same three scales, hedge reduced RV by 1, 61 and 54 pairs, respectively. The first number refers to the average for three sessions. When counting for individual sessions, a decrease in minute RV was observed in 20 of 192 days and at least once in 17 of 64 seed.
+For minute-by-minute hedging, sampling every 5 or 15 minutes reversed the sign of the mean effect because opposite one-minute returns partly cancel within a block. On the original 64 seeds, daily RV fell in 1, 61 and 54 pairs at the three sampling intervals respectively. These counts use three-session means. At one-minute sampling, RV fell on 20 of 192 individual days and at least once for 17 of 64 seeds.
 
-With rare hedges and rare observations, the differences with fixed control can be very small modulo. For example, a decrease of 215 out of 256 pairs at both intervals of 5 minutes corresponds to an average difference of only −0.000029 pp. This is a description of the trajectories of the simulator in the specified method of measurement.
+Small effects can occur frequently. With five-minute hedging and sampling, 215 of 256 pairs showed decreases, yet the mean change was only −0.000029 pp.
 
-Measurement steps are examined after reviewing the results of the main H3. Descriptive estimates are given without new decisions on confirming hypotheses. In [summary-table](summary.csv) The 95% interval for the mean is calculated separately in each cell by a percentile bootstrap of 20,000 samples of whole paired seed. The days of one seed and the different ways of measuring its trajectory are related. Averages, intervals and counters are derived from [daily values for each seed](raw.csv).
+We examined these sampling intervals after seeing the primary H3 results. This analysis is descriptive. The [summary](summary.csv) gives individual 95% percentile intervals for means based on 20,000 bootstrap samples of whole paired seeds. Days and measurements on the same path are dependent. Means, intervals and counts come from [daily RV by seed](raw.csv).
 
 ## Reproduction
 
-From the root of the project in an environment with dependencies v5
+Run from the repository root with the v5 environment active.
 
 ~~~sh
 python comparison/hedge-frequency-and-rv/h3-rv-sampling/run.py
 (cd comparison/hedge-frequency-and-rv/h3-rv-sampling && python -m unittest discover -v)
 ~~~
 
-The script checks the preservation of money and shares, the dealer’s schedule and the coincidence of the minute RV of each pair with the published value with absolute tolerance 10⁻¹³ pp For 256 seed, all four modes are checked, for the original 64, fixed and minute-by-minute. In raw.csv, the columns day1, day2, day3 are daily RVs in percent, mean_rv is their average. In summary.csv, the columns wins and ties are the number of decreases and coincidences according to seed, days_lower are the number of decreases on individual days, seeds_any_day_lower are the number of seed with at least one such day.
+The script verifies cash and share conservation, dealer schedules and agreement with published one-minute RV values within 10⁻¹³ pp. It checks all four rules for the 256 seeds and the fixed and minute-by-minute rules for the original 64. In `raw.csv`, `day1`, `day2` and `day3` are daily RV percentages and `mean_rv` is their average. In `summary.csv`, `wins` and `ties` count decreases and ties by seed, `days_lower` counts individual days with lower RV and `seeds_any_day_lower` counts seeds with at least one such day.
