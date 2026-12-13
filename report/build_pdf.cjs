@@ -2,7 +2,7 @@
 // Dependencies: playwright, pdf-lib. Install Chromium with "npx playwright install chromium"
 // or set CHROME_BIN to a local Chrome executable. Run: node report/build_pdf.cjs
 // Use --short for the three-page version, --both for the two Russian reports,
-// or --english for the full English report and its English attachments.
+// or --english for the English report with English statistics and the shared Russian explorer.
 // Build and layout checks prepared with OpenAI Codex (https://openai.com/codex/).
 const fs = require('node:fs');
 const path = require('node:path');
@@ -20,7 +20,7 @@ const source = path.join(report, english ? 'Report.html' : RU.full_manuscript);
 const output = path.join(project, 'output/pdf', english ? '0DTE Hedging Report.pdf' : RU.full_pdf);
 const shortSource = path.join(report, RU.short_manuscript);
 const shortOutput = path.join(project, RU.short_pdf_path);
-const fullTable = english ? path.join(report, 'H3-depth.html') : path.join(project, 'output/H3-depth.html');
+const fullTable = path.join(project, 'output/H3-depth.html');
 const testTables = english ? 'Tests-en.html' : 'Tests-ru.html';
 
 function depthData() {
@@ -178,8 +178,11 @@ async function printReport(html, input, isShort) {
         }
       }
     }
-    await doc.attach(fs.readFileSync(fullTable), 'H3-depth.html', {
-      mimeType: 'text/html', description: english ? 'Interactive H3 tables and market depth charts'
+    const explorer = fs.readFileSync(fullTable);
+    if (!explorer.includes('id="tab3"') || !explorer.includes('"mix":{'))
+      throw new Error('Expected the three-tab depth explorer with fixed buyer counts.');
+    await doc.attach(explorer, 'H3-depth.html', {
+      mimeType: 'text/html', description: english ? 'Interactive market depth and dealer composition tables (Russian)'
                                                  : RU.explorer_description,
     });
     await doc.attach(fs.readFileSync(path.join(report, testTables)), testTables, {

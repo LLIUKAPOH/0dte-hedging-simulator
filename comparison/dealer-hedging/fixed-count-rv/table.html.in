@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</title>
+<style>
+:root{--cobalt:#213f9c;--ink:#122957;--blue:#1c41a0;--muted:#4e6185;--line:#c6d2ea;--p:clamp(20px,4vw,58px)}
+*{box-sizing:border-box}
+body{margin:0;background:#e8edf6;color:var(--ink);font:16px/1.48 "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1210px;margin:0 auto;background:#fff;min-height:100vh;padding:0 var(--p) 30px;box-shadow:0 2px 28px #142d5810}
+header{margin:0 calc(-1 * var(--p));background:var(--cobalt);color:#fff;padding:22px var(--p) 25px}
+.running{display:flex;gap:18px;justify-content:space-between;align-items:center;color:#dae5ff;font-size:13px;letter-spacing:.045em}
+h1,h2,p,figure{margin:0}h1,h2{font-weight:400;line-height:1.16;letter-spacing:-.018em;text-wrap:balance}
+h1{font-size:clamp(28px,3.2vw,40px);margin:15px 0 11px}
+header p{font-size:15px;line-height:1.5;color:#edf3ff;max-width:1060px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+nav a{text-align:center;padding:15px 0 13px;color:var(--muted);text-decoration:none;font-weight:500;transition:background .15s}
+nav a:hover{background:#f3f6fe;color:var(--blue)}
+nav a[aria-current=page]{color:var(--blue);box-shadow:inset 0 -3px var(--blue);background:#ecf2ff;font-weight:600}
+:focus-visible{outline:3px solid #648ae6;outline-offset:2px}
+h2{font-size:22px;color:var(--blue);font-weight:500}
+#title{font-size:clamp(22px,2.2vw,28px);margin:24px 0 17px}
+.filters{display:grid;grid-template-columns:1fr 1fr 1.02fr;gap:22px}
+.settings{display:contents}
+.settings label,.controls{display:grid;gap:6px;min-width:0}
+label{font-size:14px;color:var(--ink);font-weight:500}
+.controls{grid-template-columns:102px 1fr;column-gap:14px;align-items:center}
+.controls label{grid-column:1/-1}.controls b{font-weight:500}
+select{font:400 15px "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:white;border:1px solid #9fafd1;border-radius:3px;padding:0 30px 0 11px;min-width:0;width:100%;height:40px;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M2 2l5 5 5-5' stroke='%23213f9c' stroke-width='1.7' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+select:hover{border-color:var(--blue)}select:disabled{opacity:.62;cursor:auto}
+#pick{color:var(--blue);font-weight:600;font-size:17px}
+input{margin:0;min-width:0;width:100%;height:36px;accent-color:var(--cobalt);cursor:pointer}
+.note{color:var(--muted);font-size:14px;line-height:1.55}
+#clockNote{margin:11px 0 20px}
+#matrix,#charts{border-top:1px solid #90a7d6;padding-top:18px}
+.scroll{overflow:auto;margin:15px 0}
+table{width:100%;min-width:845px;border-spacing:0;table-layout:fixed;font-size:14px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);border-right:1px solid white}
+th{color:var(--blue);font-weight:600;background:#eaf0fc}
+thead th{background:var(--cobalt);color:#fff;font-weight:500;font-size:15px}
+th:first-child{position:sticky;left:0;width:13%}
+td{background:#fafbff;vertical-align:top;line-height:1.44}
+td strong,td small{display:block}
+td strong{font-weight:600;font-size:20px;letter-spacing:-.02em;line-height:1.25;margin-bottom:5px}
+td small{font-size:12.5px;color:#42526e}
+td small:first-of-type{font-size:14px;color:var(--ink);margin-bottom:2px}
+td.lower{background:#e7f6f0}td.lower strong{color:#125e52}
+td.higher{background:#fdf0e8}td.higher strong{color:#94411e}
+td:hover{box-shadow:inset 0 0 0 1.5px #617fc6}
+#method{margin-top:17px;padding:15px 0;border-top:1px solid var(--line)}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;font-size:14px;margin:18px 0}
+.legend span{display:inline-flex;align-items:center;gap:7px}.swatch{width:22px;height:3px}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin-bottom:12px}
+figure{border-top:1px solid var(--line);padding-top:12px}
+figcaption{font-weight:500;color:var(--blue);margin-bottom:6px}
+
+[hidden]{display:none!important}
+/* Оформление интерактивного приложения к отчёту v5 */
+header{padding-top:19px;padding-bottom:22px}
+h1{font-size:clamp(26px,3.05vw,38px);margin:13px 0 10px}
+nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+nav a{font-weight:500;padding:13px 3px;color:#304677;font-size:17px;line-height:1.3}
+nav a span{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:3px}
+nav a[aria-current=page] span{color:var(--blue)}
+#title{margin:22px 0 8px;font-size:clamp(21px,2.15vw,26px)}
+#intro{font-size:15px;max-width:1070px}
+.filters{margin:19px 0 12px;grid-template-columns:1.15fr 1fr;gap:14px 26px}
+.filters.mixed{grid-template-columns:.7fr .8fr 1.1fr 1.1fr;gap:14px}
+.filters label{display:grid;min-width:0;gap:5px}
+#mixDepth{display:none}
+.mixed #mixDepth{display:grid}
+#clockNote{margin:0 0 18px}
+#matrix,#charts{padding-top:17px}
+#charts{margin:24px 0 12px}
+h2{font-size:21px}
+.note{font-size:14px}
+#guide,#graphGuide{margin:6px 0 10px}
+.scroll{margin:12px 0 9px}
+table{min-width:802px}
+td,th{padding:10px 13px}
+th:first-child{width:15%}
+th span{display:block;font-size:12px;font-weight:400;margin-top:3px}
+td strong{font-weight:600;font-size:18px;margin-bottom:3px}
+td small{font-size:13px}
+td small+small{margin-top:1px}
+tr:hover th[scope=row]{background:#dbe7ff}
+td.near{background:#f4f6fa}
+#readout{background:#eff4ff;padding:11px 15px;margin:14px 0;border-left:3px solid #365ab1;font-size:14.5px}
+details{font-size:14px;color:var(--muted);margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:500;max-width:max-content}
+details p{max-width:1040px;margin:9px 0 0}
+details[open] summary{margin-bottom:8px}
+#precision table{font-size:13px}
+#precision td,#precision th{padding:8px 10px}
+#precision .scroll{margin-bottom:0}
+#legend{margin:13px 0 16px}
+.legend span{display:inline-flex;align-items:center}
+.swatch{height:4px;width:20px}
+.swatch.up,.swatch.down{height:10px;width:14px}
+.up{background:#ae5225}.down{background:#167665}
+.plots{gap:16px 30px}
+figcaption{font-size:16px}
+figure{padding-top:10px}
+.barline{display:grid;grid-template-columns:45px minmax(0,1fr) 92px;align-items:center;gap:8px;font-size:13px;line-height:31px}
+.bartrack{position:relative;height:100%;background:linear-gradient(to right,transparent calc(50% - 0.5px),#7589b1 calc(50% - 0.5px),#7589b1 calc(50% + 0.5px),transparent calc(50% + 0.5px))}
+.bartrack i{position:absolute;height:13px;top:9px}
+.barline b{font-weight:500;text-align:right}
+.barline .negative{color:#125e52}.barline .positive{color:#94411e}
+.bottom{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#445e8b;border-top:1px solid var(--line);padding:14px 0;gap:15px;margin-top:18px}
+.bottom a{color:var(--blue);white-space:nowrap}
+@media(max-width:1000px){
+ .filters.mixed{grid-template-columns:1fr 1fr}
+ .filters{gap:16px}
+ .scroll{margin-right:calc(var(--p)*-1)}
+ td,th{padding:9px}
+}
+@media(max-width:720px){
+ :root{--p:16px}
+ .running{letter-spacing:0;font-size:11px}
+ header p,#intro{font-size:14px}
+ nav a{display:flex;align-items:center;justify-content:center;font-size:14px;min-height:62px;padding:9px 5px}
+ nav a span{display:none}
+ .filters{grid-template-columns:1fr;gap:10px}
+ .filters.mixed{gap:10px}
+ .mixed select{font-size:14px}
+ .mixed label:nth-last-child(-n+2){grid-column:1/-1}
+ .plots{grid-template-columns:1fr}
+ .legend{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;font-size:13px}
+ #title{margin-top:17px}
+ .note,details,#readout{font-size:13px}
+ #readout{padding:10px 12px}
+ th:first-child{width:105px}
+ .bottom{font-size:12px}
+ h2{font-size:19px}
+ td strong{font-size:16px}
+ .barline{grid-template-columns:42px minmax(0,1fr) 82px}
+}
+@media print{@page{size:A4 landscape;margin:9mm}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{box-shadow:none;padding:0;--p:0px}header{padding:12px 20px}nav{display:none}.scroll{overflow:visible}table{min-width:0}td{padding:8px}figure,tr{break-inside:avoid}#charts{break-before:page}}
+#cells button{font:inherit;font-weight:600;color:var(--blue);text-align:left;display:block;background:none;border:0;padding:0;cursor:pointer;width:100%}
+#cells button span{font-weight:400}
+#cells button[aria-pressed=true]{color:#192c69}
+#cells button:hover{text-decoration:underline}
+#cells tr.chosen th{box-shadow:inset 3px 0 0 var(--blue);background:#d8e4fd}
+#cells tr.chosen td{box-shadow:inset 0 1px #8fa9dd,inset 0 -1px #8fa9dd}
+.barline.chosen{background:#f1f5ff;font-weight:600}
+.chartHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#chartScale{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
+.scaleChoices{display:flex;border:1px solid #91a7d7;border-radius:5px;overflow:hidden}
+.scaleChoices button{border:0;background:#fff;color:var(--blue);font:500 14px/1.4 "Helvetica Neue",Arial,sans-serif;padding:7px 13px;cursor:pointer}
+.scaleChoices button[aria-pressed=true]{background:var(--cobalt);color:white}
+.scaleChoices button:focus-visible{outline-offset:-3px;outline-color:#659df3}
+#plots .trend{min-width:0;padding:13px 0 5px}
+.trend figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.trend .rangeLabel{font-size:13px;line-height:1.3;letter-spacing:.01em;color:#3b558c;background:#edf2fd;padding:3px 8px;border-radius:3px}
+.trend svg{display:block;cursor:crosshair;width:100%;height:220px;touch-action:pan-y;overflow:visible}
+.trend svg text{font:12px "Helvetica Neue",Arial,sans-serif;fill:#445b83;user-select:none}
+.trend svg .pinLabel{font-weight:600;fill:#254699}
+.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px;margin:3px 0 0}
+.values>span{display:grid;align-items:center;grid-template-columns:8px auto 1fr;gap:1px 5px;font-size:13px;font-weight:500;white-space:nowrap}
+.values .cases{grid-column:2/4;font-size:12px;font-weight:400;color:#51668c}
+.values i{width:8px;height:8px;border-radius:50%;flex:none}
+.values small{font-size:12px;color:var(--muted);font-weight:400}
+.trendNote{font-size:13px;margin:8px 0 0;color:var(--muted)}
+#graphGuide strong{color:var(--ink);font-weight:500}
+@media(max-width:1100px) and (min-width:721px),(max-width:540px){
+ .values{grid-template-columns:1fr 1fr;gap:6px 14px}
+ .trend svg{height:200px}
+}
+@media(max-width:720px){.scaleChoices button{font-size:13px;padding:7px 9px}.trend svg text{font-size:11px}#chartScale{font-size:13px}.trend figcaption{font-size:15px}.trend .rangeLabel{font-size:12px}}
+@media print{#chartScale{display:none}#plots .trend svg{height:auto}}
+</style>
+</head>
+<body><main id="top">
+<header><div class="running"><span lang="en">The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market</span><span>0DTE　/　Модель v5</span></div>
+<h1>Как хедж дилеров меняет волатильность акции</h1>
+<p>Сравниваем два рынка с одними и теми же новостями и заявками клиентов. На одном дилеры обновляют хедж, на другом сохраняют его с открытия. В каждом сценарии измеряем разницу в реализованной волатильности (RV).</p></header>
+<nav aria-label="Позиции дилеров в коллах">
+<a href="#1" id="tab1">Покупатели коллов<span>H3 · Положительная гамма</span></a>
+<a href="#2" id="tab2">Продавцы коллов<span>Сравнение · Отрицательная гамма</span></a>
+<a href="#3" id="tab3">Смешанный состав<span>Разные доли покупателей и продавцов</span></a></nav>
+<h2 id="title"></h2><p id="intro"></p>
+<div class="filters" id="filters">
+<div class="controls" id="depthGroup"><label for="pick">Глубина рынка</label><select id="pick"></select><input id="slider" aria-label="Глубина рынка" type="range" min="0" step="1"></div>
+<label id="mixDepth">Глубина рынка<select id="depthMix"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="6">6×</option></select></label>
+<label id="hedgeGroup" hidden>Интервал хеджа<select id="hedge"><option value="1">1 минута</option><option value="3" selected>3 минуты</option><option value="5">5 минут</option><option value="15">15 минут</option></select></label>
+<label id="windowGroup" hidden>Окно расчёта RV<select id="period"><option value="day">Весь день · 390 минут</option><option value="previous">Предпоследний час · 14–15</option><option value="last">Последний час · 15–16</option></select></label>
+<label>Как отсчитывать интервалы RV<select id="clock"><option value="open">От начала окна</option><option value="pooled" selected>Среднее по всем сдвигам</option></select></label>
+</div>
+<p class="note" id="clockNote"></p>
+<section id="matrix" aria-labelledby="matrixTitle"><h2 id="matrixTitle"></h2>
+<p class="note" id="guide"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Таблица результатов"><table><thead id="head"></thead><tbody id="cells"></tbody></table></div>
+<p id="readout" aria-live="polite"></p>
+<details id="precision"><summary id="precisionTitle">Статистика по ячейкам</summary>
+<p id="statGuide"></p><div class="scroll" tabindex="0" role="region" aria-label="Подробные данные"><table><thead id="detailHead"></thead><tbody id="detailCells"></tbody></table></div></details>
+</section>
+<section id="charts" aria-labelledby="chartTitle"><div class="chartHeader"><h2 id="chartTitle"></h2>
+<div id="chartScale" role="group" aria-label="Вертикальная шкала"><span>Шкала</span><div class="scaleChoices">
+<button type="button" id="autoY" aria-pressed="true">По данным</button><button type="button" id="fullY" aria-pressed="false">Общая 0–100%</button></div></div></div><p id="graphGuide" class="note"></p><div id="legend" class="legend"></div><div class="plots" id="plots"></div></section>
+<details><summary>Как устроено сравнение</summary>
+<p>Внутри каждой из 256 пар у дилеров одинаковые исходные позиции в коллах 0DTE. В режиме с ребалансировкой все дилеры одновременно пересчитывают хедж по цене предыдущего аукциона. Рыночная глубина 1× соответствует базовой модели. При большей глубине та же заявка слабее сдвигает цену.</p>
+<p>Окно задаёт период измерения, например последний час. Шаг RV задаёт длину доходности внутри этого периода. Изменение шага RV сохраняет все сделки. Интервал хеджа задаёт, как часто дилеры подают заявки, и может изменить саму траекторию цены.</p>
+<p>Для каждого окна RV равна 100 × √(Σ r²), где r — логарифмическая доходность. При усреднении по сдвигам учитываем короткие блоки в начале и конце окна. Усредняем RV по сдвигам и трём дням после разогрева внутри сценария. ΔRV — средняя разность между обновляемым и фиксированным хеджем в процентных пунктах (п.п.).</p>
+<p id="source"></p></details>
+<footer class="bottom"><span>Модель v5　/　Сценарии 48 000 000–48 000 255</span><a href="#top" id="up">Наверх ↑</a></footer>
+</main>
+<script>
+// Interactive application prepared with OpenAI Codex (https://openai.com/codex/).
+'use strict';
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const depths=data.depths, steps=[1,3,5,15], counts=[0,5,10,15,20];
+const mixDepths=[.5,1,2,6];
+const colors={1:'#2249a8',3:'#ae5225',5:'#14796b',15:'#8652a5'};
+const depthText=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:3})+'×';
+const fmt=x=>x.toLocaleString('ru-RU',{maximumSignificantDigits:4});
+const pText=x=>x>0&&x<.0001?x.toExponential(2).replace('.',','):fmt(x);
+const signed=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('ru-RU',{minimumFractionDigits:4,maximumFractionDigits:Math.abs(v)<.0001?7:5});
+const percent=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:1})+'%';
+const pct=n=>n*5+'%';
+const rowLabel=n=>pct(n)+' / '+pct(20-n);
+let index=depths.indexOf(1),mode=0,selectedCount=15;
+for(const [i,d] of depths.entries())el('pick').add(new Option(depthText(d),i));
+el('slider').max=depths.length-1;
+let autoScale=true;
+const axisNumber=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:2})+'%';
+const intervals=s=>s.length>1?s.slice(0,-1).join(', ')+' и '+s.at(-1):s.join('');
+function plot(fig,k,lookup){
+ const series=steps.map(h=>({h,counts:depths.map(d=>lookup(h,k,d)[0])}));
+ const maxCount=Math.max(...series.flatMap(row=>row.counts));
+ // Share of all 256 pairs. The vertical scale never depends on the highlighted depth.
+ const peak=maxCount*100/256;
+ const ceiling=autoScale?([1,2,5,10,20,40,100].find(t=>t>=peak)||100):100;
+ const ticks=ceiling===10||ceiling===5?5:4;
+ const cap=document.createElement('figcaption');
+ cap.innerHTML='<span>Шаг RV · '+k+' мин</span><span class="rangeLabel">Шкала 0–'+ceiling+'%</span>';
+ fig.append(cap);
+ const width=fig.clientWidth,height=matchMedia('(max-width:1100px) and (min-width:721px),(max-width:540px)').matches?200:220;
+ const left=48,right=width-16,top=33,bottom=height-29;
+ const X=d=>left+(right-left)*Math.log(d/depths[0])/Math.log(depths.at(-1)/depths[0]);
+ const Y=v=>bottom-(bottom-top)*v/ceiling;
+ const xp=X(depths[index]),dp=depthText(depths[index]);
+ const chart=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ chart.setAttribute('viewBox','0 0 '+width+' '+height);
+ chart.setAttribute('role','img');
+ chart.setAttribute('aria-label','Шаг RV '+k+' мин. Шкала от 0 до '+ceiling+'%. На глубине '+dp+' число снижений из 256 для каждого интервала хеджа указано под графиком.');
+ const parts=[];
+ for(let i=0;i<=ticks;i++){
+   const v=i*ceiling/ticks,y=Y(v);
+   parts.push('<line x1="'+left+'" x2="'+right+'" y1="'+y+'" y2="'+y+'" stroke="'+(v===50?'#7287ae':v===0?'#9eb0d3':'#dbe3f2')+'" '+(v===50?'stroke-dasharray="5 4"':'')+'/><text x="'+(left-8)+'" y="'+(y+4)+'" text-anchor="end">'+axisNumber(v)+'</text>');
+ }
+ const ticksX=width<350?[.5,1,2,4,12]:[.5,1,2,4,8,12];
+ for(const d of ticksX)parts.push('<text x="'+X(d)+'" y="'+(bottom+21)+'" text-anchor="middle">'+depthText(d)+'</text>');
+ const xpin=Math.min(width-28,Math.max(29,xp));
+ parts.push('<line x1="'+xp+'" x2="'+xp+'" y1="23" y2="'+(bottom+4)+'" stroke="#8aa0ca" stroke-width="1.2"/><text x="'+xpin+'" y="15" class="pinLabel" text-anchor="middle">'+dp+'</text>');
+ // Flat coincident series share one trace. Their values are listed separately below.
+ for(const {h,counts} of series){
+   const pts=counts.map((n,i)=>X(depths[i]).toFixed(3)+','+Y(100*n/256).toFixed(3)).join(' ');
+   parts.push('<polyline points="'+pts+'" stroke="'+colors[h]+'" stroke-width="2.15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+ }
+ for(const {h,counts} of series){
+   const significant=lookup(h,k)[6]!=='inconclusive';
+   parts.push('<circle cx="'+xp+'" cy="'+Y(counts[index]*100/256)+'" r="3.6" fill="'+(significant?colors[h]:'#fff')+'" stroke="'+(significant?'#fff':colors[h])+'" stroke-width="1.5"/>');
+ }
+ chart.innerHTML=parts.join('');
+ chart.addEventListener('click',event=>{
+   const pt=chart.createSVGPoint();
+   pt.x=event.clientX;pt.y=event.clientY;
+   const x=pt.matrixTransform(chart.getScreenCTM().inverse()).x;
+   index=depths.reduce((i,d,j)=>Math.abs(X(d)-x)<Math.abs(X(depths[i])-x)?j:i,0);
+   draw();
+ });
+ const values=document.createElement('div');
+ values.className='values';
+ values.innerHTML=series.map(({h,counts})=>{
+   const n=counts[index];
+   return '<span><i style="background:'+colors[h]+'"></i><small>'+h+' мин</small>'+axisNumber(n*100/256)+'<span class="cases">'+n+' из 256</span></span>';
+ }).join('');
+ const note=document.createElement('p');
+ note.className='trendNote';
+ const flatZero=series.filter(row=>row.counts.every(n=>n===0)).map(row=>row.h);
+ const flatFull=series.filter(row=>row.counts.every(n=>n===256)).map(row=>row.h);
+ fig.append(chart,values);
+ const same=flatZero.length>1?flatZero:flatFull;
+ if(same.length>1){
+   note.textContent='При интервалах хеджа '+intervals(same)+' мин линии совпадают на уровне '+(same===flatZero?'0%':'100%')+' на всех 40 глубинах.';
+   fig.append(note);
+ }
+
+}
+const labels=['Покупатели коллов','Продавцы коллов','Смешанный состав'];
+const messages=[
+ ['H3. Снижает ли хедж дневную RV в большинстве сценариев?',
+  'Все 20 дилеров купили коллы. При положительной гамме они обычно продают акции после роста цены и покупают после падения. В исходном тесте при глубине 1×, минутном хедже и минутном шаге RV снижение произошло лишь в <b>1 из 64 пар</b>. H3 не подтвердилась. Ниже — дополнительная проверка на 256 парах.'],
+ ['Что меняется, если все дилеры продали коллы?',
+  'У всех 20 дилеров отрицательная гамма. При прочих равных они покупают акции после роста цены и продают после падения. Это сравнение с H3 на тех же 256 сценариях. При переходе между вкладками покупателей и продавцов глубина и способ расчёта RV сохраняются.'],
+ ['Как меняется RV при разных долях покупателей и продавцов?',
+  'В каждой строке задано, сколько из 20 дилеров купили коллы, а сколько продали. Например, <b>75% / 25%</b> означает, что 15 дилеров купили коллы и 5 продали. Размеры позиций различаются, поэтому при составе 10 на 10 заявки могут компенсировать друг друга лишь частично.']
+];
+const winLabel={day:'весь день',previous:'предпоследний час',last:'последний час'};
+function header(mixed){
+ return '<tr><th scope="col">'+(mixed?'Покупатели / продавцы':'Интервал хеджа')+'</th>'+
+   steps.map(k=>'<th scope="col">Шаг RV · '+k+' мин</th>').join('')+'</tr>';
+}
+function updatePage(){
+ const page=Number(location.hash.slice(1));
+ const next=[1,2,3].includes(page)?page:1;
+ if(next!==mode){
+   if(next===3 && mixDepths.includes(depths[index]))el('depthMix').value=depths[index];
+   if(mode===3)index=depths.indexOf(+el('depthMix').value);
+   mode=next;
+   el('precision').open=false;
+   for(let i=1;i<=3;i++){
+     if(i===mode)el('tab'+i).setAttribute('aria-current','page');
+     else el('tab'+i).removeAttribute('aria-current');
+   }
+   document.title='The Impact of Short-Dated Option Hedging on the Stability of an Agent-Based Market';
+   const mixed=mode===3;
+   el('depthGroup').hidden=el('chartScale').hidden=mixed;
+   el('hedgeGroup').hidden=el('windowGroup').hidden=!mixed;
+   el('filters').classList.toggle('mixed',mixed);
+   el('title').textContent=messages[mode-1][0];
+   el('intro').innerHTML=messages[mode-1][1];
+   el('head').innerHTML=el('detailHead').innerHTML=header(mixed);
+   document.querySelectorAll('.scroll').forEach(x=>x.scrollLeft=0);
+ }
+ draw();
+}
+function detail(r,mixed){
+ if(mixed)return '<td>С обновлением '+fmt(r[3])+'%<br>Контроль '+fmt(r[4])+'%<br>Без изменения '+(256-r[0]-r[1])+'</td>';
+ return '<td>ДИ ['+fmt(r[3])+'; '+fmt(r[4])+']<br>p по Холму = '+pText(r[5])+
+  '<br>Более 0,01 п.п. ↓ '+r[7]+' · ↑ '+r[8]+'</td>';
+}
+function entry(r,mixed){
+ const diff=r[2],impact=diff<0?'Снижение':diff>0?'Рост':'Без изменения';
+ const kind=mixed?(diff===0?'near':diff<0?'lower':'higher'):r[6];
+ const tag=mixed?'<strong>'+signed(diff)+'</strong><small>'+impact+' в среднем</small>':
+   '<strong>'+r[0]+' из 256</strong><small>ΔRV '+signed(diff)+' п.п.</small>';
+ const count=mixed?'<small>↓ '+r[0]+'　↑ '+r[1]+(256>r[0]+r[1]?'　= '+(256-r[0]-r[1]):'')+'</small>':'';
+ return '<td class="'+kind+'">'+tag+count+'</td>';
+}
+function row(n,mixed,values){
+ const label='<th scope="row">'+(mixed?rowLabel(n)+'<span>'+n+' и '+(20-n)+' из 20</span>':n+' мин')+'</th>';
+ return [entry,detail].map(fn=>'<tr>'+label+values.map(r=>fn(r,mixed)).join('')+'</tr>');
+}
+function matrix(mixed,keys,lookup){
+ const rows=keys.map(n=>row(n,mixed,steps.map(k=>lookup(n,k))));
+ el('cells').innerHTML=rows.map(x=>x[0]).join('');
+ el('detailCells').innerHTML=rows.map(x=>x[1]).join('');
+ if(mixed){
+  Array.from(el('cells').rows).forEach((line,i)=>{
+   const th=line.cells[0],btn=document.createElement('button'),n=keys[i];
+   btn.innerHTML=th.innerHTML;
+   btn.setAttribute('aria-label','Показать вывод для доли покупателей '+pct(n));
+   btn.setAttribute('aria-pressed',String(n===selectedCount));
+   line.classList.toggle('chosen',n===selectedCount);
+   th.replaceChildren(btn);
+   line.onclick=e=>{
+    if(window.getSelection().toString())return;
+    selectedCount=n;draw();
+    if(e.detail===0)el('cells').rows[i].querySelector('button').focus({preventScroll:true});
+   };
+  });
+ }
+}
+function draw(){
+ const mixed=mode===3, clock=el('clock').value;
+ const depth=mixed?+el('depthMix').value:depths[index];
+ el('pick').value=el('slider').value=index;
+ el('slider').setAttribute('aria-valuetext',depthText(depths[index]));
+ el('clockNote').textContent=(mixed?'Время указано по Нью-Йорку. ':'Окно — весь торговый день, 390 минут. ')+
+   (clock==='open'?'Первый интервал начинается с первой минуты выбранного окна.':'При шаге 5 минут усредняем RV для пяти сдвигов начала отсчёта — от 0 до 4 минут. Сделки остаются теми же.');
+ if(mixed)showMix(depth,clock);else showPure(depth,clock);
+}
+function showPure(d,clock){
+ const g=mode===1?1:-1;
+ const lookup=(h,k,depth=d)=>data.pure[[g,depth,clock,h,k].join(':')];
+ el('matrixTitle').textContent='В скольких парах снизилась дневная RV при глубине '+depthText(d)+'?';
+ el('guide').textContent='Строка задаёт частоту обновления хеджа. Столбец — за сколько минут берём доходность для расчёта RV. Жирным показано число снижений, ниже — среднее изменение RV.';
+ matrix(false,steps,lookup);
+ const a=lookup(1,1),b=lookup(1,5);
+ el('readout').innerHTML='<b>Ежеминутный хедж.</b> При шаге RV в 1 минуту снижение наблюдается в <b>'+a[0]+' из 256</b> пар, при шаге 5 минут — в <b>'+b[0]+' из 256</b>. Сделки и цены те же, меняется только измерение.';
+ el('precisionTitle').textContent='Доверительные интервалы, p-значения и изменения свыше 0,01 п.п.';
+ el('statGuide').textContent='ДИ — индивидуальный 95%-й бутстреп-интервал для среднего изменения RV в п.п. Двусторонний тест знаков проверяет, преобладают ли повышения или снижения. Поправка Холма охватывает 2 560 сравнений. Цветной фон ячейки и закрашенная точка на выбранной глубине отмечают значимое большинство после поправки Холма на уровне 5%. Зелёный фон означает преобладание снижений, персиковый — повышений. Стрелки показывают число снижений и повышений больше 0,01 п.п. по модулю.';
+ el('source').textContent='Основная H3 относится только к покупателям коллов на глубине 1× при минутном хедже и минутной RV. В исходных 64 парах проверяли одностороннюю гипотезу о большинстве снижений. Таблица по 40 глубинам показывает отдельную серию из 256 пар.';
+ el('chartTitle').textContent='Как меняется доля снижений RV с глубиной рынка';
+ el('autoY').setAttribute('aria-pressed',String(autoScale));
+ el('fullY').setAttribute('aria-pressed',String(!autoScale));
+ el('graphGuide').innerHTML=(autoScale&&mode===2&&clock==='pooled'
+  ? '<strong>У каждого графика своя шкала.</strong> При шагах RV 5 и 15 минут максимум — 2 снижения из 256 (0,78%). '
+  : autoScale?'Показана доля снижений среди 256 пар. Пунктир отмечает 50%, если эта отметка входит в шкалу. ':'Общая шкала показывает долю снижений среди 256 пар. Пунктир — 50%. ')+
+  'По горизонтали — глубина рынка в логарифмическом масштабе. Нажмите на график, чтобы выбрать глубину.';
+ el('legend').innerHTML=steps.map(h=>'<span><i class="swatch" style="background:'+colors[h]+'"></i>Хедж · '+h+' мин</span>').join('');
+ el('plots').replaceChildren();
+ for(const k of steps){
+   const fig=document.createElement('figure');
+   fig.className='trend';
+   el('plots').append(fig);
+   plot(fig,k,lookup);
+ }
+}
+function setScale(auto){
+ autoScale=auto;
+ draw();
+}
+el('autoY').onclick=()=>setScale(true);
+el('fullY').onclick=()=>setScale(false);
+function showMix(d,clock){
+ const h=+el('hedge').value,w=el('period').value;
+ const lookup=(n,k)=>data.mix[[n,d,clock,h,k,w].join(':')];
+ el('matrixTitle').textContent='Среднее изменение RV за '+winLabel[w]+', п.п.';
+ el('guide').textContent='Выберите строку для пояснения. Минус означает снижение средней RV, плюс — рост. Ниже показано, в скольких из 256 пар RV снизилась (↓), выросла (↑) или не изменилась (=).';
+ matrix(true,counts,lookup);
+ const series=steps.map(k=>lookup(selectedCount,k)[2]);
+ const decreases=steps.filter((k,i)=>series[i]<0),increases=steps.filter((k,i)=>series[i]>0);
+ const at=arr=>arr.length===4?'при всех четырёх шагах измерения':(arr.length===1?'при шаге ':'при шагах ')+arr.join(', ').replace(/, (\d+)$/,' и $1')+' мин';
+ const pattern=[];
+ if(increases.length)pattern.push('растёт '+at(increases));
+ if(decreases.length)pattern.push('снижается '+at(decreases));
+ const title=selectedCount===0?'Все дилеры продали коллы':selectedCount===20?'Все дилеры купили коллы':selectedCount+' покупателей и '+(20-selectedCount)+' продавцов';
+ el('readout').innerHTML='<b>'+title+'.</b> При глубине '+depthText(d)+' и интервале хеджа '+h+' мин средняя RV '+pattern.join(', а ')+'.'+(selectedCount===10?' Равное число дилеров с каждой стороны не означает равенства объёмов позиций.':'');
+ el('precisionTitle').textContent='Уровень RV при обновлении и при сохранении начального хеджа';
+ el('statGuide').textContent='Средняя RV за выбранное окно в процентах. Контроль сохраняет хедж с открытия. Число совпадений рассчитано с допуском 10⁻¹² п.п. Для смешанных составов показываем наблюдаемые разности без проверки статистической значимости.';
+ el('source').textContent='Дополнительный расчёт по составу дилеров. В каждом сценарии случайно выбираем, кто из 20 дилеров купил коллы. Число покупателей в строке фиксировано. Знаки сохраняются все четыре дня, валовая позиция — 650 единиц базового актива. При 0% покупателей дневные результаты совпадают с вкладкой продавцов, при 100% — с вкладкой покупателей при тех же настройках. Эта проверка не меняет решения по исходной H3.';
+ el('chartTitle').textContent='Как доля покупателей влияет на среднее изменение RV';
+ el('graphGuide').textContent='Слева указана доля покупателей коллов среди дилеров. Полосы влево от нуля показывают снижение RV, вправо — рост. Шкала в процентных пунктах одинакова на всех четырёх графиках.';
+ el('legend').innerHTML='<span><i class="swatch down"></i>Снижение RV</span><span><i class="swatch up"></i>Рост RV</span>';
+ const limit=Math.max(...counts.flatMap(n=>steps.map(k=>Math.abs(lookup(n,k)[2]))))||1;
+ el('plots').innerHTML=steps.map(k=>'<figure><figcaption>Шаг RV · '+k+' мин</figcaption>'+
+   counts.map(n=>{
+    const value=lookup(n,k)[2],width=Math.abs(value)/limit*49;
+    return '<div class="barline ' + (n===selectedCount?'chosen':'') + '"><span>'+pct(n)+'</span><div class="bartrack"><i aria-hidden="true" class="'+(value<0?'down':'up')+'" style="width:'+width+'%;'+(value<0?'right':'left')+':50%"></i></div><b class="'+(value<0?'negative':'positive')+'">'+signed(value)+'</b></div>';
+   }).join('')+'</figure>').join('');
+}
+el('pick').onchange=e=>{index=Number(e.target.value);draw()};
+el('slider').oninput=e=>{index=Number(e.target.value);draw()};
+for(const id of ['clock','depthMix','hedge','period'])el(id).onchange=draw;
+el('up').onclick=e=>{e.preventDefault();window.scrollTo(0,0);el('tab'+mode).focus({preventScroll:true})};
+window.addEventListener('hashchange',updatePage);
+window.addEventListener('resize',()=>{if(mode!==3)draw()});
+updatePage();
+</script></body></html>

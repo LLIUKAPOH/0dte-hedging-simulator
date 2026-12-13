@@ -94,6 +94,8 @@ python -m pip install -r v5/requirements.txt
 python -m unittest discover -s v5/tests -t v5
 python comparison/SPY-market-data/course-validation/check_results.py
 python comparison/hypothesis-checks/h123-position-size/verify.py
+python comparison/dealer-hedging/fixed-count-rv/calculate.py --check
+python comparison/dealer-hedging/fixed-count-rv/build.py --check
 ```
 
 | Check | Expected result |
@@ -101,6 +103,7 @@ python comparison/hypothesis-checks/h123-position-size/verify.py
 | [v5 unit tests](v5/tests/) | 17 tests pass, including hedge direction, clearing and portfolio accounting. |
 | [Market diagnostics](comparison/SPY-market-data/course-validation/check_results.py) | Recomputes statistics for 252 and 2,305 sessions, the three baseline tests, six shock checks and five H1 position sizes. |
 | [Position sensitivity](comparison/hypothesis-checks/h123-position-size/verify.py) | Reconstructs 36 tests from 1,536 paired observations and checks 640 earlier H1 contrasts. |
+| [Interactive table](comparison/dealer-hedging/fixed-count-rv/) | Checks the dealer assignments, 1,920 fixed-count contrasts and all three tabs against the saved observations. |
 
 ### 3. Rerun the baseline
 
@@ -127,9 +130,9 @@ For H1 and H2, average the 64 seed-level contrasts. For H3, count negative diffe
 
 ## Report guide
 
-Download the [latest interactive tables][latest] and open the HTML file in a browser. The three tabs cover call buyers, call sellers and a mix of both. The tool works offline.
+Both full PDFs include the same [interactive table in Russian][latest]. Open the HTML file in a browser to explore call buyers and sellers at 40 market depths, or choose a fixed mix of buyers and sellers at four depths. The [fixed-count study](comparison/dealer-hedging/fixed-count-rv/) explains all three tabs. The mixed portfolios on page 43 use a separate [probability experiment][mixed].
 
-The published [English PDF][report-en] (`output/pdf/0DTE Hedging Report.pdf`) includes two offline attachments. **H3-depth.html** explores 40 market depths. **Tests-en.html** contains 3,877 rows in 33 searchable tables. If your PDF viewer hides attachments, download the [depth explorer][depth-en] or the [statistical tables][tests-en] and open the HTML file in a browser.
+Each PDF also includes 3,877 rows in 33 searchable statistical tables in the language of the report. If your viewer hides attachments, use the commands below to generate the two HTML supplements locally.
 
 | Report pages | Question | Code and evidence |
 | :--- | :--- | :--- |
@@ -201,7 +204,7 @@ python report/figures/code/english_assets.py
 python report/supplementary_tests.py
 ```
 
-The first command builds all seven English figures and the standalone depth explorer. The second generates the two searchable HTML supplements. To regenerate the seven figures with Russian labels, run the four plot scripts directly.
+The first command builds all seven English figures. The second generates `report/Tests-en.html` and `report/Tests-ru.html`. The [shared interactive table][latest] is already included. To regenerate it, run `python comparison/dealer-hedging/fixed-count-rv/build.py`. To regenerate the seven figures with Russian labels, run the four plot scripts directly.
 
 ```sh
 python report/figures/code/figures.py
@@ -222,25 +225,28 @@ python report/figures/code/figures_price.py
 <details>
 <summary>Verify the printed tables or rebuild the full PDF</summary>
 
-To verify both manuscripts in the current checkout, run `python report/printed_tests.py` and `python report/check_results.py`. To rebuild the PDFs here, first regenerate the figures in both languages and the HTML supplements as described above.
-
-To reproduce the original release with all assets included, open the [complete source snapshot][snapshot] at commit `7412371` and choose **Code → Download ZIP**. Extract it and run the commands from the extracted root with the Python environment active. The snapshot includes both HTML manuscripts, the typesetting assets and the PDF builder. PDF generation also requires Node.js, Playwright, pdf-lib and Chromium.
+Use the current checkout with the v5 environment active. The two manuscript checks run directly on the saved results. The remaining commands generate figures, rebuild the shared interactive table and the two statistical supplements, and create the PDFs. PDF generation requires Node.js, Playwright, pdf-lib and Chromium.
 
 ```sh
-python report/figures/code/english_assets.py
-python report/supplementary_tests.py
 python report/printed_tests.py
 python report/check_results.py
+python comparison/dealer-hedging/fixed-count-rv/calculate.py --check
+python comparison/dealer-hedging/fixed-count-rv/build.py
+python report/figures/code/english_assets.py
+python report/figures/code/figures.py
+python report/figures/code/figures_validation.py
+python report/figures/code/figures_robustness.py
+python report/figures/code/figures_price.py
+python report/supplementary_tests.py
 npm install --no-save playwright pdf-lib
 npx playwright install chromium
 node report/build_pdf.cjs --english
+node report/build_pdf.cjs --full
 ```
 
-`printed_tests.py` compares 36 follow-up results against the two manuscripts. `check_results.py` checks the baseline, market diagnostics, 36 position-size tests and 1,280 depth cells in both languages. The builder checks pagination, internal links, page overflow and the interactive depth selector before writing to `output/pdf/`.
+`printed_tests.py` verifies 36 follow-up comparisons in each language. `check_results.py` checks the baseline, market diagnostics, 36 position-size tests and 1,280 depth cells. The builder checks pagination, internal links, page overflow and the depth selector. To use an installed Chrome browser, set `CHROME_BIN` to its executable path.
 
-Use `node report/build_pdf.cjs --full` for the Russian PDF. With no flag, the builder also defaults to Russian. To use an existing Chrome installation, set `CHROME_BIN` to its executable path. The optional `--short` and `--both` modes require a separate short-report manuscript maintained by the team.
-
-[English source][source-en] · [Russian source][source-ru] · [Russian PDF][pdf-ru] · [Russian statistical tables][tests-ru] · [Russian depth explorer][depth-ru] · [Course requirements and defence notes][notes]
+[English source][source-en] · [Russian source][source-ru] · [English PDF][report-en] · [Russian PDF][pdf-ru] · [Shared table][latest]
 
 </details>
 
@@ -269,20 +275,14 @@ The team defined the market rules, the order of events in each auction and the h
 
 For this English edition, a local [Argos Translate](https://www.argosopentech.com/) model produced an initial translation of the study notes. Codex assisted with editing. The Russian report uses the labels in `report/Report.ru.json`.
 
-Page 10 of the report describes the original development process. The source files credit Codex where used. The [market engine](v5/market.py), [parameter loader](v5/settings.py) and [depth explorer generator](comparison/hedge-frequency-and-rv/h3-signed-rv-depth/build_view.py) retain their attribution. The parameter loader validates the saved calibration files by SHA-256. The [tests](v5/tests/) check hedge direction, execution order and portfolio accounting.
+Page 10 of the report describes the original development process. The source files credit Codex where used. The [market engine](v5/market.py), [parameter loader](v5/settings.py) and [depth explorer generator](comparison/dealer-hedging/fixed-count-rv/build.py) retain their attribution. The parameter loader validates the saved calibration files by SHA-256. The [tests](v5/tests/) check hedge direction, execution order and portfolio accounting.
 
 [mini]: output/pdf/%D0%9C%D0%B8%D0%BD%D0%B8-%D0%BE%D1%82%D1%87%D1%91%D1%82%200DTE.pdf
 [latest]: output/H3-depth.html
 [report-en]: output/pdf/0DTE%20Hedging%20Report.pdf
-[depth-en]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/H3-depth.html
-[tests-en]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/Tests-en.html
-[tests-ru]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/Tests-ru.html
-[source-en]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/Report.html
-[source-ru]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/%D0%9E%D1%82%D1%87%D1%91%D1%82.html
+[source-en]: report/Report.html
+[source-ru]: report/%D0%9E%D1%82%D1%87%D1%91%D1%82.html
 [pdf-ru]: output/pdf/%D0%9E%D1%82%D1%87%D1%91%D1%82%20%E2%80%94%20%D1%85%D0%B5%D0%B4%D0%B6%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BE%D0%BF%D1%86%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%200DTE.pdf
-[notes]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/blob/74123711f074bb8bb34822b93cec875a5f30027a/report/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9%20v5.md
-[snapshot]: https://github.com/LLIUKAPOH/0dte-hedging-simulator/tree/74123711f074bb8bb34822b93cec875a5f30027a
-[depth-ru]: output/H3-depth.html
 [replay]: comparison/hypothesis-checks/six-defense-checks/01-replay/README.md
 [intermediate]: comparison/hypothesis-checks/six-defense-checks/01-replay/intermediate-depths/README.md
 [execution]: comparison/hypothesis-checks/four-market-checks/03-execution/README.md

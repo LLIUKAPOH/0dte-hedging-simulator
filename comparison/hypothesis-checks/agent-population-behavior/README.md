@@ -1,13 +1,16 @@
-# Resistance of hypotheses to market composition and agent behavior
+# Sensitivity to agent counts, composition and trading rules
 
-On the same external shocks, H1 and H2 are positive and are corrected by Holm in all 19 major settings and four steps of RV. The numerical size of both hypotheses is particularly sensitive to liquidity. H3 does not pass in any scenarios at a minute step. On longer steps, the result depends on the composition.
+**Reporting scope (§2.2).** All 18 configurations below have at least 100 agents. The archive retains the 50-agent run (`size50`, 20/10/10/10) for debugging only. We exclude it from the findings and retain the original Holm adjustments. The configuration `mix10_50` has 100 agents.
 
-In table H1 and H2 are the average contrasts in pp at minute measurement. H3 is the number of daily RV reductions of 256 pairs for positive gamma at a nominal depth of 1×. In all modes, dealers update the hedge every minute. At 3 and 5 minutes, most of the decreases are confirmed in 18/19 scenarios, at 15 minutes in 17/19. At 20/40 on 15 minutes, 132 are down; there is no majority support after the amendment. At 10/50, most pairs give rise at all steps. These are the results of model scenarios, not estimates of the prevalence of such markets.
+H1 and H2 are positive and significant after Holm correction in all 18 configurations at each RV sampling interval. H3 is supported in 0 of 18 configurations at one minute, 17 at three minutes, 17 at five minutes and 16 at 15 minutes. For example, 132 of 256 pairs in `mix20_40` show lower 15-minute RV, but this majority is statistically inconclusive.
 
-| scenarios | H1 | H2 | H3 at RV 1 | 3 | 5 | 15 |
+## Results by configuration
+
+Dealers rebalance every minute. The first two columns show mean short-gamma contrasts in percentage points (pp) using one-minute returns. H1 compares the effect on daily RV at 0.5× and 2× depth. H2 compares how that effect changes from the penultimate to the final hour across the same depths. The last four columns count pairs with lower daily RV under long gamma at nominal depth 1×, out of 256 pairs per column.
+
+| Configuration | H1 (pp) | H2 (pp) | H3 · 1 min | 3 min | 5 min | 15 min |
 |---|---:|---:|---:|---:|---:|---:|
 | base | 0.06336 | 0.04252 | 6 | 235 | 234 | 205 |
-| size50 | 0.06419 | 0.04264 | 7 | 235 | 233 | 204 |
 | size200 | 0.06301 | 0.04247 | 6 | 235 | 234 | 205 |
 | mix50_10 | 0.04002 | 0.02526 | 8 | 251 | 250 | 218 |
 | mix20_40 | 0.25087 | 0.16814 | 0 | 154 | 156 | 132 |
@@ -26,10 +29,18 @@ In table H1 and H2 are the average contrasts in pp at minute measurement. H3 is 
 | memory10_20 | 0.06034 | 0.04227 | 5 | 234 | 233 | 205 |
 | memory20_30 | 0.05616 | 0.04231 | 2 | 233 | 230 | 206 |
 
-**How to read scenarios.** The base is 40 fundamentalists, 20 chartists, 20 customers, 20 dealers. size50/200 proportionally change the number with the rationing of flows, the total option position 650. mix indicates the number of fundamentalists and chartists with 20 customers and 20 dealers. The typical participant retains the size of the application. Actual depth in the mix50_10, mix20_40, mix10_50 makeup 1.25 / 0.5 / 0.25 from nominal and group flow limit chartists 10 / 40 / 50 stock 20. Control normalized retains the same depth and limit chartists at the composition of 10/50. trend is a multiplier of the size of the application chartists. rev is a multiplier of the response to an already existing price gap, the response coefficient to new information is saved. At rev=1.25, some agents can correct more than 100% of the old gap per minute. memory is the range of exponential average periods for 20 chartists; the previous range is 3–30.
+## What changes across runs
 
-**Windows and statistics.** Inside the seed for each full window is averaged three days after heating and all phases of the measurement step. H1 compares the addition to daily RV from hedge at nominal depths of 0.5× and 2×. H2 compares at these depths the increase in the increase from the penultimate hour to the last. Both tests use negative gamma. For H3, we consider a decrease in the relatively fixed hedge with a positive gamma. In each pair, external news and aggregated customer flows are the same. Depths are scenarios, the results are conditional relative to frozen v5. Differences with base are paired. For H3 estimate and change are written as fractions from 0 to 1 (multiply by 100 for percent and pp shares); h3_mean_rv_pp is the volatility difference in pp Individual intervals, p_holm. count_direction means the number of positive contrasts H1/H2 or the number of RV reductions for H3.
+- **Population.** The baseline has 40 fundamentalists, 20 chartists, 20 clients and 20 dealers. The 200-agent run scales individual orders to preserve aggregate flows and keeps total option exposure at 650 units.
+- **Composition.** The two numbers after `mix` count fundamentalists and chartists. With 20 clients and 20 dealers, the 50/10, 20/40 and 10/50 mixes have effective depths of 1.25, 0.50 and 0.25 times nominal depth and chartist order caps of 10, 40 and 50 shares. The normalized 10/50 control restores baseline depth and the 20-share cap.
+- **Trading rules.** The `trend` multiplier scales chartist orders. The `rev` multiplier scales the response to the existing price gap while holding the response to fresh news fixed. At 1.25 some agents can correct more than the full gap in one minute. The `memory` range sets the chartists’ exponential moving average periods, initially 3–30 minutes.
 
-**Materials.** [Plan](PLAN.md), [pair-window](pairs.csv.gz), [seed contrasts](seed_contrasts.csv.gz), [assessments and changes to the base](summary.csv), [plan](PLAN-composition.md), [results of this analysis](composition.csv), [extra pairs](composition_extra_pairs.csv.gz). To play from this directory, successively run population_study.py, summarize.py and composition.py in the project environment. All 18,432 RV baseline scores matched the previous study’s archive. For all major launches, the finite returns, the preservation of money and shares, and the matching of the aggregate customer flow are checked.
+**Why the 10/50 mix matters.** At five-minute sampling, 233 pairs show lower RV with both baseline group limits restored. Reducing depth alone gives 50 decreases, raising the chartist cap alone gives 243 and changing both gives 97. In this design the depth reduction alone reverses the majority.
 
-**10/50 analysis.** On a five-minute RV at the same number, the initial group depth and the application limit yield 233 reductions from the total 256. Reducing the depth to a quarter only yields 50 reductions, increasing the chartists limit from 20 to 50 shares 243. Together we get together 97. In this experience, the lack of counter liquidity is already enough to change the direction of the majority. The increased flow of chartists in the small market partially compensates for the change in the share of declines.
+## Measurement and reproduction
+
+Each pair shares news and aggregate client orders. Compare rebalancing with keeping the opening hedge fixed. Average RV across all sampling offsets within each window and across the three post-warm-up days for each seed. H3 shares and share changes use a 0–1 scale. Multiply by 100 for percentages and changes in percentage points. The field `h3_mean_rv_pp` measures the mean RV difference in pp. The field `count_direction` counts positive H1/H2 contrasts or H3 decreases. Intervals are individual. Use `p_holm` for decisions at 5%.
+
+Run `python population_study.py`, `python summarize.py` and `python composition.py` in that order from this directory. The checks cover finite returns, cash and share conservation and matching aggregate client flows. All 18,432 baseline RV values matched the reference archive.
+
+[Plan](PLAN.md) · [Paired windows](pairs.csv.gz) · [Seed contrasts](seed_contrasts.csv.gz) · [Summary](summary.csv) · [Composition plan](PLAN-composition.md) · [Composition results](composition.csv) · [Additional pairs](composition_extra_pairs.csv.gz)

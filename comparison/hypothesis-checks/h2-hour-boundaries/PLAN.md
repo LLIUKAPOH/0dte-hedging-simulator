@@ -1,24 +1,24 @@
-# Time limits and H2 check
+# H2 and the boundaries of the final two hours
 
-Before the first calculation of equal full blocks, the clock RV fixes the protocol. Results for full hours on these trajectories are already known from h3-rv-report-check. It's a measurement test on the same paths. Parameters of simulator v5 frozen. 256 seed 48000000 before 48000255, negative gamma, D=0.5 D=2, synchronous hedge every minute and control with a fixed initial hedge. In all modes and depths inside the seed, the same external shocks. The first session is discarded; the remaining three sessions are averaged equally.
+The full-hour results on these paths were known before we specified the equal-block comparison. Use the same 256 v5 seeds (48,000,000–48,000,255) as in [the RV study](../h3-rv-report-check/). With negative dealer gamma, compare synchronous minute-by-minute rebalancing against the fixed opening hedge at depths 0.5× and 2×. Share external shocks across all four runs within a seed. Discard the first session and give the next three equal weight. Vary only the construction of returns within each hour.
 
-## Two ways of calculating
+## Windows and offsets
 
-In both hours we use a local minute u from 0 to 59. Penultimate hour [270.330) corresponds to 14:00–15:00, last [330.390) — 15:00-16:00 New York time. Steps k=1.3.5.15 minutes; phases q=0, ...,k−1. The daily indicator of the window is equal to 100 × the root of the sum of squares of the block log returns. For each path, windows and phases, we first average the RV by three days. Then average the resulting RVs over all phases within the seed and mode.
+Use zero-based, half-open minute ranges. The penultimate hour [270, 330) runs from 14:00 to 15:00 New York time. The final hour [330, 390) runs from 15:00 to 16:00. In each hour reset the local clock to u = 0, …, 59. For sampling interval k ∈ {1, 3, 5, 15} minutes use offsets q = 0, …, k − 1.
 
-- Full uses all 60 minutes. To the internal counts with the remainder q in modulus k, the beginning and end of the hour are added. At q>0, the two extreme blocks have a length of q and k−q.
-- equal at k>1 leaves in each phase 60/k−1 complete blocks of length k. Minutes saved [q, q+60−k). Excluded [0.q. and [q+60−k.60), i.e. q minutes at the beginning and k−q minutes at the end. At q=0, we discard the last full block. This is a phase comparison rule. For k=1, there are no short blocks, so both estimates use all 60 minutes.
+- **Full hour.** Include the endpoints 0 and 60 and every internal boundary with u ≡ q (mod k). A nonzero offset gives first and last blocks of q and k − q minutes.
+- **Equal blocks.** For k > 1, retain [q, q + 60 − k), giving 60/k − 1 complete blocks. Exclude [0, q) and [q + 60 − k, 60). At q = 0, discard the final full block. For k = 1, both rules retain all 60 minutes.
 
-There is no duration rationing. Equal values for 57, 55 or 45 minutes are measured in pp. RV of the corresponding segment. The difference in the rules may depend on the reduction of the duration, and on the selection of minutes by the hour. The project does not identify these causes independently.
+Within each window and offset, compute `100 × sqrt(sum(r²))` from nonoverlapping block log returns. Average across the three measured days, then across offsets within each seed and rule. Equal blocks cover 57, 55 or 45 minutes for k = 3, 5 or 15. We do not rescale RV for duration. Differences can reflect both the shorter window and the selection of minutes.
 
 ## Contrasts and tests
 
-Within seed and rules C, we define E(D,W,C) as the difference between dynamic and fixed modes. Then H2(C) = [E(0,5,last,C) − E(0,5,previous,C)] − [E(2,last,C) − E(2,previous,C)]. A positive mean H2 means that the change in effect from the penultimate hour to the last is greater at 0.5×. Separately, for each seed, we calculate H2(equal) − H2(full). The phases, days, depths and two rules of one seed are dependent.
+For each seed and rule define E(D,W) as rebalanced RV minus fixed-hedge RV. Let `C(D) = E(D, last) − E(D, previous)`. H2 tests whether the mean of `C(0.5) − C(2)` is positive. Also compute the within-seed difference between equal-block and full-hour H2 contrasts.
 
-One family checks H2>0 with one-sided t-test pairs of 256 seed. Seven unique estimates are common for k=1 and both for k=3.5.15. Holm's general amendment is seven p, family level is 5%. The second family consists of three two-sided t-tests on pair shifts equal−full-k=3.5.15, the correction of Holm by three p at 5%. The same zero for k = 1 is not tested. For all estimates, we report average, individual bilateral 95% t-intervals, and for sensitivity testing, individual percentile 95% bootstrap intervals of 20,000 resamples of whole seed with a fixed generator. Intervals are not simultaneous.
+Use 256 independent paired seeds. The first family contains seven one-sided t-tests of H2, one shared estimate at k = 1 and both rules at k = 3, 5 and 15. The second contains three two-sided paired t-tests of equal minus full at k = 3, 5 and 15. The difference is identically zero at k = 1. Apply Holm’s correction separately to the two families at 5%. Report means, individual two-sided 95% t intervals and 95% percentile bootstrap intervals from 20,000 resamples of whole seeds with a fixed generator.
 
-Publish both paired RVs for each phase, depth, window and seed, averaged phase values of H2 by seed, and a description of the gaps for each phase. Verify each full phase-averaged window with the previous window_pairs.csv and each H2 score with hypotheses.csv. A separate check builds block yields from the cumulative price; synthetic examples confirm the inclusion of minutes and processing of boundaries.
+Save paired RVs by offset, depth, window and seed, plus seed-level H2 contrasts and the minutes omitted at each offset. Reconcile full-hour results with `window_pairs.csv` and `hypotheses.csv`. Check block returns independently using cumulative prices and verify boundary handling on synthetic paths.
 
-## Clear minute reconciliation
+## Additional one-minute diagnostic
 
-In the previous daytime study code, phase_replication.mean_session_rv also drops the last minute when literally calling equal with k=1. The basic minute standard of the present study intentionally uses 60=60 and retains the original H2. Prior to launch, we separately add the descriptive version literal_equal_59: [0.59) in both hours, without 14:59-15:00 and 15:59-16:00. Keep its initial phase RV, H2 and pair difference from full together with individual intervals. For this additional diagnosis, the p-value is not calculated; both planned families retain sizes 7 and 3.
+The original daytime routine `phase_replication.mean_session_rv` drops the final minute under a literal application of the equal-block rule at k = 1. Our main comparison uses all 60 minutes. The separate descriptive variant `literal_equal_59` keeps [0, 59) in both hours, omitting 14:59–15:00 and 15:59–16:00. Save RV, H2, the paired difference from the full hour and individual intervals. This diagnostic has no p-value and leaves both test families unchanged.

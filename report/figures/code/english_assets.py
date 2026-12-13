@@ -1,10 +1,8 @@
-"""Build the English report figures and the standalone depth explorer.
+"""Build the seven English figures for the report.
 
 Prepared with OpenAI Codex (https://openai.com/codex/).
 Run with the v5 environment from any directory. The four original figure
 scripts supply the data selection, calculations, plot design and filenames.
-The interactive explorer reuses the full embedded results, without rerunning
-the simulator or requiring access to the repository in a browser.
 """
 from pathlib import Path
 import json
@@ -19,13 +17,11 @@ from matplotlib.text import Text
 from matplotlib.ticker import FuncFormatter
 
 # Localized text for the Russian edition of the report.
-import json as _json
-RU = _json.loads((Path(__file__).resolve().parents[2] / "Report.ru.json").read_text(encoding="utf-8"))
+RU = json.loads((Path(__file__).resolve().parents[2] / "Report.ru.json").read_text(encoding="utf-8"))
 
 CODE = Path(__file__).resolve().parent
 REPORT = CODE.parents[1]
 EN = REPORT / "figures/en"
-SOURCE = REPORT.parent / "comparison/hedge-frequency-and-rv/h3-rv-depth/Depth and hedging.html"
 CYRILLIC = re.compile(r"[\u0400-\u04ff]")
 PLOT_LABELS = {
     RU["market_depth_d"]: "Market depth D (×)",
@@ -106,18 +102,5 @@ def figures():
                 runpy.run_path(str(CODE / script), run_name="__main__")
 
 
-def explorer():
-    before, data_and_after = SOURCE.read_text(encoding="utf-8").split("const data=", maxsplit=1)
-    payload, after = data_and_after.split(";\n", maxsplit=1)
-    data = json.loads(payload)
-    if [len(data[key]) for key in ("depths", "fresh", "signed", "reference")] != [40, 2560, 1280, 360]:
-        raise ValueError("The depth grid changed. Review the test families before publishing.")
-    ui = before + "const data=__PAYLOAD__;\n" + after
-    if CYRILLIC.search(ui):
-        raise ValueError("Untranslated interface text in the depth explorer")
-    (REPORT / "H3-depth.html").write_text(ui.replace("__PAYLOAD__", payload), encoding="utf-8")
-
-
 if __name__ == "__main__":
     figures()
-    explorer()
