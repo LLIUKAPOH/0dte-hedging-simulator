@@ -78,3 +78,7 @@ HSE University · Faculty of Computer Science · Financial Mathematics · Decemb
 SPY data inform the calibration. Dealer positions and market depth are experimental inputs. The [validation checks](report/GUIDE.md#how-the-market-works) document where the model differs from SPY. The simulations cannot establish how much dealer hedging contributed to actual SPY volatility.
 
 [Report guide](report/GUIDE.md#report-guide) · [Experiment index](comparison/README.md) · [Model versions](report/GUIDE.md#model-versions) · [Use of AI](report/GUIDE.md#use-of-ai)
+
+## License
+
+The project’s original code is available under the [MIT License](LICENSE). [KaTeX](report/math/LICENSE.txt) retains its own license. The MIT grant excludes market data and research reports.
