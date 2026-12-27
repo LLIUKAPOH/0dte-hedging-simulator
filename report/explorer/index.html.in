@@ -368,13 +368,25 @@ function localize(){
   $('modes').setAttribute('aria-label',t('Experiments','Эксперименты'));
   depths.forEach((d,i)=> $('ticks').children[i].textContent = n(d));
 }
+// Keep the chart responsive while coalescing rapid changes to the share URL.
+// WebKit limits how often the page can write to the history API.
+let urlTimer=0, lastUrlWrite=-Infinity;
 function syncUrl(){
   if (!['http:','https:'].includes(location.protocol)) return;
+  clearTimeout(urlTimer);
+  const wait=160-(performance.now()-lastUrlWrite);
+  if(wait>0){
+    urlTimer=setTimeout(syncUrl,Math.ceil(wait));
+    return;
+  }
   const url=new URL(location.href);
   url.search = new URLSearchParams({lang:ru?'ru':'en',mode:replay?'replay':'mean',
     side:side===1?'buy':'sell',depth:depths[depth],window:$('window').value,
     day:Number($('day').value)+1,metric:price?'price':'rv',zoom:zoom?'close':'day'});
-  if(url.href !== location.href) history.replaceState(null,'',url);
+  if(url.href !== location.href){
+    history.replaceState(null,'',url);
+    lastUrlWrite=performance.now();
+  }
 }
 function setDepth(i){if(i!==depth){depth=i;render()}}
 depths.forEach((d,i)=>{
