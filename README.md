@@ -32,11 +32,11 @@ We ran each scenario twice with identical news and client orders. In one market,
 
 *Call sellers, 64 paired scenarios per depth. Blue circles show the daily RV effect. Orange squares show how that effect changed from 14:00–15:00 to 15:00–16:00 New York time. Bars are individual 95% confidence intervals.* [Figure data](v5/results/sensitivity.csv)
 
-| Test | Result | Finding |
-|:---|---:|:---|
-| H1 · Depth | +0.0621 pp | The daily effect was larger at 0.5× than at 2×. |
-| H2 · Close | +0.0367 pp | The gap between those depths widened in the final hour. |
-| H3 · Buyers | 1 of 64 | At 1×, rebalancing by call buyers reduced daily RV in only one pair. |
+| Question | Result |
+|:---|---:|
+| **H1** · How much larger was the daily RV effect at 0.5× than at 2×? | **+0.0621 pp** |
+| **H2** · How much did this gap widen in the final hour? | **+0.0367 pp** |
+| **H3** · At 1×, how often did daily RV fall for call buyers? | **1 of 64** |
 
 The data support H1, the main hypothesis, and H2 after Holm correction at 5%. H3 predicted a reduction in most pairs. We found no evidence for it. [Statistical tests](v5/results/tests.json) · [Protocol](v5/docs/PROTOCOL.md) · [Paired observations](v5/results/replications.csv)
 
