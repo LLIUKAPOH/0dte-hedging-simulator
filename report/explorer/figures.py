@@ -95,42 +95,44 @@ def depth_chart(narrow):
         rows = [r for r in csv.DictReader(f) if r["gamma"] == "-1"]
 
     if narrow:
-        width, height = 560, 454
-        left, right, bottom = 80, 524, 386
-        day, change = (24, 78), (24, 115)
+        width, height = 560, 510
+        left, right, bottom = 90, 515, 410
+        previous, last = (24, 87), (290, 87)
         title = (24, 44)
     else:
-        width, height = 1080, 414
-        left, right, bottom = 113, 998, 339
-        day, change = (398, 42), (595, 42)
+        width, height = 1080, 498
+        left, right, bottom = 113, 998, 398
+        previous, last = (408, 42), (745, 42)
         title = (36, 50)
 
     def x(depth):
         return left + (float(depth) - .5) * (right - left) / 1.5
 
     def y(value):
-        return bottom - 2820 * float(value)
+        return bottom - 3400 * float(value)
 
     elements = []
     for value in (0.08, 0.06, 0.04, 0.02, 0):
         grid_y = y(value)
         elements.append(f'<path d="M{left-13} {grid_y:.1f}H{right+20}" stroke="#c4d2ea" stroke-width="1.4"/>')
         elements.append(f'<text x="{left-25}" y="{grid_y+7:.1f}" text-anchor="end">{value:.2f}</text>')
-    for key, color in [("day", BLUE), ("hour_change", ORANGE)]:
+    for key, color in [("previous", BLUE), ("last", ORANGE)]:
         series = [r for r in rows if r["window"] == key]
         assert len(series) == 5
-        curve = path((x(r["depth"]), y(r["mean_pp"])) for r in series)
+        # Separate paired error bars at each depth, especially at 2×.
+        offset = -9 if key == "previous" else 9
+        curve = path((x(r["depth"]) + offset, y(r["mean_pp"])) for r in series)
         elements.append(f'<g stroke="{color}" stroke-width="2" fill="{color}">')
         elements.append(f'<path fill="none" d="{curve}" opacity=".23" stroke-width="4"/>')
-        elements.append(f'<path class="trace {key}" pathLength="100" stroke-dasharray="100" '
+        elements.append(f'<path class="trace {key}" pathLength="100" '
                         f'd="{curve}" fill="none" stroke-width="4"/>')
         for r in series:
-            u, v = x(r["depth"]), y(r["mean_pp"])
+            u, v = x(r["depth"]) + offset, y(r["mean_pp"])
             a, b = y(r["ci95_low"]), y(r["ci95_high"])
             elements.append(f'<path d="M{u} {a:.2f}V{b:.2f} M{u-7} {a:.2f}h14 M{u-7} {b:.2f}h14"/>')
-            if key == "day":
+            if key == "previous":
                 elements.append(f'<circle cx="{u}" cy="{v:.2f}" r="5"/>')
-                elements.append(f'<text x="{u}" y="{bottom+41}" stroke="none" fill="#193661" '
+                elements.append(f'<text x="{u-offset}" y="{bottom+41}" stroke="none" fill="#193661" '
                                 f'text-anchor="middle">{float(r["depth"]):g}×</text>')
             else:
                 elements.append(f'<rect x="{u-5}" y="{v-5:.2f}" width="10" height="10"/>')
@@ -138,27 +140,28 @@ def depth_chart(narrow):
     marks = "\n".join(elements)
     return f'''<svg id="still" xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
 <title id="title">Hedging effect by market depth for call sellers</title>
-<desc id="desc">The daily increase in realized volatility falls from 0.07022 to 0.00815 percentage points as depth rises from 0.5 to 2. The second line shows how the effect changed from the preceding hour to the final hour. Vertical bars show 95% intervals for each estimate.</desc>
+<desc id="desc">For call sellers, the mean effect on hourly realized volatility is larger in the final hour at every depth. At half depth it rises from 0.03087 to 0.06909 percentage points. Vertical bars show 95% intervals for each estimate.</desc>
 <style>
 text{{font:23px "Helvetica Neue",Arial,sans-serif;fill:#183261}}
 @media (prefers-reduced-motion:no-preference){{
- .trace{{animation:draw 2.7s cubic-bezier(.32,.1,.35,1) both}}
- .hour_change{{animation-delay:.55s}}
+ .trace{{stroke-dasharray:100;animation:draw 2.7s cubic-bezier(.32,.1,.35,1) both}}
+ .last{{animation-delay:.55s}}
  @keyframes draw{{from{{stroke-dashoffset:100}}to{{stroke-dashoffset:0}}}}
 }}
 #still:target *{{animation:none!important}}
 </style>
 <rect x="1" y="1" width="{width-2}" height="{height-2}" rx="10" fill="white" stroke="#c7d6f0" stroke-width="2"/>
-<text x="{title[0]}" y="{title[1]}" style="font-size:26px;font-weight:600">Effect on RV (pp)</text>
-<g transform="translate({day[0]} {day[1]})">
+<text x="{title[0]}" y="{title[1]}" style="font-size:26px;font-weight:600">Effect on hourly RV (pp)</text>
+<g transform="translate({previous[0]} {previous[1]})">
  <path d="M0 0h48" stroke="{BLUE}" stroke-width="4"/><circle cx="24" cy="0" r="6" fill="{BLUE}"/>
- <text x="59" y="8">Full day</text>
+ <text x="59" y="8">14:00–15:00 ET</text>
 </g>
-<g transform="translate({change[0]} {change[1]})">
+<g transform="translate({last[0]} {last[1]})">
  <path d="M0 0h48" stroke="{ORANGE}" stroke-width="4"/><rect x="18" y="-6" width="12" height="12" fill="{ORANGE}"/>
- <text x="59" y="8">Final hour minus preceding hour</text>
+ <text x="59" y="8">15:00–16:00 ET</text>
 </g>
 {marks}
+<text x="{(left+right)/2}" y="{bottom+79}" text-anchor="middle">Market depth</text>
 </svg>
 '''
 
