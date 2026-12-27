@@ -1,0 +1,45 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1120" height="356" viewBox="0 0 1120 356" role="img" aria-labelledby="title desc">
+<title id="title">0DTE hedging and market depth</title>
+<desc id="desc">Last hour of one simulation. Call sellers at half depth, seed 20261122, third measured session. Price indices start the day at 100. In this example the rebalanced market swings more near the close.</desc>
+<style>
+text{font-family:"Helvetica Neue",Arial,sans-serif;fill:white}
+.head{font-size:71px;font-weight:700;letter-spacing:-2.1px}
+.small{font-size:21px;fill:#e3eeff}
+.tick{font-size:19px;fill:#cfdeff}
+@media (prefers-reduced-motion:no-preference){
+ .wipe{animation:scan 4.5s ease-in-out both}
+ .pointer{animation:scan 4.5s ease-in-out both,fade 4.5s both}
+ @keyframes scan{from{transform:translateX(-465px)}to{transform:translateX(0)}}
+ @keyframes fade{0%,100%{opacity:0}10%,86%{opacity:.64}}
+}
+#still:target *{animation:none!important}
+</style>
+<defs>
+ <clipPath id="reveal"><rect class="wipe" x="610" y="80" width="472" height="212"/></clipPath>
+ <g id="paths" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M614.00,135.03 621.75,133.68 629.50,130.08 637.25,133.91 645.00,124.03 652.75,120.96 660.50,120.73 668.25,132.92 676.00,139.36 683.75,147.80 691.50,149.99 699.25,151.73 707.00,150.33 714.75,167.38 722.50,183.25 730.25,184.60 738.00,176.79 745.75,167.58 753.50,169.33 761.25,171.56 769.00,163.75 776.75,157.82 784.50,155.53 792.25,168.08 800.00,178.59 807.75,179.61 815.50,165.12 823.25,156.98 831.00,156.90 838.75,164.40 846.50,177.74 854.25,189.32 862.00,192.60 869.75,184.01 877.50,168.93 885.25,163.81 893.00,173.57 900.75,174.44 908.50,156.54 916.25,157.87 924.00,168.13 931.75,169.20 939.50,166.01 947.25,167.13 955.00,180.01 962.75,204.21 970.50,232.50 978.25,243.15 986.00,219.49 993.75,165.38 1001.50,120.52 1009.25,160.02 1017.00,205.89 1024.75,251.60 1032.50,270.91 1040.25,231.50 1048.00,172.91 1055.75,109.91 1063.50,132.54 1071.25,174.00 1079.00,197.42" stroke="#fff"/>
+  <path d="M614.00,132.52 621.75,128.22 629.50,129.98 637.25,136.53 645.00,123.72 652.75,125.87 660.50,124.28 668.25,134.84 676.00,134.28 683.75,143.53 691.50,144.32 699.25,149.69 707.00,149.66 714.75,169.16 722.50,170.55 730.25,167.18 738.00,171.38 745.75,173.88 753.50,179.72 761.25,174.20 769.00,163.47 776.75,164.84 784.50,162.94 792.25,172.85 800.00,169.87 807.75,167.45 815.50,161.45 823.25,169.28 831.00,167.76 838.75,168.74 846.50,173.72 854.25,175.38 862.00,175.93 869.75,176.07 877.50,177.83 885.25,182.31 893.00,184.75 900.75,169.16 908.50,155.17 916.25,172.33 924.00,172.77 931.75,162.72 939.50,164.45 947.25,171.06 955.00,181.79 962.75,191.49 970.50,191.37 978.25,188.86 986.00,190.23 993.75,191.23 1001.50,195.24 1009.25,202.92 1017.00,197.02 1024.75,200.59 1032.50,206.99 1040.25,196.90 1048.00,198.47 1055.75,192.47 1063.50,186.97 1071.25,187.99 1079.00,189.53" stroke="#ffb784" stroke-dasharray="9 6"/>
+ </g>
+</defs>
+<rect width="1120" height="356" rx="11" fill="#203f9d"/>
+<path d="M45 68H1075 M282 26V48" stroke="#9cb8f2"/>
+<text x="45" y="44" font-size="21" font-weight="600">Financial Mathematics</text>
+<text x="298" y="44" class="small">HSE University  /  2026</text>
+<text x="42" y="165" class="head" textLength="454" lengthAdjust="spacingAndGlyphs">0DTE hedging</text>
+<text x="42" y="241" class="head" textLength="487" lengthAdjust="spacingAndGlyphs">&amp; market depth</text>
+<text x="46" y="309" class="small">Call sellers  /  0.5× depth  /  Final hour</text>
+<path d="M648 37H694" stroke="white" stroke-width="3.4"/>
+<text x="705" y="44" font-size="21">Rebalanced</text>
+<path d="M874 37H917" stroke="#ffb784" stroke-dasharray="8 4" stroke-width="3.4"/>
+<text x="930" y="44" font-size="21">Fixed hedge</text>
+<g transform="translate(0 0)">
+<g stroke="#99b7ff" stroke-opacity=".36" fill="none">
+ <path d="M614 116H1079 M614 163H1079 M614 210H1079 M614 257H1079"/>
+</g>
+<g class="tick" text-anchor="end"><text x="603" y="122">100.4</text><text x="603" y="169">100.2</text><text x="603" y="216">100.0</text><text x="603" y="263">99.8</text></g>
+<use href="#paths" opacity=".20"/>
+<g clip-path="url(#reveal)"><use href="#paths"/></g>
+<path class="pointer" d="M1079 92V282" stroke="#fff" stroke-width="1.6" opacity="0"/>
+<g class="tick"><text x="614" y="309">15:00</text><text x="846" y="309" text-anchor="middle">15:30</text><text x="1079" y="309" text-anchor="end">16:00</text></g>
+</g>
+</svg>

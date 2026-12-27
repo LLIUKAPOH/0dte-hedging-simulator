@@ -1,0 +1,66 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="560" height="454" viewBox="0 0 560 454" role="img" aria-labelledby="title desc">
+<title id="title">Hedging effect by market depth for call sellers</title>
+<desc id="desc">The daily increase in realized volatility falls from 0.07022 to 0.00815 percentage points as depth rises from 0.5 to 2. The second line shows how the effect changed from the preceding hour to the final hour. Vertical bars show 95% intervals for each estimate.</desc>
+<style>
+text{font:23px "Helvetica Neue",Arial,sans-serif;fill:#183261}
+@media (prefers-reduced-motion:no-preference){
+ .trace{animation:draw 2.7s cubic-bezier(.32,.1,.35,1) both}
+ .hour_change{animation-delay:.55s}
+ @keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+}
+#still:target *{animation:none!important}
+</style>
+<rect x="1" y="1" width="558" height="452" rx="10" fill="white" stroke="#c7d6f0" stroke-width="2"/>
+<text x="24" y="44" style="font-size:26px;font-weight:600">Effect on RV (pp)</text>
+<g transform="translate(24 78)">
+ <path d="M0 0h48" stroke="#2147b1" stroke-width="4"/><circle cx="24" cy="0" r="6" fill="#2147b1"/>
+ <text x="59" y="8">Full day</text>
+</g>
+<g transform="translate(24 115)">
+ <path d="M0 0h48" stroke="#bf501b" stroke-width="4"/><rect x="18" y="-6" width="12" height="12" fill="#bf501b"/>
+ <text x="59" y="8">Final hour minus preceding hour</text>
+</g>
+<path d="M67 160.4H544" stroke="#c4d2ea" stroke-width="1.4"/>
+<text x="55" y="167.4" text-anchor="end">0.08</text>
+<path d="M67 216.8H544" stroke="#c4d2ea" stroke-width="1.4"/>
+<text x="55" y="223.8" text-anchor="end">0.06</text>
+<path d="M67 273.2H544" stroke="#c4d2ea" stroke-width="1.4"/>
+<text x="55" y="280.2" text-anchor="end">0.04</text>
+<path d="M67 329.6H544" stroke="#c4d2ea" stroke-width="1.4"/>
+<text x="55" y="336.6" text-anchor="end">0.02</text>
+<path d="M67 386.0H544" stroke="#c4d2ea" stroke-width="1.4"/>
+<text x="55" y="393.0" text-anchor="end">0.00</text>
+<g stroke="#2147b1" stroke-width="2" fill="#2147b1">
+<path fill="none" d="M80.00,187.99 154.00,282.71 228.00,320.57 376.00,350.63 524.00,363.01" opacity=".23" stroke-width="4"/>
+<path class="trace day" pathLength="100" stroke-dasharray="100" d="M80.00,187.99 154.00,282.71 228.00,320.57 376.00,350.63 524.00,363.01" fill="none" stroke-width="4"/>
+<path d="M80.0 218.40V157.58 M73.0 218.40h14 M73.0 157.58h14"/>
+<circle cx="80.0" cy="187.99" r="5"/>
+<text x="80.0" y="427" stroke="none" fill="#193661" text-anchor="middle">0.5×</text>
+<path d="M154.0 297.97V267.44 M147.0 297.97h14 M147.0 267.44h14"/>
+<circle cx="154.0" cy="282.71" r="5"/>
+<text x="154.0" y="427" stroke="none" fill="#193661" text-anchor="middle">0.75×</text>
+<path d="M228.0 329.36V311.78 M221.0 329.36h14 M221.0 311.78h14"/>
+<circle cx="228.0" cy="320.57" r="5"/>
+<text x="228.0" y="427" stroke="none" fill="#193661" text-anchor="middle">1×</text>
+<path d="M376.0 355.05V346.21 M369.0 355.05h14 M369.0 346.21h14"/>
+<circle cx="376.0" cy="350.63" r="5"/>
+<text x="376.0" y="427" stroke="none" fill="#193661" text-anchor="middle">1.5×</text>
+<path d="M524.0 365.93V360.10 M517.0 365.93h14 M517.0 360.10h14"/>
+<circle cx="524.0" cy="363.01" r="5"/>
+<text x="524.0" y="427" stroke="none" fill="#193661" text-anchor="middle">2×</text>
+</g>
+<g stroke="#bf501b" stroke-width="2" fill="#bf501b">
+<path fill="none" d="M80.00,278.21 154.00,342.26 228.00,365.20 376.00,377.64 524.00,381.71" opacity=".23" stroke-width="4"/>
+<path class="trace hour_change" pathLength="100" stroke-dasharray="100" d="M80.00,278.21 154.00,342.26 228.00,365.20 376.00,377.64 524.00,381.71" fill="none" stroke-width="4"/>
+<path d="M80.0 320.25V236.18 M73.0 320.25h14 M73.0 236.18h14"/>
+<rect x="75.0" y="273.21" width="10" height="10"/>
+<path d="M154.0 364.81V319.72 M147.0 364.81h14 M147.0 319.72h14"/>
+<rect x="149.0" y="337.26" width="10" height="10"/>
+<path d="M228.0 378.74V351.66 M221.0 378.74h14 M221.0 351.66h14"/>
+<rect x="223.0" y="360.20" width="10" height="10"/>
+<path d="M376.0 385.34V369.94 M369.0 385.34h14 M369.0 369.94h14"/>
+<rect x="371.0" y="372.64" width="10" height="10"/>
+<path d="M524.0 386.86V376.57 M517.0 386.86h14 M517.0 376.57h14"/>
+<rect x="519.0" y="376.71" width="10" height="10"/>
+</g>
+</svg>
