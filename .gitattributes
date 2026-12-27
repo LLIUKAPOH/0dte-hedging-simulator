@@ -1,0 +1,11 @@
+# Keep the editable HTML templates visible when reviewing changes.
+*.html.in linguist-language=HTML
+
+# Standalone exports bundle data already tracked with the experiments.
+/output/index.html linguist-generated
+/output/H3-depth.html linguist-generated
+"/comparison/hedge-frequency-and-rv/h3-rv-depth/Depth and hedging.html" linguist-generated
+
+# Rebuilt by report/explorer/figures.py from the v5 results.
+/report/explorer/session*.svg linguist-generated
+/report/explorer/market-depth*.svg linguist-generated
